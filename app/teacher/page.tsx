@@ -54,6 +54,12 @@ export default function Teacher() {
         <h1>{l("Class insights", "Resumen de la clase")}</h1>
         {data && <Export data={data} code={code} />}
       </div>
+      <a className="block mb-4" href="/review">
+        {l(
+          "Can you spot when the model needs a teacher? Try a blind review →",
+          "¿Cuándo necesita ayuda el modelo? Prueba la revisión a ciegas →",
+        )}
+      </a>
       {judge && data?.sampleEvent && (
         <div className="modelNote">
           <b>

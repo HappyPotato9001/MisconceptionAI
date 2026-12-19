@@ -35,10 +35,13 @@ This synthetic class now includes the sample diagnosis. The most common issue su
 The teacher gets two problems to project. Each comes with a discussion question that invites students to explain their reasoning.
 
 01:36  Testing the demo
-On 30 synthetic development cases the app found every stopping point. It matched 22 of 24 error labels. These are not classroom results.
+On 30 synthetic development cases the app found every stopping point. It correctly classified 20 of 24 errors and deferred on four.
 
 01:44  Knowing when to step back
-Two patterns were ambiguous. The app now asks a general question in those cases. A teacher should always review the diagnosis.
+Two general checks once counted as correct guesses. We changed the scoring rule so every deferral is visible.
 
-01:52  What comes next
+01:52  A teacher checks the model
+In this example the checker locates the first error, but the classifier defers. A teacher can choose a more focused question.
+
+02:00  What comes next
 The next question is whether students can explain a new problem a week later. That takes a classroom study with school approval.

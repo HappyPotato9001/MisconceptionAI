@@ -3,7 +3,7 @@ import { trainingSize } from "./classifier";
 import { checkGuidance } from "./safety";
 
 // Fixed regression cases written separately from the training generator.
-// -1 means there should be no error. Keep every student line server-side.
+// -1 means there should be no error. Only authored synthetic examples appear in the review exercise.
 const cases: [number, number, string[]][] = [
   [0, 1, ["11(x+4)=60", "11x+4=60", "11x=56"]],
   [0, 2, ["3+4(x-2)=19", "4(x-2)=16", "4x-2=16"]],
@@ -61,10 +61,23 @@ export async function evaluate() {
     trainingSize,
     rows,
     correctSteps: rows.filter((r) => r.index === r.found).length,
-    labels: errors.filter((r) => r.predicted === r.expected).length,
+    labels: errors.filter((r) => !r.deferred && r.predicted === r.expected)
+      .length,
+    deferred: errors.filter((r) => r.deferred).length,
     errors: errors.length,
     checked: rows.filter((r) => r.checked).length,
     issued: rows.filter((r) => r.found >= 0).length,
   };
 }
 export type Report = Awaited<ReturnType<typeof evaluate>>;
+
+// Use incomplete work so the exercise never supplies a solved example.
+// Deliberately include difficult cases. This subset is not a new benchmark.
+export async function reviewDeck() {
+  const { rows } = await evaluate();
+  return [4, 18, 25, 8, 16, 11].map((id) => {
+    const row = rows[id - 1];
+    const work = cases[id - 1][2];
+    return { ...row, work };
+  });
+}

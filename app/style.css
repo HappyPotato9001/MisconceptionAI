@@ -1765,3 +1765,88 @@ button.pathLine[aria-pressed="true"] {
     padding: 8px;
   }
 }
+.blind {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.reviewTrack,
+.reviewTotals,
+.blindPanel {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 24px 0 10px;
+}
+.reviewTrack span {
+  background: #dce3ee;
+  border-radius: 10px;
+  height: 7px;
+}
+.reviewTrack .done {
+  background: #14775d;
+}
+.reviewTrack .now {
+  background: #315fee;
+}
+.blindPanel,
+.reviewTotals {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 14px 0 20px;
+}
+.reviewTotals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.reviewTotals strong {
+  display: block;
+  font-size: 30px;
+  color: #2447be;
+}
+.blindWork button,
+.blindChoice {
+  margin-top: 12px;
+  width: 100%;
+  border: 1px solid #aabada;
+  border-radius: 12px;
+  min-height: 54px;
+  padding: 12px;
+  justify-content: flex-start;
+}
+.blindWork button[aria-pressed="true"] {
+  background: #e9f0ff;
+  border: 2px solid #315fee;
+  color: #173893;
+  opacity: 1;
+}
+.blindWork button b {
+  background: white;
+  color: #2045b5;
+  border-radius: 50%;
+  width: 30px;
+  padding: 3px;
+}
+.blindDecision p {
+  margin: 8px 0;
+}
+.blindDecision .primary {
+  margin-top: 18px;
+}
+.promptBox {
+  background: #e9f7f3;
+  color: #124a40;
+  border-radius: 14px;
+  margin-top: 18px;
+  padding: 14px;
+}
+.blind .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 730px) {
+  .blindPanel,
+  .reviewTotals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .blindPanel .card {
+    padding: 16px;
+  }
+}

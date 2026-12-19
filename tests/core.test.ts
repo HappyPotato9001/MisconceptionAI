@@ -113,7 +113,9 @@ test("demo evaluation includes valid controls and flags ambiguous patterns", asy
   const report = await evaluate();
   assert.equal(report.correctSteps, 30);
   assert.equal(report.checked, 24);
-  assert.ok(report.labels >= 22);
+  assert.equal(report.labels, 20);
+  assert.equal(report.deferred, 4);
+  assert.equal(report.labels + report.deferred, report.errors);
   assert.equal(report.rows.filter((row) => row.expected === -1).length, 6);
   assert.equal(report.rows.find((row) => row.caseId === 16)?.deferred, true);
   assert.ok(report.rows.every((r) => r.predicted === r.expected || r.deferred));

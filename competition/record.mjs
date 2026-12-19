@@ -144,14 +144,24 @@ try {
   await p.locator(".scores").waitFor();
   await shot(
     "Testing the demo",
-    "On 30 synthetic development cases the app found every stopping point. It matched 22 of 24 error labels. These are not classroom results.",
+    "On 30 synthetic development cases the app found every stopping point. It correctly classified 20 of 24 errors and deferred on four.",
     [".scores"],
   );
   await shot(
     "Knowing when to step back",
-    "Two patterns were ambiguous. The app now asks a general question in those cases. A teacher should always review the diagnosis.",
+    "Two general checks once counted as correct guesses. We changed the scoring rule so every deferral is visible.",
     ["#evidence .modelNote"],
   );
+  await p.goto(url + "/review", { waitUntil: "networkidle" });
+  await p.locator(".blindWork button").nth(1).click();
+  await p.locator(".blindChoice").selectOption("0");
+  await p.locator(".blindReveal").click();
+  await shot(
+    "A teacher checks the model",
+    "In this example the checker locates the first error, but the classifier defers. A teacher can choose a more focused question.",
+    [".blindPanel"],
+  );
+  await p.goto(url + "/impact", { waitUntil: "networkidle" });
   await shot(
     "What comes next",
     "The next question is whether students can explain a new problem a week later. That takes a classroom study with school approval.",

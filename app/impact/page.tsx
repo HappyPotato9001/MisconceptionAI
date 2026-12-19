@@ -95,6 +95,9 @@ export default function Impact() {
           <a href="/?judge=1" className="primary">
             {l("Try the guided demo", "Probar la demo guiada")}
           </a>
+          <a href="/review">
+            {l("Review work before the AI", "Revisar antes que la IA")}
+          </a>
           <a href="#video">{l("Watch video", "Ver video")}</a>
           <a href="#evidence">{l("See test results ↓", "Ver resultados ↓")}</a>
         </div>
@@ -173,7 +176,7 @@ export default function Impact() {
       </section>
       <section className="card screening" id="video">
         <small className="eyebrow">
-          {l("Project film · 2 min", "Video del proyecto · 2 min")}
+          {l("Project film · 2 min 8 s", "Video del proyecto · 2 min 8 s")}
         </small>
         <h2>
           {l(

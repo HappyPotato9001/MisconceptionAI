@@ -37,7 +37,7 @@ try {
   await p.getByText(/Run 2/).waitFor();
   await p.locator("#evidence summary").click();
   assert.equal(await p.locator("tbody tr").count(), 30);
-  assert.equal(await p.locator("tr.review").count(), 2);
+  assert.equal(await p.locator("tr.review").count(), 4);
   console.log("Workbook save, print, judge event and live evidence passed");
 } finally {
   await browser.close();

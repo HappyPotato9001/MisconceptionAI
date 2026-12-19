@@ -62,10 +62,13 @@ export default function Evidence() {
               [
                 data.labels,
                 data.errors,
-                l("Matching classifications", "Clasificaciones coincidentes"),
                 l(
-                  "Only cases with a known error.",
-                  "Solo casos con errores conocidos.",
+                  "Correct specific labels",
+                  "Categorías específicas correctas",
+                ),
+                l(
+                  "General checks earn no credit.",
+                  "Las revisiones generales no cuentan como aciertos.",
                 ),
               ],
               [
@@ -92,10 +95,16 @@ export default function Evidence() {
             <b>{l("Where it needs help", "Dónde necesita ayuda")}</b>
             <p>
               {l(
-                "A factor written after parentheses and a division written with a slash were ambiguous. The tutor used a general check instead of guessing the cause. These cases count as missed labels.",
-                "Un factor después del paréntesis y una división con barra fueron ambiguos. El tutor pidió una revisión general. Ambos casos cuentan como clasificaciones fallidas.",
+                `The classifier deferred on ${data.deferred} of ${data.errors} errors. Two arithmetic cases received a general check that happened to share the expected label. Counting those as correct would overstate performance. All deferrals are marked below.`,
+                `El clasificador se abstuvo en ${data.deferred} de ${data.errors} errores. Dos revisiones generales coincidieron por casualidad con la etiqueta aritmética. Contarlas inflaría el resultado. Se marcan todas las abstenciones abajo.`,
               )}
             </p>
+            <a href="/review">
+              {l(
+                "Try a blind review of six cases →",
+                "Revisar seis casos a ciegas →",
+              )}
+            </a>
           </div>
           <details>
             <summary>
@@ -122,7 +131,9 @@ export default function Evidence() {
                     <tr
                       key={r.caseId}
                       className={
-                        r.expected !== r.predicted || r.index !== r.found
+                        r.deferred ||
+                        r.expected !== r.predicted ||
+                        r.index !== r.found
                           ? "review"
                           : ""
                       }

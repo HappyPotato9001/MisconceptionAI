@@ -77,3 +77,9 @@ Open the [guided demo](https://misconception-ai.vercel.app/?judge=1) or [live mo
 The model in lib/classifier.ts fits normalized character patterns and numeric reuse from 136 synthetic pairs. It defers to a generic check for low similarity, a small margin or incompatible evidence. lib/evaluation.ts contains 30 synthetic development cases. The set informed development and is not independent validation. No student outcomes or OCR measurements are inferred. Reproduce via npm test or POST /api/evaluate with a JSON classCode of DEMO. Judge sessions carry only a category and correction flag in tab storage to illustrate a single report update. No class records are changed.
 
 Open competition/workbook.html locally for the team’s own proposal, credits and print export. Drafts must be downloaded before leaving the page. Never commit filled workbooks or identifiable student work. The reference is the [Presidential SI Challenge Student Standard Track guidance](https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html). Confirm current rules and eligibility separately.
+
+### Reviewing uncertain predictions
+
+Open [blind review](https://misconception-ai.vercel.app/review) to choose a stopping point and possible explanation before seeing the demo decision. The six selected synthetic cases come from the development set. Choices are held in component state only. Run node tests/review.mjs http://localhost:3000 against a running instance.
+
+The evaluation scores the stopping point on all 30 cases. On the 24 cases with errors, only a specific prediction matching the reference earns classification credit. A deferred general question earns no credit even if its fallback skill ID matches the reference. This corrects the former 22/24 count to 20/24 with four deferrals. The 48 examples on /compare are a separate controlled test.
