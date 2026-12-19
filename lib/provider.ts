@@ -1,6 +1,7 @@
 import { classify } from "./classifier";
 import { z } from "zod";
-import { clean, equivalent, signature, close } from "./math";
+import { clean, signature } from "./math";
+import { stepReader } from "./steps";
 import { skills } from "./taxonomy";
 const unit = z.number().min(0).max(1);
 const lines = z
@@ -32,40 +33,37 @@ export class DemoProvider {
     return [];
   }
   async inspect(work: string[]) {
-    try {
-      for (let i = 0; i < work.length; i++) {
-        const s = signature(work[i]);
-        const prev = clean(work[i - 1] || work[i]);
-        if (
-          (s[0] === 2 && !close(s[1], 0)) ||
-          (i && !equivalent(work[i - 1], work[i]))
-        ) {
-          const { skill, match } = classify(prev, work[i]);
+    const read = stepReader();
+    for (let i = 0; i < work.length; i++) {
+      try {
+        const { valid, before, current } = read(work[i]);
+        if (!valid) {
+          const { skill, match } = classify(before, current);
           return { index: i, skill, match, ...guard(skill) };
         }
+      } catch {
+        throw Error(
+          "Demo supports arithmetic and linear equations with one variable. Check notation on line " +
+            (i + 1) +
+            ".",
+        );
       }
-      return { index: -1, skill: 16, ...guard(16) };
-    } catch {
-      throw Error(
-        "Demo supports arithmetic and linear equations in x. Check your notation or try a sample.",
-      );
     }
+    return { index: -1, skill: 16, ...guard(16) };
   }
   async verify(work: string[], fix: string) {
     try {
-      const prev = work.at(-2);
-      if (
-        clean(fix) === clean(work.at(-1)!) ||
-        clean(fix) === clean(prev || "")
-      )
-        return false;
-      return prev
-        ? equivalent(prev, fix) &&
-            !(signature(fix)[0] === 2 && !close(signature(fix)[1], 0))
-        : fix.includes("=") &&
-            clean(fix.split("=")[0]) === clean(work[0].split("=")[0]) &&
-            close(signature(fix)[1], 0) &&
-            signature(fix)[0] === 2;
+      const read = stepReader();
+      const prefix = work.slice(0, -1);
+      for (const line of prefix) if (!read(line).valid) return false;
+      const repaired = read(fix);
+      if (!repaired.valid || clean(fix) === clean(work.at(-1)!)) return false;
+      if (!prefix.length)
+        return (
+          signature(repaired.line)[0] === 2 &&
+          clean(fix.split("=")[0]) === clean(work[0].split("=")[0])
+        );
+      return repaired.current !== repaired.before;
     } catch {
       return false;
     }

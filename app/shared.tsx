@@ -276,7 +276,8 @@ export function useApi() {
       const r = await res.json();
       if (version !== latest.current) return;
       if (!res.ok) {
-        if (res.status !== 422) retry.current = () => run(path, data, done);
+        if (res.status !== 422 && res.status !== 400)
+          retry.current = () => run(path, data, done);
         warn(r.error || "Please try again.");
         return;
       }
@@ -329,7 +330,7 @@ export function useApi() {
                 ? error.startsWith("Enter one")
                   ? "Escribe un número o cálculo válido. Revisa los paréntesis y denominadores."
                   : error.startsWith("Demo supports")
-                    ? "La demo admite aritmética y ecuaciones lineales en x."
+                    ? `La demo admite aritmética y ecuaciones lineales con una variable. Revisa la línea ${error.match(/\d+/)?.[0] ?? ""}.`
                     : "No se pudo procesar la solicitud. Inténtalo de nuevo."
                 : error}
               {retry.current && (

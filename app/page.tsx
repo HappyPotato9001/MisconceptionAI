@@ -102,6 +102,50 @@ export default function Home() {
     stream(false);
   }
   const idx = result?.index ?? -2;
+  function resume() {
+    if (fixed) set(work.map((line, i) => (i === idx ? fix : line)));
+    show(undefined);
+    score(undefined);
+    hint(0);
+    type("");
+    success(undefined);
+    warn("");
+    requestAnimationFrame(() => {
+      const inputs = document.querySelectorAll<HTMLInputElement>(".line input");
+      inputs[
+        Math.min(inputs.length - 1, Math.max(0, idx + (fixed ? 1 : 0)))
+      ]?.focus();
+    });
+  }
+  function pasteSteps(
+    event: React.ClipboardEvent<HTMLInputElement>,
+    i: number,
+  ) {
+    const text = event.clipboardData.getData("text");
+    if (!/[\r\n]/.test(text)) return;
+    event.preventDefault();
+    const lines = text
+      .split(/\r\n?|\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!lines.length) return;
+    let end = i + 1;
+    while (end < work.length && end < i + lines.length && !work[end].trim())
+      end++;
+    const updated = [...work.slice(0, i), ...lines, ...work.slice(end)];
+    if (updated.length > 20 || lines.some((s) => s.length > 200)) {
+      warn(
+        l(
+          "Paste up to 20 lines, with at most 200 characters per line.",
+          "Pega hasta 20 líneas de 200 caracteres como máximo.",
+        ),
+      );
+      return;
+    }
+    warn("");
+    set(updated);
+    if (lines.length !== end - i) extracted([]);
+  }
   return (
     <>
       {judge && (
@@ -461,6 +505,19 @@ export default function Home() {
                       )}
                 </p>
               )}
+              {!result && !judge && (
+                <small className="my-3">
+                  {l(
+                    "Paste several lines at once or press Enter for a new step.",
+                    "Pega varias líneas o pulsa Intro para añadir un paso.",
+                  )}{" "}
+                  {demo &&
+                    l(
+                      "Use one variable throughout. Arithmetic steps can start with =.",
+                      "Usa una sola variable. Los pasos aritméticos pueden empezar con =.",
+                    )}
+                </small>
+              )}
               {work.map((s, i) => (
                 <div
                   key={i}
@@ -469,7 +526,9 @@ export default function Home() {
                     (!result
                       ? ""
                       : idx === i
-                        ? "bad"
+                        ? fixed
+                          ? "good"
+                          : "bad"
                         : idx < 0 || idx > i
                           ? "good"
                           : "dim")
@@ -481,6 +540,24 @@ export default function Home() {
                       <input
                         aria-label={l("Step ", "Paso ") + (i + 1)}
                         value={s}
+                        disabled={busy}
+                        onPaste={(event) => pasteSteps(event, i)}
+                        onKeyDown={(event) => {
+                          if (
+                            event.key !== "Enter" ||
+                            event.nativeEvent.isComposing
+                          )
+                            return;
+                          event.preventDefault();
+                          if (!work[i].trim()) return;
+                          if (i === work.length - 1 && work.length < 20)
+                            set([...work, ""]);
+                          requestAnimationFrame(() =>
+                            document
+                              .querySelectorAll<HTMLInputElement>(".line input")
+                              [i + 1]?.focus(),
+                          );
+                        }}
                         maxLength={200}
                         placeholder={l("Step ", "Paso ") + (i + 1)}
                         onChange={(e) =>
@@ -490,15 +567,18 @@ export default function Home() {
                         }
                       />
                     )}
-                    <MathLine s={s} />
+                    <MathLine s={fixed && idx === i ? fix : s} />
                   </div>
                   {!result && work.length > 1 ? (
                     <button
+                      disabled={busy}
                       aria-label={l("Remove step ", "Eliminar paso ") + (i + 1)}
                       onClick={() => set(work.filter((_, j) => j !== i))}
                     >
                       <X />
                     </button>
+                  ) : fixed && idx === i ? (
+                    <strong>{l("Corrected", "Corregido")}</strong>
                   ) : result && (idx < 0 || idx > i) ? (
                     <Check />
                   ) : idx === i ? (
@@ -511,7 +591,7 @@ export default function Home() {
               {!result && (
                 <div className="actions">
                   <button
-                    disabled={work.length >= 20}
+                    disabled={busy || work.length >= 20}
                     onClick={() => set([...work, ""])}
                   >
                     <Plus />
@@ -532,17 +612,13 @@ export default function Home() {
                 </div>
               )}
               {result && !judge && (
-                <button
-                  onClick={() => {
-                    show(undefined);
-                    score(undefined);
-                    hint(0);
-                    type("");
-                    success(undefined);
-                    warn("");
-                  }}
-                >
-                  {l("Edit transcription", "Editar transcripción")}
+                <button disabled={busy} onClick={resume}>
+                  {fixed
+                    ? l(
+                        "Continue with my correction",
+                        "Continuar con mi corrección",
+                      )
+                    : l("Edit transcription", "Editar transcripción")}
                 </button>
               )}
               {idx === -1 && (
@@ -557,35 +633,63 @@ export default function Home() {
           </div>
           {result && idx >= 0 && (
             <section className="card mt-5">
-              <b className="text-amber-700">
-                {l("Step", "Paso")} {idx + 1} · {tr(skills[result.skill][0])}
-              </b>
-              {result.match?.uncertain && (
-                <p>
-                  {l(
-                    "I found a change in the math, but I’m unsure why it happened. Let’s check it together.",
-                    "Detecté un cambio, pero no sé por qué ocurrió. Revisémoslo.",
+              {fixed ? (
+                <div role="status" className="good rounded-xl p-4 mb-4">
+                  <strong>
+                    {l("You corrected step ", "Corregiste el paso ")}
+                    {idx + 1}
+                  </strong>
+                  <div className="actions my-2 flex-wrap">
+                    <MathLine s={work[idx]} />
+                    <ArrowRight />
+                    <MathLine s={fix} />
+                  </div>
+                  <p>
+                    {l(
+                      "What changed in your reasoning?",
+                      "¿Qué cambió en tu razonamiento?",
+                    )}{" "}
+                    {idx + 1 < work.length &&
+                      l(
+                        "Later steps still need checking.",
+                        "Aún quedan pasos por revisar.",
+                      )}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <b className="text-amber-700">
+                    {l("Step", "Paso")} {idx + 1} ·{" "}
+                    {tr(skills[result.skill][0])}
+                  </b>
+                  {result.match?.uncertain && (
+                    <p>
+                      {l(
+                        "I found a change in the math, but I’m unsure why it happened. Let’s check it together.",
+                        "Detecté un cambio, pero no sé por qué ocurrió. Revisémoslo.",
+                      )}
+                    </p>
                   )}
-                </p>
-              )}
-              <h2 className="my-4">{tr(result.question)}</h2>
-              {result.hints.slice(0, level).map((h: string, i: number) => (
-                <p key={i}>
-                  {
-                    [
-                      l("Concept", "Concepto"),
-                      l("Structure", "Estructura"),
-                      l("Focus", "Enfoque"),
-                    ][i]
-                  }{" "}
-                  · {tr(h)}
-                </p>
-              ))}
-              {level < 3 && (
-                <button className="mb-4" onClick={() => hint(level + 1)}>
-                  <Lightbulb />
-                  {l("Hint", "Pista")} {level + 1} {l("of", "de")} 3
-                </button>
+                  <h2 className="my-4">{tr(result.question)}</h2>
+                  {result.hints.slice(0, level).map((h: string, i: number) => (
+                    <p key={i}>
+                      {
+                        [
+                          l("Concept", "Concepto"),
+                          l("Structure", "Estructura"),
+                          l("Focus", "Enfoque"),
+                        ][i]
+                      }{" "}
+                      · {tr(h)}
+                    </p>
+                  ))}
+                  {level < 3 && (
+                    <button className="mb-4" onClick={() => hint(level + 1)}>
+                      <Lightbulb />
+                      {l("Hint", "Pista")} {level + 1} {l("of", "de")} 3
+                    </button>
+                  )}
+                </>
               )}
               {fixed ? (
                 <a className="primary" href={practice}>
@@ -626,7 +730,11 @@ export default function Home() {
                     aria-label={l("Fix Step ", "Corregir paso ") + (idx + 1)}
                     placeholder={l("Fix Step ", "Corregir paso ") + (idx + 1)}
                     value={fix}
-                    onChange={(e) => type(e.target.value)}
+                    disabled={busy}
+                    onChange={(e) => {
+                      type(e.target.value);
+                      success(undefined);
+                    }}
                   />
                   <button disabled={busy} className="primary">
                     {l("Check fix", "Verificar")}
