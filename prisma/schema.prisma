@@ -1,0 +1,15 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "sqlite"
+ url = env("DATABASE_URL")
+}
+model Diagnosis {
+ id String @id @default(uuid())
+ classCode String
+ skill Int
+ resolved Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@index([classCode, createdAt])
+}
