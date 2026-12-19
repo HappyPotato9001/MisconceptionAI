@@ -13,7 +13,15 @@ function value(raw: string, x: number) {
   function atom(): number {
     if (s[i] === "-") {
       i++;
-      return -atom();
+      return -power();
+    }
+    if (s.startsWith("√", i)) {
+      i++;
+      return Math.sqrt(atom());
+    }
+    if (s[i] === "π") {
+      i++;
+      return Math.PI;
     }
     if (s[i] === "(") {
       i++;
@@ -30,11 +38,17 @@ function value(raw: string, x: number) {
     i += m[0].length;
     return +m[0];
   }
+  function power(): number {
+    const base = atom();
+    if (s[i] !== "^") return base;
+    i++;
+    return base ** power();
+  }
   function product() {
-    let n = atom();
+    let n = power();
     while (s[i] === "*" || s[i] === "/") {
       let op = s[i++];
-      n = op === "*" ? n * atom() : n / atom();
+      n = op === "*" ? n * power() : n / power();
     }
     return n;
   }
@@ -70,10 +84,25 @@ export function equivalent(a: string, b: string) {
     r = signature(b);
   return l.length === r.length && l.every((n, i) => close(n, r[i]));
 }
+export function numeric(raw: string) {
+  const s = raw
+    .trim()
+    .replace(/^x\s*=|^=/, "")
+    .replace(/(\d|\))(?=[π√])/g, "$1*")
+    .replace(/(^|[^\d])\./g, "$10.");
+  if (s.includes("x") || /\d\s+\d/.test(s)) throw Error();
+  return value(s, 0);
+}
+export function parameters(p: number, n: number) {
+  const t = tier(p);
+  return {
+    t,
+    a: 2 + (n % 5) + (t === "challenge" ? 10 : t === "standard" ? 4 : 0),
+    b: 2 + (Math.floor(n / 5) % 4),
+  };
+}
 export function problem(skill: number, p: number, n: number) {
-  const t = tier(p),
-    a = 2 + (n % 5) + (t === "challenge" ? 10 : t === "standard" ? 4 : 0),
-    b = 2 + (Math.floor(n / 5) % 4),
+  const { t, a, b } = parameters(p, n),
     c = b + 1;
   const tasks: [string, number][] = [
     [a + "(x+" + b + ")=" + a + "x+\\square", a * b],

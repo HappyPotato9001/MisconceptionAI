@@ -1,9 +1,10 @@
 import { z } from "zod";
-import { provider, skillId, DemoProvider } from "../../../lib/provider";
+import { provider, skillId } from "../../../lib/provider";
 import { skills } from "../../../lib/taxonomy";
 import { record, resolve, analytics } from "../../../lib/db";
 import { update, tier } from "../../../lib/bkt";
-import { problem, close } from "../../../lib/math";
+import { analogous, checkSteps } from "../../../lib/practice";
+import { problem, close, numeric } from "../../../lib/math";
 const line = z.string().trim().min(1).max(200);
 const work = z.array(line).min(1).max(20);
 const practice = { skill: skillId, p: z.number().min(0).max(1) };
@@ -44,22 +45,43 @@ export async function POST(req: Request) {
         return json({ valid });
       }
       case "practice/generate": {
-        const { skill, p } = z.strictObject(practice).parse(body);
-        const n = Math.floor(Math.random() * 10000);
+        const { skill, p, previous } = z
+          .strictObject({ ...practice, previous: line.optional() })
+          .parse(body);
+        let n = Math.floor(Math.random() * 10000);
+        for (let i = 0; i < 20 && problem(skill, p, n)[0] === previous; i++)
+          n = (n + 1) % 10000;
         return json({ n, latex: problem(skill, p, n)[0], tier: tier(p) });
       }
       case "practice/submit": {
-        const { skill, p, n, answer, start } = z
+        const { skill, p, n, answer, start, steps, misses } = z
           .strictObject({
             ...practice,
             start: practice.p,
             n: z.int().min(0).max(9999),
-            answer: z.number(),
+            answer: z.union([line, z.number()]),
+            steps: z.array(z.string().trim().max(200)).max(3).default([]),
+            misses: z.int().nonnegative().default(0),
           })
           .parse(body);
-        const ok = close(problem(skill, start, n)[1], answer);
+        let value: number;
+        try {
+          value = numeric(String(answer));
+        } catch {
+          return json(
+            {
+              error:
+                "Enter one number or calculation. Check parentheses and denominators.",
+            },
+            { status: 422 },
+          );
+        }
+        const index = await checkSteps(skill, start, n, steps);
+        const ok = index < 0 && close(problem(skill, start, n)[1], value);
         return json({
           ok,
+          index,
+          example: !ok && misses >= 1 ? analogous(skill, start, n) : undefined,
           p: update(p, ok),
           feedback: ok ? "Nice reasoning! Try another." : skills[skill][1],
         });
@@ -69,12 +91,10 @@ export async function POST(req: Request) {
       case "teacher/warmup": {
         const { rank } = await analytics(code);
         return json({
-          items: rank
-            .slice(0, 2)
-            .map(({ skill }) => ({
-              latex: problem(skill, 0.55, Math.floor(Math.random() * 100))[0],
-              question: skills[skill][1],
-            })),
+          items: rank.slice(0, 2).map(({ skill }) => ({
+            latex: problem(skill, 0.55, Math.floor(Math.random() * 100))[0],
+            question: skills[skill][1],
+          })),
         });
       }
       default:

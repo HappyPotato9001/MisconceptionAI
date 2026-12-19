@@ -22,6 +22,10 @@ export function guard(skill: number, question = 0) {
   return { question: question === 1 ? "Take another look. " + q : q, hints };
 }
 export class DemoProvider {
+  async practiceIndex(_prompt: string, _steps: string[]): Promise<number> {
+    return -1;
+  }
+
   async scan(_image: string): Promise<z.infer<typeof lines>> {
     return [];
   }
@@ -76,6 +80,24 @@ export class DemoProvider {
   }
 }
 class RemoteProvider extends DemoProvider {
+  async practiceIndex(prompt: string, steps: string[]) {
+    return z
+      .object({
+        index: z
+          .number()
+          .int()
+          .min(-1)
+          .max(steps.length - 1),
+      })
+      .strict()
+      .parse(
+        await this.call(
+          process.env.TUTOR_MODEL,
+          "Check the intermediate calculations for this prompt in order. Accept valid partial calculations or rewrites for the missing value. Return only {index} of first incorrect scratch line, zero based or -1 if correct.",
+          { prompt, steps },
+        ),
+      ).index;
+  }
   async call(
     model: string | undefined,
     instruction: string,
@@ -89,7 +111,7 @@ class RemoteProvider extends DemoProvider {
         "/chat/completions",
       {
         method: "POST",
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(11000),
         headers: {
           Authorization: "Bearer " + process.env.AI_API_KEY,
           "Content-Type": "application/json",

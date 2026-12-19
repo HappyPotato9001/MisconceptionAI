@@ -1,7 +1,19 @@
 import { PrismaClient } from "@prisma/client";
 import { skills } from "./taxonomy";
-const hosted = !!process.env.SUPABASE_URL;
-const g = globalThis as typeof globalThis & { db?: PrismaClient };
+import { seed } from "./seed";
+const hosted = Boolean(
+  process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY,
+);
+const temporary =
+  !hosted &&
+  (!!process.env.VERCEL || !process.env.DATABASE_URL?.startsWith("file:"));
+function cache() {
+  return (g.events ??= seed());
+}
+const g = globalThis as typeof globalThis & {
+  db?: PrismaClient;
+  events?: ReturnType<typeof seed>;
+};
 function db() {
   return (g.db ??= new PrismaClient());
 }
@@ -14,11 +26,29 @@ async function rpc(name: string, args: object) {
     },
     body: JSON.stringify(args),
     cache: "no-store",
+    signal: AbortSignal.timeout(7000),
   });
   if (!res.ok) throw Error();
   return res.status === 204 ? null : res.json();
 }
 export async function record(code: string, category: number) {
+  if (temporary) {
+    const id = crypto.randomUUID(),
+      events = cache();
+    if (events.length >= 5000)
+      events.splice(
+        events.findIndex((row) => !row.id.startsWith("demo-")),
+        1,
+      );
+    events.push({
+      id,
+      classCode: code,
+      skill: category,
+      createdAt: new Date(),
+      resolved: false,
+    });
+    return id;
+  }
   return hosted
     ? rpc("record_scan", { code, category })
     : (
@@ -28,6 +58,11 @@ export async function record(code: string, category: number) {
       ).id;
 }
 export async function resolve(code: string, token: string) {
+  if (temporary) {
+    const event = cache().find((e) => e.id === token && e.classCode === code);
+    if (event) event.resolved = true;
+    return;
+  }
   if (hosted) await rpc("resolve_scan", { code, token });
   else
     await db().diagnosis.updateMany({
@@ -46,10 +81,11 @@ export async function analytics(code: string) {
     total: number;
   }[] = hosted
     ? await rpc("summary", { code })
-    : (
-        await db().diagnosis.findMany({
-          where: { classCode: code, createdAt: { gte: new Date(days[0]) } },
-        })
+    : (temporary
+        ? cache().filter((e) => e.classCode === code)
+        : await db().diagnosis.findMany({
+            where: { classCode: code, createdAt: { gte: new Date(days[0]) } },
+          })
       ).map((r) => ({
         ...r,
         day: r.createdAt.toISOString().slice(0, 10),
@@ -84,6 +120,7 @@ export async function analytics(code: string) {
     };
   });
   return {
+    temporary,
     total,
     rank,
     trend,

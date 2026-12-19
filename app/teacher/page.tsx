@@ -12,7 +12,8 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { MathLine, useApi } from "../shared";
+import { Export, Warmup } from "./Tools";
+import { useApi } from "../shared";
 import type { analytics } from "../../lib/db";
 export default function Teacher() {
   const { code, run, busy, notice } = useApi(),
@@ -23,7 +24,13 @@ export default function Teacher() {
   }, [code]);
   return (
     <>
-      <h1>Class insights</h1>
+      <div className="row">
+        <h1>Class insights</h1>
+        {data && <Export data={data} code={code} />}
+      </div>
+      {data?.temporary && (
+        <small>Temporary demo data · resets when the server restarts</small>
+      )}
       <p>{code} · Anonymous submissions · Last 7 days</p>
       {notice}
       {data && (
@@ -103,13 +110,7 @@ export default function Teacher() {
             </section>
           </div>
           <section className="card mt-5">
-            <h2>5-minute warm-up</h2>
-            {items.map((item) => (
-              <div key={item.question} className="my-6 text-xl">
-                <MathLine s={item.latex} />
-                <p>{item.question}</p>
-              </div>
-            ))}
+            <Warmup key={JSON.stringify(items)} items={items} />
             <button
               disabled={!data.rank.length || busy}
               className="primary mt-4"

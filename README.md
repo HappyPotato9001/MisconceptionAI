@@ -39,3 +39,19 @@ To enable model calls set AI_API_KEY, AI_BASE_URL and the three model variables 
 For a fresh Supabase project run prisma/hosted.sql once in its SQL editor. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY on Vercel and deploy as Next.js. The hosted backend uses Supabase REST functions. SQLite is for local use. The database holds a random event ID, class code, skill index, resolution flag and date. Keep skill indices stable. Reporting uses UTC days and counts a verified correction as resolution. No user account or student identifier is needed.
 
 Class codes are labels, not access controls. Anyone with a code can query aggregated counts or submit events. Use synthetic data on the public demo. Before using private classes, add authenticated class membership, teacher authorization, rate limits on model calls and telemetry, and review provider retention. The deployed demo has no paid model key.
+
+## V2 practice and resilience
+
+Use the symbol toolbar or type expressions such as `(3)/(4)`, `2^3`, and `√(9)`. The answer field expects a single numeric value. The scratchpad supports three optional lines. Demo checks equivalent numeric expressions for the requested value and simple linear rewrites. With AI configured, scratchpad lines are sent to the tutor to check partial calculations. After two misses on the same task, a worked example uses a different prompt and result.
+
+Each completed session records attempt counts, completions and cumulative mastery change on this browser. A session ends at five completed tasks or when a skill crosses 85%. The last 20 summaries are retained. Practice progress is device-wide. When device storage is blocked, changes last only in memory.
+
+The whiteboard uses the existing image pipeline. In demo mode enter a transcription after drawing. Teacher CSV covers all skills for the last seven days. Generate a warm-up before copying, printing or presenting it.
+
+Without a configured Supabase URL and publishable key on Vercel, the server uses seeded, temporary in-memory telemetry. Counts can differ across instances and reset on cold starts. Local SQLite requires npm run setup. Only the Supabase RPC backend is configured for durable hosted storage.
+
+Run the mobile, clipboard, retry and projected warm-up tests against a running demo server with Playwright Chromium installed.
+
+```sh
+node tests/v2.mjs http://localhost:3000
+```

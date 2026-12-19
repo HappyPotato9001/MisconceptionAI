@@ -20,7 +20,7 @@ try {
     console.log("sample", i);
   }
   await page.getByText(/Nice fix/).click();
-  await page.locator("input[type=number]").fill("999");
+  await page.getByLabel("Your answer").fill("999");
   await page.getByRole("button", { name: "Check", exact: true }).click();
   await page.getByText(/How does subtracting/).waitFor();
   await page.goto(base + "/teacher");

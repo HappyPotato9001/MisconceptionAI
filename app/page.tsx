@@ -19,17 +19,25 @@ import {
 import { samples, skills } from "../lib/taxonomy";
 import { prepare } from "../lib/image";
 import { MathLine, useApi } from "./shared";
+import { Whiteboard } from "./Whiteboard";
 import { Paper } from "./art";
 export default function Home() {
   const { demo, run, busy, notice, warn } = useApi(),
     file = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null),
     video = useRef<HTMLVideoElement>(null);
-  const [image, pic] = useState(""),
+  const [drawing, draw] = useState(false),
+    [image, pic] = useState(""),
     [sample, pick] = useState(-1),
     [work, set] = useState<string[]>([]),
     [drag, hover] = useState(false),
-    [result, show] = useState<any>(),
+    [result, show] = useState<{
+      id: string;
+      index: number;
+      skill: number;
+      question: string;
+      hints: string[];
+    }>(),
     [level, hint] = useState(0),
     [fixed, success] = useState<boolean>(),
     [fix, type] = useState(""),
@@ -43,7 +51,11 @@ export default function Home() {
       set(["", ""]);
       if (!demo)
         run("scan", { image: url }, (r) =>
-          set(r.lines.length ? r.lines.map((l: any) => l.latex) : ["", ""]),
+          set(
+            r.lines.length
+              ? r.lines.map((l: { latex: string }) => l.latex)
+              : ["", ""],
+          ),
         );
     } catch {
       warn("Choose a JPG, PNG or WebP up to 10 MB.");
@@ -66,7 +78,7 @@ export default function Home() {
       .forEach((t) => t.stop());
     stream(false);
   }
-  const idx = result?.index;
+  const idx = result?.index ?? -2;
   return (
     <>
       <input
@@ -109,8 +121,8 @@ export default function Home() {
           <div className="intro">
             <h1>Check your math</h1>
             <p>
-              Upload your handwritten work to find the first misstep and get
-              hints to fix it.
+              Upload or draw your work to find the first misstep and get hints
+              to fix it.
             </p>
           </div>
           <div className="start">
@@ -127,26 +139,40 @@ export default function Home() {
                 load(e.dataTransfer.files[0]);
               }}
             >
-              <Paper />
-              <h2>Drop your work here</h2>
-              <p>JPG, PNG or WebP · Up to 10 MB</p>
-              <div className="actions">
-                <button
-                  className="primary"
-                  onClick={() => file.current?.click()}
-                >
-                  <Upload />
-                  Upload image
+              <div className="tabs">
+                <button aria-pressed={!drawing} onClick={() => draw(false)}>
+                  Image upload
                 </button>
-                <button onClick={capture}>
-                  <Camera />
-                  Use camera
+                <button aria-pressed={drawing} onClick={() => draw(true)}>
+                  Draw / Whiteboard
                 </button>
               </div>
-              <small>
-                <LockKeyhole />
-                Your image is never saved by this app
-              </small>
+              {drawing ? (
+                <Whiteboard scan={load} />
+              ) : (
+                <>
+                  <Paper />
+                  <h2>Drop your work here</h2>
+                  <p>JPG, PNG or WebP · Up to 10 MB</p>
+                  <div className="actions">
+                    <button
+                      className="primary"
+                      onClick={() => file.current?.click()}
+                    >
+                      <Upload />
+                      Upload image
+                    </button>
+                    <button onClick={capture}>
+                      <Camera />
+                      Use camera
+                    </button>
+                  </div>
+                  <small>
+                    <LockKeyhole />
+                    Your image is never saved by this app
+                  </small>
+                </>
+              )}
             </section>
             <section className="card examples">
               <h2>Try a sample</h2>
@@ -339,7 +365,7 @@ export default function Home() {
               )}
             </section>
           </div>
-          {idx >= 0 && (
+          {result && idx >= 0 && (
             <section className="card mt-5">
               <b className="text-amber-700">
                 Step {idx + 1} · {skills[result.skill][0]}

@@ -39,3 +39,31 @@ test("mastery and feedback", () => {
         assert.ok(Number.isFinite(problem(i, p, n)[1]));
   });
 });
+import { numeric, close } from "../lib/math";
+import { analogous, checkSteps } from "../lib/practice";
+import { level } from "../lib/bkt";
+test("toolbar notation and malformed input", () => {
+  assert.equal(numeric("(6)/(3)+√(9)+2^(3)"), 13);
+  assert.equal(numeric("-.5"), -0.5);
+  for (const s of ["", "1/0", "()", "x", "√(-1)", "5±2", "1 2"])
+    assert.throws(() => numeric(s));
+});
+test("scratchpad isolates only the earliest error and preserves row numbers", async () => {
+  assert.equal(await checkSteps(0, 0.2, 0, ["2(x+2)", "2x+2", "0"]), 1);
+  assert.equal(await checkSteps(0, 0.2, 0, ["", "2*2", "2+2"]), -1);
+  assert.equal(await checkSteps(0, 0.2, 0, ["", "", "2+1"]), 2);
+});
+test("worked examples differ in prompt and answer across all variants", () => {
+  for (const p of [0.2, 0.55, 0.82, 0.96])
+    for (const i of skills.keys())
+      for (let n = 0; n < 20; n++) {
+        const [prompt, target] = problem(i, p, n);
+        const example = analogous(i, p, n);
+        assert.notEqual(example.prompt, prompt);
+        const pair = Array.from({ length: 20 }, (_, k) =>
+          problem(i, p, k),
+        ).find(([s]) => s === example.prompt);
+        assert.ok(pair && !close(pair[1], target));
+      }
+  assert.equal(level(0.85), "mastered");
+});

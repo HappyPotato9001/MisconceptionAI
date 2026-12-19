@@ -420,3 +420,466 @@ progress {
     height: 125px;
   }
 }
+:root {
+  --blue: #4847d9;
+  --ink: #19233e;
+  --line: #dfe4ef;
+}
+button,
+nav a,
+a.primary,
+summary {
+  min-height: 44px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #999afa;
+  outline-offset: 2px;
+}
+button {
+  min-width: 44px;
+}
+.formula {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 10px 5px;
+}
+.room span {
+  max-width: 13ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demoBadge,
+.pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a49b4;
+  background: #efefff;
+  padding: 5px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+.demoBadge {
+  order: 5;
+  margin-left: 12px;
+}
+.tabs,
+.dots,
+.row,
+.symbols,
+.levels,
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tabs {
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 13px;
+  background: #e9eef9;
+  gap: 0;
+}
+.tabs button,
+.quiet,
+.skills button,
+.info,
+.drawer {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 8px 13px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #11224412;
+}
+.drop {
+  padding: 20px 12px;
+}
+.board {
+  width: 100%;
+}
+.board canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  background-color: white;
+  background-image: radial-gradient(#dce3f6 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.board .actions {
+  justify-content: center;
+  margin-bottom: 0;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dots span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  font-weight: 700;
+  font-size: 14px;
+  background: white;
+  color: #61718b;
+  border: 1px solid var(--line);
+}
+.dots .done {
+  background: #dcf9ec;
+  color: #107857;
+  border-color: #a9e4cd;
+}
+.practice {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.card {
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #17275005;
+}
+.queue {
+  padding: 20px;
+}
+.queue h2 {
+  font-size: 20px;
+}
+.drawer {
+  display: none;
+}
+.target {
+  margin: 18px 0 10px;
+  width: 100%;
+  background: #f3f3ff;
+  border-color: #dadbff;
+  color: var(--blue);
+  font-size: 14px;
+  padding: 10px;
+}
+.skills {
+  max-height: 485px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.skills button {
+  width: 100%;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  padding: 12px 10px;
+  color: #34415b;
+  font-weight: 550;
+}
+.skills button b {
+  font-size: 13px;
+  color: var(--muted);
+}
+.skills button:hover,
+.skills button[aria-pressed="true"],
+.quiet[aria-pressed="true"] {
+  background: #eeefff;
+  color: var(--blue);
+}
+.mastery small {
+  margin-bottom: 5px;
+}
+.mastery strong {
+  color: var(--blue);
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.meter {
+  background: #eef0f8;
+  height: 10px;
+  border-radius: 8px;
+  margin: 19px 0 2px;
+}
+.meter div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7678fb, #4543d9);
+  transition: width 0.65s ease;
+}
+.levels {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.levels .current {
+  font-weight: 750;
+  color: var(--blue);
+}
+.info {
+  position: relative;
+  padding: 0;
+}
+.info span {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  display: none;
+  background: var(--ink);
+  color: white;
+  white-space: normal;
+  width: 255px;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: left;
+  font-weight: 500;
+}
+.info:hover span,
+.info:focus span {
+  display: block;
+}
+.delta {
+  display: inline-block;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+.up,
+.feedback.good[role="status"] {
+  color: #057053;
+  background: #ddf8ed;
+}
+.down {
+  color: #98450e;
+  background: #fff1da;
+}
+.equation {
+  font-size: clamp(20px, 2.2vw, 30px);
+  text-align: center;
+  padding: 28px 10px;
+  margin: 23px 0;
+  background: #f6f7fe;
+  border-radius: 14px;
+}
+.symbols {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+.symbols button {
+  padding: 0;
+  background: #fafbff;
+  font:
+    600 18px Georgia,
+    serif;
+}
+.answer {
+  align-items: flex-start;
+  margin: 12px 0;
+}
+.answer > div {
+  min-width: 0;
+  flex: 1;
+}
+.scratch,
+.worked,
+.feedback {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f6f8fe;
+}
+.scratch input,
+.worked button {
+  margin-top: 9px;
+}
+.scratch p {
+  font-size: 14px;
+}
+.flagged input {
+  border-color: #d47318;
+  background: #fff7ed;
+}
+.similar {
+  white-space: normal;
+  color: var(--blue);
+}
+.worked {
+  margin-top: 12px;
+}
+.worked .formula {
+  font-size: 20px;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.skeleton {
+  color: var(--blue);
+  font-weight: 600;
+  background: linear-gradient(95deg, #e8ebf9, #fff, #e8ebf9);
+  background-size: 200% 100%;
+  padding: 20px;
+  border-radius: 14px;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  to {
+    background-position: 200% 0;
+  }
+}
+.warmup article {
+  margin: 25px 0;
+  font-size: 20px;
+}
+.project {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 30;
+  overflow: auto;
+  padding: 5vw;
+}
+.project article,
+.project h2 {
+  font-size: clamp(26px, 4vw, 68px);
+  color: black;
+}
+.project p {
+  font-size: 0.7em;
+  color: #13182b;
+}
+@media (max-width: 1000px) {
+  .demoBadge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: 0 0 0 8px;
+    font-size: 10px;
+    padding: 1px 7px;
+  }
+  .practice {
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .queue {
+    padding: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .practice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .queue {
+    padding: 5px;
+  }
+  .drawer {
+    display: flex;
+    width: 100%;
+    font-size: 16px;
+    color: var(--blue);
+  }
+  .list,
+  .list h2,
+  .list > p {
+    display: none;
+  }
+  .list.open {
+    display: block;
+    padding: 0 10px 10px;
+  }
+  .skills {
+    max-height: 300px;
+  }
+  .levels {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .info {
+    min-width: 32px;
+  }
+  .levels .info svg {
+    width: 16px;
+  }
+  .tabs button,
+  .quiet {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .symbols {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .mastery h2,
+  .problem h2 {
+    font-size: 19px;
+  }
+  .mastery strong {
+    font-size: 23px;
+  }
+  .problem .row b {
+    font-size: 14px;
+  }
+  .problem fieldset {
+    min-width: 0;
+  }
+  .room span {
+    max-width: 11ch;
+  }
+  .room {
+    gap: 3px;
+  }
+  header .wrap {
+    padding-top: 20px;
+  }
+  .warmup .actions {
+    justify-content: flex-start;
+  }
+  .recharts-wrapper {
+    font-size: 12px;
+  }
+}
+@media print {
+  header,
+  main > *:not(:has(.warmup)),
+  .warmup .actions,
+  .card:has(.warmup) > button {
+    display: none !important;
+  }
+  main.wrap,
+  .card,
+  .warmup {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    position: static;
+  }
+  .warmup article,
+  .warmup p {
+    color: black;
+    font-size: 22pt;
+    break-inside: avoid;
+  }
+  .warmup .formula {
+    white-space: normal;
+    overflow: visible;
+  }
+  body {
+    background: white;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
