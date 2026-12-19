@@ -213,6 +213,230 @@ const extra = [
       "Compara los casos favorables con el total.",
     ],
   ],
+  [
+    [
+      "Length conversions",
+      "Which unit is smaller?",
+      "Think about how many centimeters fit in a meter.",
+      "Scale the length by the conversion factor.",
+    ],
+    [
+      "Conversión de longitudes",
+      "¿Qué unidad es menor?",
+      "Piensa cuántos centímetros caben en un metro.",
+      "Aplica el factor de conversión a la longitud.",
+    ],
+  ],
+  [
+    [
+      "Hours and minutes",
+      "Which parts of the duration are already in minutes?",
+      "Convert whole hours first.",
+      "Combine the durations in the same units.",
+    ],
+    [
+      "Horas y minutos",
+      "¿Qué parte de la duración ya está en minutos?",
+      "Convierte primero las horas completas.",
+      "Suma las duraciones en la misma unidad.",
+    ],
+  ],
+  [
+    [
+      "Making change",
+      "How much money should be left after paying?",
+      "Compare the price with the cash given.",
+      "Count up from the price to the amount paid.",
+    ],
+    [
+      "Calcular el cambio",
+      "¿Cuánto dinero debe sobrar después de pagar?",
+      "Compara el precio con el dinero entregado.",
+      "Cuenta desde el precio hasta la cantidad entregada.",
+    ],
+  ],
+  [
+    [
+      "Unit prices",
+      "What would a single item cost?",
+      "Identify the total cost and the number of items.",
+      "Split the cost into equal shares.",
+    ],
+    [
+      "Precio por unidad",
+      "¿Cuánto cuesta un solo artículo?",
+      "Identifica el costo total y la cantidad de artículos.",
+      "Divide el costo en partes iguales.",
+    ],
+  ],
+  [
+    [
+      "Midpoints",
+      "Where is the halfway point horizontally?",
+      "Use only the horizontal coordinates.",
+      "Average the two horizontal positions.",
+    ],
+    [
+      "Puntos medios",
+      "¿Dónde está el punto medio horizontal?",
+      "Usa solo las coordenadas horizontales.",
+      "Calcula el promedio de ambas posiciones horizontales.",
+    ],
+  ],
+  [
+    [
+      "Reflections",
+      "Which coordinate changes across the horizontal axis?",
+      "Keep the distance to the axis unchanged.",
+      "Move the point to the opposite side.",
+    ],
+    [
+      "Reflexiones",
+      "¿Qué coordenada cambia al reflejar en el eje horizontal?",
+      "Conserva la distancia al eje.",
+      "Mueve el punto al lado opuesto.",
+    ],
+  ],
+  [
+    [
+      "Function evaluation",
+      "Where does the input go in the rule?",
+      "Replace each variable with the input in parentheses.",
+      "Multiply before adding.",
+    ],
+    [
+      "Evaluación de funciones",
+      "¿Dónde va el valor de entrada en la regla?",
+      "Sustituye cada variable por la entrada entre paréntesis.",
+      "Multiplica antes de sumar.",
+    ],
+  ],
+  [
+    [
+      "Function composition",
+      "Which function acts on the input first?",
+      "Start with the innermost parentheses.",
+      "Use that output as the next input.",
+    ],
+    [
+      "Composición de funciones",
+      "¿Qué función se aplica primero a la entrada?",
+      "Empieza por los paréntesis interiores.",
+      "Usa el resultado como la siguiente entrada.",
+    ],
+  ],
+  [
+    [
+      "Factored roots",
+      "What makes a product vanish?",
+      "Look at each factor separately.",
+      "Compare the roots and choose the larger one.",
+    ],
+    [
+      "Raíces de factores",
+      "¿Cuándo se anula un producto?",
+      "Examina cada factor por separado.",
+      "Compara las raíces y elige la mayor.",
+    ],
+  ],
+  [
+    [
+      "Vertex form",
+      "When is the squared expression smallest?",
+      "Look for the horizontal shift inside the parentheses.",
+      "Find the input that makes the squared term vanish.",
+    ],
+    [
+      "Forma de vértice",
+      "¿Cuándo es mínima la expresión al cuadrado?",
+      "Observa el desplazamiento horizontal dentro del paréntesis.",
+      "Busca la entrada que anula el término al cuadrado.",
+    ],
+  ],
+  [
+    [
+      "Sine ratios",
+      "Which side lies opposite the marked angle?",
+      "Identify the hypotenuse first.",
+      "Compare the opposite side with the hypotenuse.",
+    ],
+    [
+      "Razón seno",
+      "¿Qué lado está frente al ángulo marcado?",
+      "Identifica primero la hipotenusa.",
+      "Compara el cateto opuesto con la hipotenusa.",
+    ],
+  ],
+  [
+    [
+      "Tangent ratios",
+      "Which two legs are measured relative to the angle?",
+      "Label the opposite and adjacent legs.",
+      "Keep their order when forming the ratio.",
+    ],
+    [
+      "Razón tangente",
+      "¿Cómo se ubican los catetos respecto al ángulo?",
+      "Identifica los catetos opuesto y adyacente.",
+      "Conserva su orden al formar la razón.",
+    ],
+  ],
+  [
+    [
+      "Exponential growth",
+      "How many times does the starting value grow?",
+      "Separate the initial amount from the growth factor.",
+      "Raise the growth factor to the number of periods.",
+    ],
+    [
+      "Crecimiento exponencial",
+      "¿Cuántas veces crece el valor inicial?",
+      "Separa la cantidad inicial del factor de crecimiento.",
+      "Eleva el factor al número de períodos.",
+    ],
+  ],
+  [
+    [
+      "Logarithms",
+      "Which exponent produces the number inside the logarithm?",
+      "Read the smaller number as the base.",
+      "Rewrite the question as a power with a missing exponent.",
+    ],
+    [
+      "Logaritmos",
+      "¿Qué exponente produce el número dentro del logaritmo?",
+      "Lee el subíndice como la base.",
+      "Reescribe la pregunta como una potencia con exponente desconocido.",
+    ],
+  ],
+  [
+    [
+      "Derivatives at a point",
+      "How does the power rule change each term?",
+      "Differentiate before substituting the input.",
+      "Check the coefficient of the linear term.",
+    ],
+    [
+      "Derivadas en un punto",
+      "¿Cómo cambia cada término con la regla de la potencia?",
+      "Deriva antes de sustituir la entrada.",
+      "Revisa el coeficiente del término lineal.",
+    ],
+  ],
+  [
+    [
+      "Definite integrals",
+      "What shape lies under the line over this interval?",
+      "Find the height at the upper endpoint.",
+      "Use the triangular region above the horizontal axis.",
+    ],
+    [
+      "Integrales definidas",
+      "¿Qué figura queda bajo la recta en este intervalo?",
+      "Halla la altura en el extremo superior.",
+      "Usa la región triangular sobre el eje horizontal.",
+    ],
+  ],
 ];
 export const practiceSkills = [...skills, ...extra.map((row) => row[0])];
 export const practiceSpanish = [...spanish, ...extra.map((row) => row[1])];
@@ -227,4 +451,16 @@ export const topics = [
     es: "Datos y probabilidad",
     ids: [29, 30, 31, 13],
   },
+  { name: "Measurement", es: "Medidas", ids: [32, 33] },
+  { name: "Money math", es: "Dinero", ids: [34, 35] },
+  { name: "Coordinate plane", es: "Plano cartesiano", ids: [36, 37] },
+  { name: "Functions", es: "Funciones", ids: [38, 39] },
+  { name: "Quadratics", es: "Cuadráticas", ids: [40, 41] },
+  { name: "Trigonometry", es: "Trigonometría", ids: [42, 43] },
+  {
+    name: "Exponents & logarithms",
+    es: "Potencias y logaritmos",
+    ids: [44, 45],
+  },
+  { name: "Intro to calculus", es: "Introducción al cálculo", ids: [46, 47] },
 ];

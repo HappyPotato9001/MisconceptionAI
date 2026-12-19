@@ -9,7 +9,22 @@ try {
   const topic = p.locator(".topicbar select").first(),
     skill = p.locator(".topicbar select").last();
   await p.getByLabel("Your answer").waitFor();
-  assert.equal(await skill.locator("option").count(), 32);
+  assert.equal(await skill.locator("option").count(), 48);
+  assert.equal(await topic.locator("option").count(), 15);
+  for (let i = 6; i < 14; i++) {
+    await topic.selectOption(String(i));
+    await p.getByLabel("Your answer").waitFor();
+    assert.equal(await skill.inputValue(), String(32 + 2 * (i - 6)));
+    await p.getByText("Mix it up").click();
+    await p.getByLabel("Your answer").waitFor();
+    assert.equal(await skill.inputValue(), String(33 + 2 * (i - 6)));
+    assert.equal(await p.locator(".equation .katex").count(), 1);
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+  }
   await topic.selectOption("4");
   await p.getByText("Find the missing angle in degrees").waitFor();
   assert.equal(await skill.locator("option").count(), 4);
@@ -32,7 +47,7 @@ try {
   );
   assert.equal(await p.locator(".equation .katex").count(), 1);
   console.log(
-    "32 skills, topic filtering, shuffle, bilingual probability and worked example OK",
+    "48 skills, topic filtering, shuffle, bilingual probability and worked example OK",
   );
 } finally {
   await b.close();

@@ -60,6 +60,49 @@ export default function Practice() {
     next(options[Math.floor(Math.random() * options.length)]);
   }
   const directions: Record<number, string> = {
+    32: l("Convert meters to centimeters", "Convierte metros a centímetros"),
+    33: l("Express the duration in minutes", "Expresa la duración en minutos"),
+    34: l("Find the change in dollars", "Calcula el cambio en dólares"),
+    35: l(
+      "Find the price of one item in dollars",
+      "Calcula el precio de un artículo en dólares",
+    ),
+    36: l(
+      "Find the x-coordinate of the midpoint",
+      "Halla la coordenada x del punto medio",
+    ),
+    37: l(
+      "Reflect P across the x-axis. What is the new y-coordinate?",
+      "Refleja P sobre el eje x. ¿Cuál es la nueva coordenada y?",
+    ),
+    38: l(
+      "Evaluate the function at the given input",
+      "Evalúa la función en el valor indicado",
+    ),
+    39: l("Evaluate the composition", "Evalúa la composición"),
+    40: l("Find the larger root", "Halla la raíz mayor"),
+    41: l(
+      "Find the x-coordinate of the vertex",
+      "Halla la coordenada x del vértice",
+    ),
+    42: l(
+      "Use the opposite side and hypotenuse. Enter the sine as a fraction.",
+      "Usa el cateto opuesto y la hipotenusa. Escribe el seno como fracción.",
+    ),
+    43: l(
+      "Use the opposite and adjacent sides. Enter the tangent as a fraction.",
+      "Usa los catetos opuesto y adyacente. Escribe la tangente como fracción.",
+    ),
+    44: l(
+      "Find the population after the given number of periods",
+      "Halla la población tras los períodos indicados",
+    ),
+    45: l("Evaluate the logarithm", "Calcula el logaritmo"),
+    46: l(
+      "Find the derivative at the given input",
+      "Calcula la derivada en el punto indicado",
+    ),
+    47: l("Evaluate the definite integral", "Calcula la integral definida"),
     18: l("Find the remainder", "Halla el residuo"),
     22: l("Find the discounted price", "Calcula el precio final"),
     24: l(

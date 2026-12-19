@@ -152,6 +152,154 @@ export function more(id: number, a: number, b: number, challenge: boolean) {
         steps: ["\\frac{" + d + "}{" + total + "}", "\\frac{1}{" + c + "}"],
       };
     }
+    case 32: {
+      const meters = a + b / 10;
+      return make(
+        meters + "\\,\\mathrm{m}=\\square\\,\\mathrm{cm}",
+        a * 100 + b * 10,
+        meters + "\\times100",
+        a * 100 + "+" + b * 10,
+      );
+    }
+    case 33:
+      return make(
+        a +
+          "\\,\\mathrm{h}\\;" +
+          b * 7 +
+          "\\,\\mathrm{min}=\\square\\,\\mathrm{min}",
+        a * 60 + b * 7,
+        a + "\\times60+" + b * 7,
+        a * 60 + "+" + b * 7,
+      );
+    case 34: {
+      const cash = 10 * a,
+        price = 6 * a + b / 4;
+      return make(
+        "\\$" + cash + "-\\$" + price.toFixed(2),
+        cash - price,
+        cash + "-" + 6 * a + "-" + b / 4,
+        4 * a + "-" + b / 4,
+      );
+    }
+    case 35:
+      return make(
+        c +
+          "\\longrightarrow \\$" +
+          ((d * c) / 2).toFixed(2) +
+          "\\qquad 1\\longrightarrow\\$\\square",
+        d / 2,
+        "\\frac{" + (d * c) / 2 + "}{" + c + "}",
+        "\\frac{" + d + "}{2}",
+      );
+    case 36: {
+      const x = sign * a;
+      return make(
+        "A(" + x + "," + b + "),\\;B(" + (x + 2 * b) + "," + c + ")",
+        x + b,
+        "\\frac{" +
+          x +
+          "+" +
+          (x + 2 * b < 0 ? "(" + (x + 2 * b) + ")" : x + 2 * b) +
+          "}{2}",
+        "\\frac{" + (2 * x + 2 * b) + "}{2}",
+      );
+    }
+    case 37:
+      return make(
+        "P=(" + b + "," + sign * d + ")",
+        -sign * d,
+        "(x,y)\\mapsto(x,-y)",
+        "y'=-(" + sign * d + ")",
+      );
+    case 38:
+      return make(
+        "f(x)=" + b + "x+" + c + ",\\quad f(" + sign * a + ")",
+        sign * b * a + c,
+        b + "(" + sign * a + ")+" + c,
+        sign * b * a + "+" + c,
+      );
+    case 39:
+      return make(
+        "f(x)=" + b + "x,\\;g(x)=x+" + c + ",\\; f(g(" + a + "))",
+        b * (a + c),
+        "g(" + a + ")=" + a + "+" + c,
+        "f(" + (a + c) + ")=" + b + "(" + (a + c) + ")",
+      );
+    case 40:
+      return make(
+        "(x-" + a + ")(x-" + d + ")=0",
+        d,
+        "x-" + a + "=0\\quad\\text{or}\\quad x-" + d + "=0",
+        a + "<" + d,
+      );
+    case 41:
+      return make(
+        "y=" + b + "(x" + (challenge ? "+" : "-") + a + ")^2+" + c,
+        sign * a,
+        "(x" + (challenge ? "+" : "-") + a + ")^2=0",
+        "x" + (challenge ? "+" : "-") + a + "=0",
+      );
+    case 42: {
+      const h = a + 2 * b;
+      return {
+        prompt:
+          "\\mathrm{opp}=" +
+          a +
+          ",\\;\\mathrm{hyp}=" +
+          h +
+          ",\\;\\sin\\theta=\\square",
+        answer: a / h,
+        steps: [
+          "\\sin\\theta=" + a + "\\div " + h,
+          "\\frac{" + a + "}{" + h + "}",
+        ],
+      };
+    }
+    case 43:
+      return {
+        prompt:
+          "\\mathrm{opp}=" +
+          a +
+          ",\\;\\mathrm{adj}=" +
+          b +
+          ",\\;\\tan\\theta=\\square",
+        answer: a / b,
+        steps: [
+          "\\tan\\theta=" + a + "\\div " + b,
+          "\\frac{" + a + "}{" + b + "}",
+        ],
+      };
+    case 44:
+      return make(
+        "N(t)=" + a + "\\cdot 2^t,\\quad N(" + b + ")",
+        a * 2 ** b,
+        a + "\\cdot 2^{" + b + "}",
+        a + "\\cdot " + 2 ** b,
+      );
+    case 45: {
+      const base = challenge ? 3 : 2,
+        power = a + b - 2;
+      return make(
+        "\\log_{" + base + "}(" + base ** power + ")",
+        power,
+        base + "^x=" + base ** power,
+        base ** power + "=" + base + "^{" + power + "}",
+      );
+    }
+    case 46:
+      return make(
+        "f(x)=" + b + "x^2+" + c + "x,\\quad f'(" + sign * a + ")",
+        2 * b * sign * a + c,
+        "f'(x)=" + 2 * b + "x+" + c,
+        2 * b + "(" + sign * a + ")+" + c,
+      );
+    case 47:
+      return make(
+        "\\int_0^{" + a + "}" + 2 * b + "x\\,dx",
+        b * a * a,
+        "\\left[" + b + "x^2\\right]_0^{" + a + "}",
+        b + "\\cdot " + a + "^2-0",
+      );
     default:
       throw Error("Unknown skill");
   }
