@@ -61,6 +61,11 @@ export function Tour({
         <small>
           {l("Judge demo", "Demo para jueces")} · {step}/4
         </small>
+        <div className="stepsBar" aria-hidden="true">
+          {titles.map((t, i) => (
+            <span key={t} className={i < step ? "filled" : ""} />
+          ))}
+        </div>
         <h2>{titles[step - 1]}</h2>
         <p>{notes[step - 1]}</p>
       </div>
@@ -121,6 +126,7 @@ export function Bkt({
 }
 export type Extracted = { latex: string; confidence?: number };
 export function Explain({
+  match,
   sample,
   work,
   scan,
@@ -132,6 +138,7 @@ export function Explain({
   passed,
   change,
 }: {
+  match?: { similarity: number; uncertain: boolean };
   sample: number;
   work: string[];
   scan: Extracted[];
@@ -152,7 +159,10 @@ export function Explain({
       </summary>
       <p>
         {demo
-          ? l("Demo · Rule-based comparison", "Demo · Comparación por reglas")
+          ? l(
+              "Demo · Math check + trained classifier",
+              "Demo · Verificación y clasificación entrenada",
+            )
           : l("Model-assisted review", "Revisión con IA")}{" "}
         ·{" "}
         {index > 0
@@ -169,6 +179,32 @@ export function Explain({
             )}
       </p>
 
+      {match && (
+        <div className="modelNote">
+          <b>
+            {match.uncertain
+              ? l("No reliable category", "Sin categoría fiable")
+              : l("Closest pattern · ", "Patrón más cercano · ") +
+                tr(skills[skill][0])}
+          </b>
+          <p>
+            {l(
+              "A nearest-centroid classifier compares operators and repeated numbers in adjacent lines with six groups of synthetic examples.",
+              "Un clasificador de centroides compara operaciones y números repetidos en líneas consecutivas con seis grupos de ejemplos sintéticos.",
+            )}
+          </p>
+          <p>
+            {l("Top similarity", "Similitud máxima")} · {match.similarity}/100.{" "}
+            {l(
+              "This measures resemblance, not the probability that a diagnosis is correct.",
+              "Mide el parecido, no la probabilidad de que el diagnóstico sea correcto.",
+            )}
+          </p>
+          <a href="/impact#evidence" target="_blank" rel="noreferrer">
+            {l("See model tests ↗", "Ver las pruebas ↗")}
+          </a>
+        </div>
+      )}
       <b>{l("Transcription and confidence", "Transcripción y confianza")}</b>
       {(sample >= 0
         ? samples[sample].slice(2).map((latex): Extracted => ({ latex }))

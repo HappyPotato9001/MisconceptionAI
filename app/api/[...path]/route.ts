@@ -1,3 +1,4 @@
+import { evaluate } from "../../../lib/evaluation";
 import { checkGuidance } from "../../../lib/safety";
 import { z } from "zod";
 import { DemoProvider, provider } from "../../../lib/provider";
@@ -22,9 +23,20 @@ export async function POST(req: Request) {
     const {
       classCode: code,
       judge,
+      event,
       ...body
     } = z
       .object({
+        event: z
+          .object({
+            skill: z
+              .int()
+              .min(0)
+              .max(skills.length - 1),
+            resolved: z.boolean(),
+          })
+          .nullish()
+          .catch(null),
         judge: z.boolean().default(false),
         classCode: z.string().regex(/^[A-Z0-9-]{1,20}$/),
       })
@@ -33,6 +45,8 @@ export async function POST(req: Request) {
     const engine = judge ? new DemoProvider() : provider;
     const path = new URL(req.url).pathname.slice(5);
     switch (path) {
+      case "evaluate":
+        return json(await evaluate());
       case "scan": {
         const { image } = z
           .strictObject({
@@ -108,9 +122,9 @@ export async function POST(req: Request) {
         });
       }
       case "teacher/analytics":
-        return json(await analytics(code, judge));
+        return json(await analytics(code, judge, event));
       case "teacher/warmup": {
-        const { rank } = await analytics(code, judge);
+        const { rank } = await analytics(code, judge, event);
         return json({
           items: rank.slice(0, 2).map(({ skill }) => ({
             latex: problem(skill, 0.55, Math.floor(Math.random() * 100))[0],

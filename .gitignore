@@ -5,3 +5,5 @@ node_modules
 *.db*
 .vercel
 *.tsbuildinfo
+MisconceptionAI-team-draft*.html
+competition/*.pdf

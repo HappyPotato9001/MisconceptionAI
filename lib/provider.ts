@@ -1,3 +1,4 @@
+import { classify } from "./classifier";
 import { z } from "zod";
 import { clean, equivalent, signature, close } from "./math";
 import { skills } from "./taxonomy";
@@ -39,18 +40,8 @@ export class DemoProvider {
           (s[0] === 2 && !close(s[1], 0)) ||
           (i && !equivalent(work[i - 1], work[i]))
         ) {
-          const skill = prev.includes("-(-")
-            ? 2
-            : /\d\*\([^)]*x/.test(prev)
-              ? 0
-              : prev.includes("/") && prev.includes("+")
-                ? 1
-                : prev.includes("=")
-                  ? 4
-                  : prev.includes("*") && prev.includes("+")
-                    ? 3
-                    : 16;
-          return { index: i, skill, ...guard(skill) };
+          const { skill, match } = classify(prev, work[i]);
+          return { index: i, skill, match, ...guard(skill) };
         }
       }
       return { index: -1, skill: 16, ...guard(16) };

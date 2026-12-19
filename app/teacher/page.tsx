@@ -54,11 +54,45 @@ export default function Teacher() {
         <h1>{l("Class insights", "Resumen de la clase")}</h1>
         {data && <Export data={data} code={code} />}
       </div>
-      {data?.temporary && (
+      {judge && data?.sampleEvent && (
+        <div className="modelNote">
+          <b>
+            {l(
+              "Your walkthrough added one sample diagnosis",
+              "El recorrido añadió un diagnóstico de muestra",
+            )}{" "}
+            · {tr(skills[data.sampleEvent.skill][0])}
+          </b>
+          <p>
+            {data.sampleEvent.resolved
+              ? l(
+                  "The corrected step counts toward self-resolution.",
+                  "La corrección cuenta como autocorrección.",
+                )
+              : l(
+                  "The step is still marked for review.",
+                  "El paso sigue pendiente de revisión.",
+                )}{" "}
+            {l(
+              "This report combines it with synthetic class data. Nothing was saved to a real class.",
+              "Se combina con datos simulados. No se guardó nada en una clase real.",
+            )}
+          </p>
+        </div>
+      )}
+      {data?.temporary && !judge && (
         <small>
           {l(
             "Temporary demo data · resets when the server restarts",
             "Datos de muestra temporales",
+          )}
+        </small>
+      )}
+      {code === "DEMO" && !judge && (
+        <small>
+          {l(
+            "Demo class · Includes synthetic submissions",
+            "Clase demo · Incluye entregas simuladas",
           )}
         </small>
       )}

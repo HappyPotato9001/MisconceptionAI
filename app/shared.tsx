@@ -11,13 +11,17 @@ import {
 import { Language, useLanguage } from "./locale";
 import { Play, Languages, Contrast, Type, ShieldCheck } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { tourEvent } from "../lib/tourEvent";
 import { read, save } from "../lib/device";
 export { MathLine } from "./MathRenderer";
 import type { Attempt, Task } from "../lib/practice";
 import type { analytics } from "../lib/db";
+import type { Report } from "../lib/evaluation";
 type Responses = {
+  evaluate: Report;
   scan: { lines: { latex: string; confidence?: number }[] };
   diagnose: {
+    match?: { similarity: number; uncertain: boolean };
     taxonomyId: string;
     passed: boolean;
     id: string;
@@ -228,6 +232,7 @@ export function useApi() {
     return () => clearInterval(timer);
   }, [busy]);
   const messages: Record<string, string[]> = {
+    evaluate: ["Testing sample work…", "Checking classifications…"],
     scan: ["Reading handwriting…", "Organizing lines…"],
     diagnose: [
       "Checking Step 1…",
@@ -259,7 +264,14 @@ export function useApi() {
           path === "diagnose" ? 45000 : path === "verify-step" ? 22000 : 18000,
         ),
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ classCode: code, judge: isJudge(), ...data }),
+        body: JSON.stringify({
+          classCode: code,
+          judge: isJudge(),
+          ...(isJudge() && path.startsWith("teacher/")
+            ? { event: tourEvent() }
+            : {}),
+          ...data,
+        }),
       });
       const r = await res.json();
       if (version !== latest.current) return;
@@ -294,6 +306,7 @@ export function useApi() {
             {es
               ? (
                   {
+                    evaluate: "Evaluando casos…",
                     scan: "Leyendo la escritura…",
                     diagnose: [
                       "Verificando los pasos…",

@@ -9,6 +9,7 @@ import {
   Users,
   Accessibility,
 } from "lucide-react";
+import Evidence from "./Evidence";
 import { useLanguage } from "../locale";
 export default function Impact() {
   const { l } = useLanguage();
@@ -30,8 +31,8 @@ export default function Impact() {
     [
       l("Misconception classifier", "Clasificación del error"),
       l(
-        "Select one of 17 teaching categories and its guiding question.",
-        "Elige una de las 17 categorías y su pregunta guía.",
+        "The demo compares six learned patterns. A connected model can use all 17 categories.",
+        "La demo compara seis patrones aprendidos. El modelo conectado puede usar las 17 categorías.",
       ),
     ],
     [
@@ -74,21 +75,36 @@ export default function Impact() {
   ];
   return (
     <>
-      <small className="eyebrow">
-        {l("Impact & responsible AI", "Impacto e IA responsable")}
-      </small>
-      <h1>
+      <section className="mission">
+        <small className="eyebrow">
+          {l("Impact & responsible AI", "Impacto e IA responsable")}
+        </small>
+        <h1>
+          {l(
+            "One wrong step can hide a lot of good thinking.",
+            "Un error puede ocultar muchos aciertos.",
+          )}
+        </h1>
+        <p>
+          {l(
+            "A teacher collecting a class of worksheets can see who missed a problem. Finding where each student got stuck takes longer. MisconceptionAI flags one transition, asks the student to rethink it and groups recurring difficulties into a five-minute class activity.",
+            "Al revisar trabajos, el docente ve quién falló. Localizar el paso exacto requiere más tiempo. MisconceptionAI señala una transición, invita a revisarla y reúne las dificultades comunes en una actividad de cinco minutos.",
+          )}
+        </p>
+        <div className="actions">
+          <a href="/?judge=1" className="primary">
+            {l("Try the guided demo", "Probar la demo guiada")}
+          </a>
+          <a href="#video">{l("Watch video", "Ver video")}</a>
+          <a href="#evidence">{l("See test results ↓", "Ver resultados ↓")}</a>
+        </div>
+      </section>
+      <h2>
         {l(
-          "Help students find their own next step.",
-          "Ayuda para descubrir el próximo paso.",
+          "From a worksheet to a teaching decision",
+          "Del ejercicio a la decisión docente",
         )}
-      </h1>
-      <p>
-        {l(
-          "A student sees one question. A teacher sees which idea the class needs to revisit.",
-          "El estudiante ve una pregunta. El docente ve qué concepto conviene repasar.",
-        )}
-      </p>
+      </h2>
       <ol className="pipeline">
         {pipeline.map(([name, text], i) => {
           const Icon = [ScanLine, ListChecks, Tags, ChartNoAxesCombined][i];
@@ -102,6 +118,60 @@ export default function Impact() {
           );
         })}
       </ol>
+      <Evidence />
+      <section className="card screening" id="video">
+        <small className="eyebrow">
+          {l("Project film · 1 min 44 sec", "Video del proyecto · 1 min 44 s")}
+        </small>
+        <h2>
+          {l(
+            "From a student’s mistake to tomorrow’s lesson",
+            "Del error de un estudiante a la lección de mañana",
+          )}
+        </h2>
+        <p>
+          {l(
+            "Silent walkthrough with English captions. The interactive tour is also available in Spanish.",
+            "Video sin sonido con subtítulos en inglés. El recorrido interactivo también está en español.",
+          )}
+        </p>
+        <video
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={l(
+            "MisconceptionAI walkthrough",
+            "Demostración de MisconceptionAI",
+          )}
+          src="/walkthrough.mp4"
+        />
+        <div className="actions">
+          <a href="/walkthrough.mp4">{l("Open video", "Abrir video")}</a>
+          <a href="/walkthrough.txt">
+            {l("Read transcript", "Leer transcripción")}
+          </a>
+        </div>
+      </section>
+      <section className="pilot card">
+        <h2>
+          {l(
+            "What would count as classroom impact?",
+            "¿Cómo medir el impacto en clase?",
+          )}
+        </h2>
+        <p>
+          {l(
+            "In a school-approved pilot, compare ordinary feedback with guided questions on matched problems. Ask teachers to label the first error independently. Measure corrections without help, success on a new problem a week later, and minutes spent reviewing work. Check results separately by language and input method.",
+            "En una prueba autorizada, compara los comentarios habituales con preguntas guiadas en ejercicios similares. Pide a docentes que identifiquen el primer error de forma independiente. Mide las correcciones autónomas, el desempeño una semana después y el tiempo de revisión. Compara los idiomas y métodos de entrada.",
+          )}
+        </p>
+        <strong>
+          {l(
+            "Proposed pilot · No classroom outcomes claimed",
+            "Prueba propuesta · Sin resultados de aula todavía",
+          )}
+        </strong>
+      </section>
       <div className="split policies">
         {policies.map(([name, text], i) => {
           const Icon = [LockKeyhole, ShieldCheck, Users, Accessibility][i];
@@ -114,6 +184,21 @@ export default function Impact() {
           );
         })}
       </div>
+      <footer className="credits">
+        <b>{l("Methods & credits", "Métodos y créditos")}</b>
+        <p>
+          {l(
+            "Built with coding assistance from OpenAI Codex. The demo uses synthetic data, a nearest-centroid classifier and Bayesian knowledge tracing. No external language model is needed for the guided tour.",
+            "Creado con ayuda de OpenAI Codex. La demo usa datos sintéticos, un clasificador de centroides y seguimiento bayesiano. El recorrido no requiere un modelo de lenguaje externo.",
+          )}
+        </p>
+        <a href="https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html">
+          {l(
+            "Presidential SI Challenge requirements ↗",
+            "Requisitos del concurso SI ↗",
+          )}
+        </a>
+      </footer>
     </>
   );
 }

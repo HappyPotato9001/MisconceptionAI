@@ -69,3 +69,11 @@ Run the guided browser journey with a demo server running.
 ```sh
 node --import tsx tests/judge.mjs http://localhost:3000
 ```
+
+## Challenge edition
+
+Open the [guided demo](https://misconception-ai.vercel.app/?judge=1) or [live model check](https://misconception-ai.vercel.app/impact#evidence). The demo uses prepared transcription, arithmetic/linear equivalence checks and a six-label nearest-centroid classifier. The 17-category taxonomy is available to the optional remote model. Adaptive practice covers 48 skills independently of classification coverage.
+
+The model in lib/classifier.ts fits normalized character patterns and numeric reuse from 136 synthetic pairs. It defers to a generic check for low similarity, a small margin or incompatible evidence. lib/evaluation.ts contains 30 synthetic development cases. The set informed development and is not independent validation. No student outcomes or OCR measurements are inferred. Reproduce via npm test or POST /api/evaluate with a JSON classCode of DEMO. Judge sessions carry only a category and correction flag in tab storage to illustrate a single report update. No class records are changed.
+
+Open competition/workbook.html locally for the team’s own proposal, credits and print export. Drafts must be downloaded before leaving the page. Never commit filled workbooks or identifiable student work. The reference is the [Presidential SI Challenge Student Standard Track guidance](https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html). Confirm current rules and eligibility separately.

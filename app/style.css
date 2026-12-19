@@ -1440,3 +1440,248 @@ nav a {
     width: 100%;
   }
 }
+.welcome,
+.quickstart,
+.switchSample,
+.stepsBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.welcome {
+  justify-content: space-between;
+  margin: 0 0 30px;
+}
+.welcome h1,
+.mission h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.048em;
+}
+.welcome p,
+.mission p {
+  font-size: 18px;
+  max-width: 660px;
+}
+.quickstart a:not(.primary),
+.modelNote a,
+.credits a {
+  color: #3833b0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+.quickstart .primary {
+  padding: 14px 19px;
+}
+.switchSample {
+  gap: 7px;
+}
+.switchSample button {
+  font-size: 14px;
+  padding: 10px 15px;
+}
+.switchSample [aria-pressed="true"] {
+  background: #4039be;
+  color: white;
+}
+.stepsBar {
+  gap: 5px;
+  margin: 9px 0 14px;
+}
+.stepsBar span {
+  height: 5px;
+  background: #cfd5ed;
+  border-radius: 5px;
+  width: 40px;
+}
+.stepsBar .filled {
+  background: #4947dc;
+}
+.modelNote {
+  padding: 18px;
+  border-radius: 14px;
+  background: #f1f4ff;
+  border-left: 4px solid #4747c4;
+  margin: 16px 0;
+}
+.modelNote p {
+  color: #384668;
+  margin: 6px 0;
+}
+.mission {
+  background: #1b2451;
+  border-radius: 25px;
+  padding: clamp(24px, 5vw, 54px);
+  margin-bottom: 35px;
+  color: white;
+}
+.mission h1 {
+  max-width: 790px;
+}
+.mission small {
+  color: #aabfff;
+}
+.mission p {
+  max-width: 810px;
+  color: #e0e7ff;
+  line-height: 1.65;
+}
+.mission .actions {
+  margin-bottom: 0;
+}
+.mission .actions a:not(.primary) {
+  color: white;
+}
+.mission .primary {
+  background: white;
+  color: #292578;
+  border: 0;
+}
+.lab {
+  scroll-margin-top: 16px;
+  padding: clamp(18px, 3vw, 34px);
+}
+.lab h2,
+.pilot h2 {
+  font-size: clamp(22px, 3vw, 28px);
+}
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 26px 0;
+}
+.scores > div {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #dce4f1;
+  background: #f9fbff;
+}
+.scores strong {
+  display: block;
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: #3934ba;
+}
+.scores strong span {
+  color: #55647e;
+  font-size: 20px;
+}
+.scores p,
+.method,
+.credits p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.scores p {
+  margin-top: 5px;
+}
+.tableScroll {
+  max-height: 340px;
+  overflow: auto;
+  margin-bottom: 18px;
+}
+.tableScroll table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.tableScroll :is(td, th) {
+  padding: 10px;
+  border-bottom: 1px solid #dee5ee;
+}
+.tableScroll th {
+  position: sticky;
+  top: 0;
+  background: #e9effa;
+}
+.review {
+  background: #fff1da;
+  color: #753e00;
+}
+.pilot {
+  margin: 24px 0;
+}
+.pilot strong {
+  display: block;
+  color: #10604d;
+  margin-top: 12px;
+}
+.credits {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.credits p {
+  margin: 8px 0;
+}
+.contrast .mission,
+.contrast .mission :is(small, p, a:not(.primary)),
+.contrast .modelNote,
+.contrast .scores > div {
+  background: white;
+  color: black;
+  border: 1px solid black;
+}
+.contrast .mission .primary {
+  background: #00166f;
+  color: white;
+}
+.largeText .mission h1,
+.largeText .welcome h1 {
+  letter-spacing: 0;
+}
+@media (max-width: 800px) {
+  .scores {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .scores > div {
+    padding: 12px;
+  }
+  .scores strong {
+    font-size: 29px;
+  }
+  .welcome p,
+  .mission p {
+    font-size: 16px;
+  }
+  .welcome {
+    margin-bottom: 20px;
+  }
+  .quickstart {
+    gap: 12px;
+  }
+  .quickstart a {
+    font-size: 14px;
+  }
+  .quickstart .primary {
+    padding: 12px;
+  }
+  .switchSample button {
+    font-size: 13px;
+    padding: 7px;
+  }
+}
+.screening {
+  margin-top: 24px;
+}
+.screening video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  margin: 18px auto 0;
+  background: #152141;
+  border-radius: 14px;
+}
+.screening .actions {
+  margin: 12px 0 0;
+  gap: 22px;
+}

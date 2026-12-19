@@ -108,3 +108,13 @@ test("topic groups cover all skills with bilingual guidance and distinct worked 
     }
   }
 });
+import { evaluate } from "../lib/evaluation";
+test("demo evaluation includes valid controls and flags ambiguous patterns", async () => {
+  const report = await evaluate();
+  assert.equal(report.correctSteps, 30);
+  assert.equal(report.checked, 24);
+  assert.ok(report.labels >= 22);
+  assert.equal(report.rows.filter((row) => row.expected === -1).length, 6);
+  assert.equal(report.rows.find((row) => row.caseId === 16)?.deferred, true);
+  assert.ok(report.rows.every((r) => r.predicted === r.expected || r.deferred));
+});

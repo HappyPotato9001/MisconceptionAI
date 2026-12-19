@@ -1,5 +1,6 @@
 "use client";
 import { useLanguage } from "./locale";
+import { tourEvent } from "../lib/tourEvent";
 import { read, save } from "../lib/device";
 import { update } from "../lib/bkt";
 import { Tour, Explain, type Extracted } from "./Tour";
@@ -37,6 +38,7 @@ export default function Home() {
     [work, set] = useState<string[]>([]),
     [drag, hover] = useState(false),
     [result, show] = useState<{
+      match?: { similarity: number; uncertain: boolean };
       taxonomyId: string;
       passed: boolean;
       id: string;
@@ -53,6 +55,7 @@ export default function Home() {
     [change, score] = useState<{ prior: number; after: number; ok: boolean }>();
   useEffect(() => {
     if (judge) {
+      tourEvent(-1);
       pick(0);
       set(samples[0].slice(2));
     }
@@ -111,7 +114,12 @@ export default function Home() {
             <button
               className="primary"
               disabled={busy || !work.length || work.some((v) => !v.trim())}
-              onClick={() => run("diagnose", { work }, show)}
+              onClick={() =>
+                run("diagnose", { work }, (r) => {
+                  if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                  show(r);
+                })
+              }
             >
               {l("Check sample", "Revisar muestra")} <ArrowRight />
             </button>
@@ -155,14 +163,28 @@ export default function Home() {
       </div>
       {!work.length ? (
         <>
-          <div className="intro">
-            <h1>{l("Check your math", "Revisa tus cálculos")}</h1>
-            <p>
-              {l(
-                "Upload or draw your work to find the first misstep and get hints to fix it.",
-                "Sube o escribe tus cálculos para encontrar el primer error y recibir pistas.",
-              )}
-            </p>
+          <div className="welcome">
+            <div>
+              <small className="eyebrow">
+                {l("Math workspace", "Espacio de matemáticas")}
+              </small>
+              <h1>
+                {l("Find the first misstep.", "Encuentra el primer error.")}
+              </h1>
+              <p>
+                {l(
+                  "Bring your math work. Get a question that helps you fix it yourself.",
+                  "Trae tus cálculos. Recibe una pregunta que te ayude a corregirlos.",
+                )}
+              </p>
+            </div>
+            <div className="quickstart">
+              <a className="primary" href="/?judge=1">
+                {l("Take the 60-second tour", "Recorrido de 60 segundos")}{" "}
+                <ArrowRight />
+              </a>
+              <a href="/impact#evidence">{l("Test the AI", "Evaluar la IA")}</a>
+            </div>
           </div>
           <div className="start">
             <section
@@ -236,8 +258,8 @@ export default function Home() {
               <h2>{l("Try a sample", "Prueba un ejemplo")}</h2>
               <p>
                 {l(
-                  "Explore with handwritten examples.",
-                  "Explora ejemplos escritos a mano.",
+                  "Instant feedback. No upload needed.",
+                  "Respuesta inmediata sin subir imágenes.",
                 )}
               </p>
               {samples.map(([name, topic, first, ...rest], i) => (
@@ -332,7 +354,7 @@ export default function Home() {
             <small className="mt-8">
               <FlaskConical />{" "}
               {l(
-                "Demo mode \u00b7 Type the lines for personal uploads.",
+                "Demo mode · Samples are transcribed. For your own work, enter the lines manually.",
                 "Modo demo · Transcribe las imágenes que subas.",
               )}
             </small>
@@ -344,6 +366,27 @@ export default function Home() {
             <button onClick={() => location.assign("/")}>
               {l("\u2190 Start over", "← Reiniciar")}
             </button>
+          )}
+          {judge && !result && (
+            <div
+              className="switchSample"
+              aria-label={l("Sample problem", "Ejemplo")}
+            >
+              {samples.map(([name, , ...lines], i) => (
+                <button
+                  disabled={busy}
+                  key={name}
+                  aria-pressed={sample === i}
+                  onClick={() => {
+                    pick(i);
+                    set(lines);
+                    warn("");
+                  }}
+                >
+                  {es ? ["Distribución", "Fracciones", "Signos"][i] : name}
+                </button>
+              ))}
+            </div>
           )}
           <h1 className="mt-5">
             {result
@@ -471,11 +514,30 @@ export default function Home() {
                   <button
                     className="primary"
                     disabled={busy || work.some((l) => !l.trim())}
-                    onClick={() => run("diagnose", { work }, show)}
+                    onClick={() =>
+                      run("diagnose", { work }, (r) => {
+                        if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                        show(r);
+                      })
+                    }
                   >
                     {l("Check steps", "Revisar pasos")} <ArrowRight />
                   </button>
                 </div>
+              )}
+              {result && !judge && (
+                <button
+                  onClick={() => {
+                    show(undefined);
+                    score(undefined);
+                    hint(0);
+                    type("");
+                    success(undefined);
+                    warn("");
+                  }}
+                >
+                  {l("Edit transcription", "Editar transcripción")}
+                </button>
               )}
               {idx === -1 && (
                 <p>
@@ -492,6 +554,14 @@ export default function Home() {
               <b className="text-amber-700">
                 {l("Step", "Paso")} {idx + 1} · {tr(skills[result.skill][0])}
               </b>
+              {result.match?.uncertain && (
+                <p>
+                  {l(
+                    "I found a change in the math, but I’m unsure why it happened. Let’s check it together.",
+                    "Detecté un cambio, pero no sé por qué ocurrió. Revisémoslo.",
+                  )}
+                </p>
+              )}
               <h2 className="my-4">{tr(result.question)}</h2>
               {result.hints.slice(0, level).map((h: string, i: number) => (
                 <p key={i}>
@@ -526,6 +596,7 @@ export default function Home() {
                       { work: work.slice(0, idx + 1), id: result.id, fix },
                       (r) => {
                         success(r.valid);
+                        if (judge && r.valid) tourEvent(result.skill, true);
                         if (!change) {
                           const start = Number(
                             read("mastery" + result.skill) ?? 0.2,
@@ -557,6 +628,7 @@ export default function Home() {
                 </form>
               )}
               <Explain
+                match={result.match}
                 index={idx}
                 demo={demo}
                 sample={sample}
