@@ -33,7 +33,7 @@ try {
   await page.route("**/api/practice/generate", (r) => r.abort(), { times: 1 });
   await page.goto(base + "/practice");
   await text("Retry").click();
-  await page.getByLabel("Fraction").click();
+  await page.getByRole("button", { name: "Fraction", exact: true }).click();
   const answer = page.getByLabel("Your answer");
   assert.equal(await answer.inputValue(), "()/()");
   await answer.fill("999");

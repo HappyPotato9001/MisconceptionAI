@@ -83,3 +83,28 @@ test("all bilingual feedback passes the allowlist and altered guidance is blocke
   });
   assert.equal(ids.size, skills.length);
 });
+import { practiceSkills, practiceSpanish, topics } from "../lib/catalog";
+import katex from "katex";
+test("topic groups cover all skills with bilingual guidance and distinct worked examples", () => {
+  assert.deepEqual(
+    topics.flatMap((t) => t.ids).sort((a, b) => a - b),
+    Array.from(practiceSkills.keys()),
+  );
+  for (let id = 17; id < practiceSkills.length; id++) {
+    assert.equal(practiceSpanish[id].length, practiceSkills[id].length);
+    for (const p of [0.2, 0.5, 0.9]) {
+      const variants = Array.from({ length: 20 }, (_, n) => problem(id, p, n));
+      assert.ok(new Set(variants.map((row) => row[0])).size >= 5);
+      for (const [n, [latex, value]] of variants.entries()) {
+        assert.ok(Number.isFinite(value));
+        const example = analogous(id, p, n);
+        assert.notEqual(latex, example.prompt);
+        const other = variants.find((row) => row[0] === example.prompt);
+        assert.ok(other && !close(other[1], value));
+        for (const s of [latex, ...example.steps])
+          katex.renderToString(s, { throwOnError: true });
+        assert.ok(close(numeric(example.steps.at(-1)!), other[1]));
+      }
+    }
+  }
+});

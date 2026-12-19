@@ -1,6 +1,7 @@
 import { checkGuidance } from "../../../lib/safety";
 import { z } from "zod";
-import { DemoProvider, provider, skillId } from "../../../lib/provider";
+import { DemoProvider, provider } from "../../../lib/provider";
+import { practiceSkills } from "../../../lib/catalog";
 import { skills } from "../../../lib/taxonomy";
 import { record, resolve, analytics } from "../../../lib/db";
 import { update, tier } from "../../../lib/bkt";
@@ -8,7 +9,13 @@ import { analogous, checkSteps } from "../../../lib/practice";
 import { problem, close, numeric } from "../../../lib/math";
 const line = z.string().trim().min(1).max(200);
 const work = z.array(line).min(1).max(20);
-const practice = { skill: skillId, p: z.number().min(0).max(1) };
+const practice = {
+  skill: z
+    .int()
+    .min(0)
+    .max(practiceSkills.length - 1),
+  p: z.number().min(0).max(1),
+};
 const json = Response.json.bind(Response);
 export async function POST(req: Request) {
   try {
@@ -95,7 +102,9 @@ export async function POST(req: Request) {
           index,
           example: !ok && misses >= 1 ? analogous(skill, start, n) : undefined,
           p: update(p, ok),
-          feedback: ok ? "Nice reasoning! Try another." : skills[skill][1],
+          feedback: ok
+            ? "Nice reasoning! Try another."
+            : practiceSkills[skill][1],
         });
       }
       case "teacher/analytics":

@@ -1397,3 +1397,46 @@ nav a {
     font-size: 34px;
   }
 }
+.topicbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto;
+  align-items: end;
+  gap: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 17px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.topicbar label {
+  font-size: 14px;
+  font-weight: 650;
+  min-width: 0;
+  color: var(--muted);
+}
+.topicbar select {
+  display: block;
+  min-height: 46px;
+  margin-top: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.topicbar button {
+  min-height: 46px;
+}
+.contrast .topicbar select {
+  border-color: black;
+  color: black;
+  background: white;
+}
+@media (max-width: 760px) {
+  .topicbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+  .topicbar button {
+    width: 100%;
+  }
+}

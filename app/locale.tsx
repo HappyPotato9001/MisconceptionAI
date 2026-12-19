@@ -1,7 +1,10 @@
 "use client";
 import { createContext, useContext } from "react";
-import { skills } from "../lib/taxonomy";
-import { spanish } from "../lib/spanish";
+import {
+  practiceSkills as skills,
+  practiceSpanish as spanish,
+} from "../lib/catalog";
+
 export const Language = createContext(false);
 const phrases = new Map(
   skills.flatMap((row, i) => row.map((s, j) => [s, spanish[i][j]] as const)),
@@ -21,5 +24,10 @@ export function localMath(s: string, es: boolean) {
         .replace(" of ", " de ")
         .replace("square units", "unidades cuadradas")
         .replace("mean", "media")
+        .replace("median", "mediana")
+        .replace("range", "rango")
+        .replace(" remainder ", " de residuo ")
+        .replace(" with ", " con ")
+        .replace(" off", " de descuento")
     : s;
 }

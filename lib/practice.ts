@@ -1,5 +1,6 @@
 import { problem, parameters, close, numeric, equivalent } from "./math";
-import { skills } from "./taxonomy";
+import { practiceSkills as skills } from "./catalog";
+import { more } from "./more";
 import { provider } from "./provider";
 export type Example = { prompt: string; steps: string[]; trap: string };
 export type Attempt = {
@@ -18,31 +19,45 @@ export function analogous(skill: number, p: number, n: number): Example {
     if (prompt === original || close(target, result)) continue;
     const { a, b, t } = parameters(p, k),
       c = b + 1;
-    const steps = [
-      [a + "\\cdot x+" + a + "\\cdot " + b, a + "x+" + result],
-      [
-        "\\frac{" + c + "}{" + b * c + "}+\\frac{" + b + "}{" + b * c + "}",
-        "\\frac{" + result + "}{" + b * c + "}",
-      ],
-      [a + "+" + b + (t === "challenge" ? "-" + c : ""), String(result)],
-      [a + "+" + b * c, String(result)],
-      ["x+" + b + "-" + b + "=" + a + "-" + b, "x=" + result],
-      ["(" + a + "+" + b + ")x+1", result + "x+1"],
-      ["x^{" + a + "+" + b + "}", "x^{" + result + "}"],
-      [a + "\\times " + b, String(result)],
-      [a + ".30+0.0" + b, result.toFixed(2)],
-      ["\\frac{" + a + "}{100}\\times " + b * 100, String(result)],
-      ["x^2+" + a + "x+" + a + "x+" + a * a, "x^2+" + result + "x+" + a * a],
-      [
-        "\\frac{" + a + "\\times " + c + "}{" + b + "\\times7}",
-        "\\frac{" + result + "}{" + b * 7 + "}",
-      ],
-      [a + "+" + b, String(result)],
-      ["\\frac{" + a + "+" + b + "}{2}", String(result)],
-      ["1\\times " + a + ":" + b + "\\times " + a, a + ":" + result],
-      [a + "\\times " + b, result + "\\text{ square units}"],
-      [a + "+1+" + (b - 1), String(result)],
-    ][skill];
+    const steps =
+      skill >= 17
+        ? more(skill, a, b, t === "challenge").steps
+        : [
+            [a + "\\cdot x+" + a + "\\cdot " + b, a + "x+" + result],
+            [
+              "\\frac{" +
+                c +
+                "}{" +
+                b * c +
+                "}+\\frac{" +
+                b +
+                "}{" +
+                b * c +
+                "}",
+              "\\frac{" + result + "}{" + b * c + "}",
+            ],
+            [a + "+" + b + (t === "challenge" ? "-" + c : ""), String(result)],
+            [a + "+" + b * c, String(result)],
+            ["x+" + b + "-" + b + "=" + a + "-" + b, "x=" + result],
+            ["(" + a + "+" + b + ")x+1", result + "x+1"],
+            ["x^{" + a + "+" + b + "}", "x^{" + result + "}"],
+            [a + "\\times " + b, String(result)],
+            [a + ".30+0.0" + b, result.toFixed(2)],
+            ["\\frac{" + a + "}{100}\\times " + b * 100, String(result)],
+            [
+              "x^2+" + a + "x+" + a + "x+" + a * a,
+              "x^2+" + result + "x+" + a * a,
+            ],
+            [
+              "\\frac{" + a + "\\times " + c + "}{" + b + "\\times7}",
+              "\\frac{" + result + "}{" + b * 7 + "}",
+            ],
+            [a + "+" + b, String(result)],
+            ["\\frac{" + a + "+" + b + "}{2}", String(result)],
+            ["1\\times " + a + ":" + b + "\\times " + a, a + ":" + result],
+            [a + "\\times " + b, result + "\\text{ square units}"],
+            [a + "+1+" + (b - 1), String(result)],
+          ][skill];
     return {
       prompt,
       steps,

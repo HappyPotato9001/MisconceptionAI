@@ -2,6 +2,7 @@
 import { localMath, useLanguage } from "../locale";
 import { useState, useEffect } from "react";
 import {
+  Shuffle,
   Target,
   ChevronDown,
   ArrowRight,
@@ -9,7 +10,7 @@ import {
   BookOpen,
   Info,
 } from "lucide-react";
-import { skills } from "../../lib/taxonomy";
+import { practiceSkills as skills, topics } from "../../lib/catalog";
 import { level } from "../../lib/bkt";
 import { read, save } from "../../lib/device";
 import type { Task, Attempt } from "../../lib/practice";
@@ -35,6 +36,7 @@ export default function Practice() {
       ? ["Con apoyo", "Estándar", "Reto", "Dominado"][tiers.indexOf(name)]
       : name;
   const { run, busy, notice, demo, judge } = useApi();
+  const [topic, filter] = useState(-1);
   const [values, master] = useState(skills.map(() => 0.2)),
     [skill, set] = useState(0),
     [task, ask] = useState<Task>(),
@@ -50,6 +52,41 @@ export default function Practice() {
   const p = values[skill],
     queue = skills.map((_, i) => i).sort((a, b) => values[a] - values[b]),
     stage = level(p);
+  const visible = queue.filter(
+    (i) => !topics[topic] || topics[topic].ids.includes(i),
+  );
+  function mix() {
+    const options = visible.filter((i) => i !== skill);
+    next(options[Math.floor(Math.random() * options.length)]);
+  }
+  const directions: Record<number, string> = {
+    18: l("Find the remainder", "Halla el residuo"),
+    22: l("Find the discounted price", "Calcula el precio final"),
+    24: l(
+      "Find the slope between the points",
+      "Calcula la pendiente entre los puntos",
+    ),
+    25: l(
+      "Continue the arithmetic sequence",
+      "Continúa la sucesión aritmética",
+    ),
+    26: l(
+      "Find the missing angle in degrees",
+      "Calcula el ángulo que falta en grados",
+    ),
+    27: l(
+      "Find the area using base and height",
+      "Calcula el área con la base y la altura",
+    ),
+    28: l(
+      "Find the volume of the rectangular box",
+      "Calcula el volumen de la caja rectangular",
+    ),
+    31: l(
+      "Pick an integer uniformly from this set. Find the probability as a fraction.",
+      "Elige un entero del conjunto al azar, todos con igual probabilidad. Escribe la probabilidad como fracción.",
+    ),
+  };
   function next(s: number, all = values) {
     const start = all[s];
     if (summary) {
@@ -174,6 +211,52 @@ export default function Practice() {
           ))}
         </div>
       </div>
+      {!judge && (
+        <section
+          className="topicbar"
+          aria-label={l("Practice topics", "Temas de práctica")}
+        >
+          <label>
+            {l("Topic", "Tema")}
+            <select
+              disabled={busy}
+              value={topic}
+              onChange={(e) => {
+                const id = Number(e.target.value);
+                filter(id);
+                if (id >= 0) next(topics[id].ids[0]);
+              }}
+            >
+              <option value={-1}>
+                {l("All topics", "Todos los temas")} · {skills.length}
+              </option>
+              {topics.map((group, i) => (
+                <option key={i} value={i}>
+                  {es ? group.es : group.name} · {group.ids.length}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {l("Choose a skill", "Elige una habilidad")}
+            <select
+              disabled={busy}
+              value={skill}
+              onChange={(e) => next(Number(e.target.value))}
+            >
+              {(topics[topic]?.ids ?? topics.flatMap((g) => g.ids)).map((i) => (
+                <option key={i} value={i}>
+                  {tr(skills[i][0])}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className="primary" disabled={busy} onClick={mix}>
+            <Shuffle />
+            {l("Mix it up", "Cambiar ejercicio")}
+          </button>
+        </section>
+      )}
       <div className="practice">
         <aside className="card queue">
           <button
@@ -181,7 +264,7 @@ export default function Practice() {
             aria-expanded={expanded}
             onClick={() => expand(!expanded)}
           >
-            {l("Skill queue \u00b7", "Habilidades ·")} {skills.length}
+            {l("Skill queue \u00b7", "Habilidades ·")} {visible.length}
             <ChevronDown />
           </button>
           <div className={expanded ? "list open" : "list"}>
@@ -195,13 +278,13 @@ export default function Practice() {
             <button
               disabled={busy}
               className="target"
-              onClick={() => next(queue[0])}
+              onClick={() => next(visible[0])}
             >
               <Target />
               {l("Auto-target weakest skill", "Practicar el punto más débil")}
             </button>
             <div className="skills">
-              {queue.map((i) => (
+              {visible.map((i) => (
                 <button
                   key={i}
                   disabled={busy}
@@ -304,7 +387,7 @@ export default function Practice() {
               <div className="actions">
                 <button
                   className="primary"
-                  onClick={() => next(queue.find((x) => x !== skill)!)}
+                  onClick={() => next(visible.find((x) => x !== skill)!)}
                 >
                   {l("Next weak skill", "Otra habilidad")} <ArrowRight />
                 </button>
@@ -316,9 +399,10 @@ export default function Practice() {
               <section id="answer" className="card mt-5 problem">
                 <div className="row">
                   <h2>
-                    {task.latex.includes("square")
-                      ? l("Fill in the box", "Completa el recuadro")
-                      : l("Evaluate the expression", "Calcula la expresión")}
+                    {directions[skill] ??
+                      (task.latex.includes("square")
+                        ? l("Fill in the box", "Completa el recuadro")
+                        : l("Evaluate the expression", "Calcula la expresión"))}
                   </h2>
                   <small className="pill">{tierName(task.tier)}</small>
                 </div>

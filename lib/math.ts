@@ -1,3 +1,4 @@
+import { more } from "./more";
 import { tier } from "./bkt";
 export const clean = (s: string) =>
   s
@@ -104,6 +105,10 @@ export function parameters(p: number, n: number) {
 export function problem(skill: number, p: number, n: number) {
   const { t, a, b } = parameters(p, n),
     c = b + 1;
+  if (skill >= 17) {
+    const task = more(skill, a, b, t === "challenge");
+    return [task.prompt, task.answer] as [string, number];
+  }
   const tasks: [string, number][] = [
     [a + "(x+" + b + ")=" + a + "x+\\square", a * b],
     [
