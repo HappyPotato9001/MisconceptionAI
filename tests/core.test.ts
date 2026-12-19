@@ -67,3 +67,19 @@ test("worked examples differ in prompt and answer across all variants", () => {
       }
   assert.equal(level(0.85), "mastered");
 });
+import { checkGuidance } from "../lib/safety";
+import { spanish } from "../lib/spanish";
+test("all bilingual feedback passes the allowlist and altered guidance is blocked", () => {
+  assert.equal(skills.length, spanish.length);
+  const ids = new Set<string>();
+  skills.forEach((_, i) => {
+    const { question, hints } = guard(i);
+    assert.equal(spanish[i].length, 5);
+    ids.add(checkGuidance(i, question, hints).taxonomyId);
+    assert.throws(() => checkGuidance(i, question + " x=1", hints));
+    assert.throws(() =>
+      checkGuidance(i, question, ["unreviewed", ...hints.slice(1)]),
+    );
+  });
+  assert.equal(ids.size, skills.length);
+});

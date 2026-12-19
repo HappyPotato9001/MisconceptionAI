@@ -1,4 +1,5 @@
 "use client";
+import { localMath, useLanguage } from "../locale";
 import { useState, useEffect } from "react";
 import {
   Target,
@@ -12,7 +13,8 @@ import { skills } from "../../lib/taxonomy";
 import { level } from "../../lib/bkt";
 import { read, save } from "../../lib/device";
 import type { Task, Attempt } from "../../lib/practice";
-import { MathLine, useApi } from "../shared";
+import { MathLine, useApi, isJudge } from "../shared";
+import { Tour, Bkt } from "../Tour";
 import Editor from "./Editor";
 const pct = (v: number) => Math.round(v * 100) + "%";
 const delta = (v: number) =>
@@ -27,7 +29,12 @@ function stored() {
 }
 const tiers = ["scaffolded", "standard", "challenge", "mastered"];
 export default function Practice() {
-  const { run, busy, notice, demo } = useApi();
+  const { es, l, tr } = useLanguage();
+  const tierName = (name: string) =>
+    es
+      ? ["Con apoyo", "Estándar", "Reto", "Dominado"][tiers.indexOf(name)]
+      : name;
+  const { run, busy, notice, demo, judge } = useApi();
   const [values, master] = useState(skills.map(() => 0.2)),
     [skill, set] = useState(0),
     [task, ask] = useState<Task>(),
@@ -66,11 +73,27 @@ export default function Practice() {
     );
   }
   useEffect(() => {
-    const all = stored();
+    const all = isJudge() ? skills.map(() => 0.2) : stored();
     master(all);
     const i = Number(new URLSearchParams(location.search).get("skill"));
+    const prior = Number(
+      new URLSearchParams(location.search).get("prior") ?? 0.2,
+    );
+    if (isJudge() && skills[i] && prior >= 0 && prior <= 1) all[i] = prior;
     next(Number.isInteger(i) && skills[i] ? i : 0, all);
     try {
+      if (isJudge()) return;
+      const ongoing = JSON.parse(read("activeSession") || "null");
+      if (
+        ongoing &&
+        Number.isInteger(ongoing.completed) &&
+        ongoing.completed >= 0 &&
+        ongoing.completed < 5 &&
+        Number.isInteger(ongoing.attempts) &&
+        ongoing.attempts >= ongoing.completed &&
+        Number.isFinite(ongoing.gain)
+      )
+        track(ongoing);
       const h = JSON.parse(read("practiceSessions") || "[]");
       if (Array.isArray(h))
         archive(
@@ -94,7 +117,7 @@ export default function Practice() {
         diff(r.p - p);
         show(r);
         reveal(false);
-        if (!save("mastery" + skill, String(r.p))) temporary(true);
+        if (!judge && !save("mastery" + skill, String(r.p))) temporary(true);
         if (!r.ok) miss(misses + 1);
         const updated = {
           attempts: session.attempts + 1,
@@ -102,11 +125,13 @@ export default function Practice() {
           gain: session.gain + r.p - p,
         };
         track(updated);
+        if (!judge) save("activeSession", JSON.stringify(updated));
         if (updated.completed >= 5 || (p < 0.85 && r.p >= 0.85)) {
           finish(true);
           const recent = [updated, ...history].slice(0, 20);
           archive(recent);
-          if (!save("practiceSessions", JSON.stringify(recent)))
+          if (!judge) save("activeSession", "null");
+          if (!judge && !save("practiceSessions", JSON.stringify(recent)))
             temporary(true);
         }
       },
@@ -114,14 +139,33 @@ export default function Practice() {
   }
   return (
     <>
+      {judge && (
+        <Tour step={3} done={!!result?.ok}>
+          {result?.ok ? (
+            <a className="primary" href="/teacher?judge=1">
+              {l("Class report", "Informe de clase")} <ArrowRight />
+            </a>
+          ) : (
+            <a href="#answer">{l("Go to problem", "Ir al ejercicio")}</a>
+          )}
+        </Tour>
+      )}
       <div className="row mb-7">
         <div>
-          <h1>Adaptive practice</h1>
-          <p>One skill at a time. Your progress stays on this device.</p>
+          <h1>{l("Adaptive practice", "Práctica adaptativa")}</h1>
+          <p>
+            {l(
+              "One skill at a time. Your progress stays on this device.",
+              "Practica a tu ritmo. Tu progreso se guarda en este dispositivo.",
+            )}
+          </p>
         </div>
         <div
           className="dots"
-          aria-label={session.completed + " problems completed"}
+          aria-label={
+            session.completed +
+            l(" problems completed", " ejercicios completos")
+          }
         >
           {[1, 2, 3, 4, 5].map((i) => (
             <span key={i} className={session.completed >= i ? "done" : ""}>
@@ -137,19 +181,24 @@ export default function Practice() {
             aria-expanded={expanded}
             onClick={() => expand(!expanded)}
           >
-            Skill queue · {skills.length}
+            {l("Skill queue \u00b7", "Habilidades ·")} {skills.length}
             <ChevronDown />
           </button>
           <div className={expanded ? "list open" : "list"}>
-            <h2>Skill queue</h2>
-            <p>Lowest mastery first</p>
+            <h2>{l("Skill queue", "Habilidades")}</h2>
+            <p>
+              {l(
+                "Lowest mastery first",
+                "Primero las que necesitan más práctica",
+              )}
+            </p>
             <button
               disabled={busy}
               className="target"
               onClick={() => next(queue[0])}
             >
               <Target />
-              Auto-target weakest skill
+              {l("Auto-target weakest skill", "Practicar el punto más débil")}
             </button>
             <div className="skills">
               {queue.map((i) => (
@@ -162,7 +211,7 @@ export default function Practice() {
                     else expand(false);
                   }}
                 >
-                  <span>{skills[i][0]}</span>
+                  <span>{tr(skills[i][0])}</span>
                   <b>{pct(values[i])}</b>
                 </button>
               ))}
@@ -173,83 +222,108 @@ export default function Practice() {
           <section className="card mastery">
             <div className="row">
               <div>
-                <small>Focus skill</small>
-                <h2>{skills[skill][0]}</h2>
+                <small>{l("Focus skill", "Habilidad actual")}</small>
+                <h2>{tr(skills[skill][0])}</h2>
               </div>
               <strong>{pct(p)}</strong>
             </div>
             <div
               className="meter"
               role="progressbar"
-              aria-label="Mastery"
+              aria-label={l("Mastery", "Dominio")}
               aria-valuenow={Math.round(p * 100)}
             >
               <div style={{ width: pct(p) }} />
             </div>
             <div className="levels">
               {tiers.map((t) => (
-                <span key={t} className={stage === t ? "current" : ""}>
-                  {t}
+                <span
+                  key={tierName(t)}
+                  className={stage === t ? "current" : ""}
+                >
+                  {tierName(t)}
                 </span>
               ))}
-              <button className="info" aria-label="How mastery changes">
+              <button
+                className="info"
+                aria-label={l("How mastery changes", "Cómo cambia tu dominio")}
+              >
                 <Info />
                 <span role="tooltip">
-                  Each attempt updates your estimated mastery. Standard starts
-                  at 45%, challenge at 80% and mastery at 85%. Changes apply to
-                  the next problem.
+                  {l(
+                    "Each attempt updates your estimated mastery. Standard starts at 45%, challenge at 80% and mastery at 85%. Changes apply to the next problem.",
+                    "Cada intento actualiza tu nivel. Estándar desde el 45 %, reto desde el 80 % y dominio desde el 85 %. El cambio se aplica al próximo ejercicio.",
+                  )}
                 </span>
               </button>
             </div>
             {result && (
               <b className={"delta " + (change >= 0 ? "up" : "down")}>
                 {delta(change)}{" "}
-                {change >= 0 ? "mastery" : "· Let’s reinforce this"}
+                {change >= 0
+                  ? l("mastery", "de dominio")
+                  : l("· Let’s reinforce this", "· Sigamos practicando")}
               </b>
             )}
           </section>
+          {result && (
+            <details className="card mt-5" open={judge && result.ok}>
+              <summary>
+                {l("How mastery changed", "Cómo cambió el dominio")}
+              </summary>
+              <Bkt prior={p - change} after={p} ok={result.ok} />
+            </details>
+          )}
           {notice}
           {volatile && (
             <p>
-              Device storage unavailable. Progress will last for this visit.
+              {l(
+                "Device storage unavailable. Progress will last for this visit.",
+                "El progreso solo se guardará durante esta visita.",
+              )}
             </p>
           )}
           {summary ? (
             <section className="card mt-5">
-              <small>Session summary</small>
+              <small>{l("Session summary", "Resumen de la sesión")}</small>
               <h2>
                 {stage === "mastered"
-                  ? "Skill mastered!"
-                  : "Five problems complete!"}
+                  ? l("Skill mastered!", "¡Habilidad dominada!")
+                  : l(
+                      "Five problems complete!",
+                      "¡Completaste cinco ejercicios!",
+                    )}
               </h2>
               <p className="my-5">
-                {session.completed} correct in {session.attempts} attempts ·{" "}
-                {pct(session.completed / session.attempts)} accuracy ·{" "}
-                {delta(session.gain)} total mastery
+                {session.completed} {l("correct in", "aciertos en")}{" "}
+                {session.attempts} {l("attempts", "intentos")} ·{" "}
+                {pct(session.completed / session.attempts)}{" "}
+                {l("accuracy", "de precisión")} · {delta(session.gain)}{" "}
+                {l("total mastery", "de dominio total")}
               </p>
               <div className="actions">
                 <button
                   className="primary"
                   onClick={() => next(queue.find((x) => x !== skill)!)}
                 >
-                  Next weak skill <ArrowRight />
+                  {l("Next weak skill", "Otra habilidad")} <ArrowRight />
                 </button>
-                <a href="/">Return to scanner</a>
+                <a href="/">{l("Return to scanner", "Volver al escáner")}</a>
               </div>
             </section>
           ) : (
             task && (
-              <section className="card mt-5 problem">
+              <section id="answer" className="card mt-5 problem">
                 <div className="row">
                   <h2>
                     {task.latex.includes("square")
-                      ? "Fill in the box"
-                      : "Evaluate the expression"}
+                      ? l("Fill in the box", "Completa el recuadro")
+                      : l("Evaluate the expression", "Calcula la expresión")}
                   </h2>
-                  <small className="pill">{task.tier}</small>
+                  <small className="pill">{tierName(task.tier)}</small>
                 </div>
                 <div className="equation">
-                  <MathLine s={task.latex} />
+                  <MathLine s={localMath(task.latex, es)} />
                 </div>
                 {result && (
                   <div
@@ -257,14 +331,25 @@ export default function Practice() {
                     className={result.ok ? "good feedback" : "bad feedback"}
                   >
                     {result.index >= 0 && (
-                      <b>Revisit step {result.index + 1}. </b>
+                      <b>
+                        {l("Revisit step", "Revisa el paso")} {result.index + 1}
+                        .{" "}
+                      </b>
                     )}
-                    {result.feedback}
+                    {result.ok
+                      ? l(result.feedback, "¡Bien razonado! Prueba otro.")
+                      : tr(result.feedback)}
                   </div>
+                )}
+                {judge && result?.ok && (
+                  <a className="primary mb-4" href="/teacher?judge=1">
+                    {l("View class insights", "Ver resumen de clase")}{" "}
+                    <ArrowRight />
+                  </a>
                 )}
                 {result?.ok ? (
                   <button className="primary" onClick={() => next(skill)}>
-                    Next problem <ArrowRight />
+                    {l("Next problem", "Otro ejercicio")} <ArrowRight />
                   </button>
                 ) : (
                   <>
@@ -283,31 +368,48 @@ export default function Practice() {
                         >
                           <BookOpen />
                           {example
-                            ? "Hide example"
-                            : "See a similar worked example"}
+                            ? l("Hide example", "Ocultar ejemplo")
+                            : l(
+                                "See a similar worked example",
+                                "Ver otro ejemplo resuelto",
+                              )}
                         </button>
                         {example && (
                           <div className="worked">
-                            <b>Different problem</b>
-                            <MathLine s={result.example.prompt} />
+                            <b>{l("Different problem", "Otro problema")}</b>
+                            <MathLine
+                              s={localMath(result.example.prompt, es)}
+                            />
                             {result.example.steps.map((s, i) => (
                               <div key={i}>
-                                <small>Step {i + 1}</small>
-                                <MathLine s={s} />
+                                <small>
+                                  {l("Step", "Paso")} {i + 1}
+                                </small>
+                                <MathLine s={localMath(s, es)} />
                               </div>
                             ))}
-                            <p>{result.example.trap}</p>
+                            <p>
+                              {es
+                                ? skills[skill]
+                                    .filter((_, i) => [0, 2, 3].includes(i))
+                                    .map(tr)
+                                    .join(" · ")
+                                : result.example.trap}
+                            </p>
                             <button
                               onClick={() => {
                                 reveal(false);
                                 document
                                   .querySelector<HTMLInputElement>(
-                                    '[aria-label="Your answer"]',
+                                    ".answer input",
                                   )
                                   ?.select();
                               }}
                             >
-                              Retry original problem
+                              {l(
+                                "Retry original problem",
+                                "Reintentar el problema inicial",
+                              )}
                             </button>
                           </div>
                         )}
@@ -320,11 +422,13 @@ export default function Practice() {
           )}
           {history.length > 0 && (
             <details className="mt-5">
-              <summary>Recent sessions</summary>
+              <summary>{l("Recent sessions", "Sesiones recientes")}</summary>
               {history.map((s, i) => (
                 <p key={i}>
-                  {s.completed} correct · {pct(s.completed / s.attempts)}{" "}
-                  accuracy · {delta(s.gain)} mastery
+                  {s.completed} {l("correct", "aciertos")} ·{" "}
+                  {pct(s.completed / s.attempts)}{" "}
+                  {l("accuracy", "de precisión")} · {delta(s.gain)}{" "}
+                  {l("mastery", "de dominio")}
                 </p>
               ))}
             </details>

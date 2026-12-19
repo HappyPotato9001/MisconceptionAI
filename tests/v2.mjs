@@ -27,7 +27,7 @@ try {
   await page.mouse.move(box.x + 80, box.y + 90);
   await page.mouse.up();
   await text("Scan work").click();
-  await page.getByLabel("Step 1").fill("x+".repeat(90) + "1");
+  await page.getByLabel("Step 1", { exact: true }).fill("x+".repeat(90) + "1");
   await layout();
   console.log("Whiteboard and long math OK");
   await page.route("**/api/practice/generate", (r) => r.abort(), { times: 1 });
@@ -38,7 +38,7 @@ try {
   assert.equal(await answer.inputValue(), "()/()");
   await answer.fill("999");
   await page.getByText(/Scratchpad off/).click();
-  await page.getByLabel("Step 1").fill("999");
+  await page.getByLabel("Step 1", { exact: true }).fill("999");
   await answer.press("Enter");
   await text("Revisit step 1.").waitFor();
   assert.equal(await page.locator(".similar").count(), 0);
@@ -58,7 +58,7 @@ try {
   await text("Copy").click();
   await text("Copied").waitFor();
   await layout();
-  await text("Projector mode").click();
+  await text("Launch Projector View").click();
   await text("Exit projector").click();
   await page.emulateMedia({ media: "print" });
   assert.equal(await page.locator("header").isVisible(), false);

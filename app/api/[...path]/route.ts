@@ -1,5 +1,6 @@
+import { checkGuidance } from "../../../lib/safety";
 import { z } from "zod";
-import { provider, skillId } from "../../../lib/provider";
+import { DemoProvider, provider, skillId } from "../../../lib/provider";
 import { skills } from "../../../lib/taxonomy";
 import { record, resolve, analytics } from "../../../lib/db";
 import { update, tier } from "../../../lib/bkt";
@@ -11,10 +12,18 @@ const practice = { skill: skillId, p: z.number().min(0).max(1) };
 const json = Response.json.bind(Response);
 export async function POST(req: Request) {
   try {
-    const { classCode: code, ...body } = z
-      .object({ classCode: z.string().regex(/^[A-Z0-9-]{1,20}$/) })
+    const {
+      classCode: code,
+      judge,
+      ...body
+    } = z
+      .object({
+        judge: z.boolean().default(false),
+        classCode: z.string().regex(/^[A-Z0-9-]{1,20}$/),
+      })
       .passthrough()
       .parse(await req.json());
+    const engine = judge ? new DemoProvider() : provider;
     const path = new URL(req.url).pathname.slice(5);
     switch (path) {
       case "scan": {
@@ -26,29 +35,32 @@ export async function POST(req: Request) {
               .regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/),
           })
           .parse(body);
-        return json({ lines: await provider.scan(image) });
+        return json({ lines: await engine.scan(image) });
       }
       case "diagnose": {
         const data = z.strictObject({ work }).parse(body);
-        const result = await provider.inspect(data.work);
+        const result = await engine.inspect(data.work);
         return json({
           ...result,
-          id: await record(code, result.index < 0 ? -1 : result.skill),
+          ...checkGuidance(result.skill, result.question, result.hints),
+          id: judge
+            ? crypto.randomUUID()
+            : await record(code, result.index < 0 ? -1 : result.skill),
         });
       }
       case "verify-step": {
         const data = z
           .strictObject({ work, fix: line, id: z.uuid() })
           .parse(body);
-        const valid = await provider.verify(data.work, data.fix);
-        if (valid) await resolve(code, data.id);
+        const valid = await engine.verify(data.work, data.fix);
+        if (valid && !judge) await resolve(code, data.id);
         return json({ valid });
       }
       case "practice/generate": {
         const { skill, p, previous } = z
           .strictObject({ ...practice, previous: line.optional() })
           .parse(body);
-        let n = Math.floor(Math.random() * 10000);
+        let n = judge && !previous ? 6 : Math.floor(Math.random() * 10000);
         for (let i = 0; i < 20 && problem(skill, p, n)[0] === previous; i++)
           n = (n + 1) % 10000;
         return json({ n, latex: problem(skill, p, n)[0], tier: tier(p) });
@@ -76,7 +88,7 @@ export async function POST(req: Request) {
             { status: 422 },
           );
         }
-        const index = await checkSteps(skill, start, n, steps);
+        const index = await checkSteps(skill, start, n, steps, judge);
         const ok = index < 0 && close(problem(skill, start, n)[1], value);
         return json({
           ok,
@@ -87,9 +99,9 @@ export async function POST(req: Request) {
         });
       }
       case "teacher/analytics":
-        return json(await analytics(code));
+        return json(await analytics(code, judge));
       case "teacher/warmup": {
-        const { rank } = await analytics(code);
+        const { rank } = await analytics(code, judge);
         return json({
           items: rank.slice(0, 2).map(({ skill }) => ({
             latex: problem(skill, 0.55, Math.floor(Math.random() * 100))[0],

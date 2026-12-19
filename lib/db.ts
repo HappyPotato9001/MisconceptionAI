@@ -70,7 +70,7 @@ export async function resolve(code: string, token: string) {
       data: { resolved: true },
     });
 }
-export async function analytics(code: string) {
+export async function analytics(code: string, walkthrough = false) {
   const days = Array.from({ length: 14 }, (_, i) =>
     new Date(Date.now() - (13 - i) * 86400000).toISOString().slice(0, 10),
   );
@@ -79,18 +79,24 @@ export async function analytics(code: string) {
     skill: number;
     resolved: boolean;
     total: number;
-  }[] = hosted
-    ? await rpc("summary", { code })
-    : (temporary
-        ? cache().filter((e) => e.classCode === code)
-        : await db().diagnosis.findMany({
-            where: { classCode: code, createdAt: { gte: new Date(days[0]) } },
-          })
-      ).map((r) => ({
-        ...r,
-        day: r.createdAt.toISOString().slice(0, 10),
+  }[] = walkthrough
+    ? seed().map((e) => ({
+        ...e,
+        day: e.createdAt.toISOString().slice(0, 10),
         total: 1,
-      }));
+      }))
+    : hosted
+      ? await rpc("summary", { code })
+      : (temporary
+          ? cache().filter((e) => e.classCode === code)
+          : await db().diagnosis.findMany({
+              where: { classCode: code, createdAt: { gte: new Date(days[0]) } },
+            })
+        ).map((r) => ({
+          ...r,
+          day: r.createdAt.toISOString().slice(0, 10),
+          total: 1,
+        }));
   const week = rows.filter((r) => r.day >= days[7]);
   const count = (rs: typeof rows) => rs.reduce((s, r) => s + r.total, 0);
   const total = count(week),
@@ -120,7 +126,7 @@ export async function analytics(code: string) {
     };
   });
   return {
-    temporary,
+    temporary: temporary || walkthrough,
     total,
     rank,
     trend,

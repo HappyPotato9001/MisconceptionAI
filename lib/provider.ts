@@ -7,6 +7,7 @@ const lines = z
     z
       .object({
         latex: z.string().min(1).max(200),
+        confidence: unit.optional(),
         box: z.tuple([unit, unit, unit, unit]),
       })
       .strict(),
@@ -139,7 +140,7 @@ class RemoteProvider extends DemoProvider {
       (
         await this.call(
           process.env.VISION_MODEL,
-          "Transcribe only visible math as {lines:[{latex,box}]}, no delimiters, normalized box [left,top,width,height]. Omit names and prose.",
+          "Transcribe only visible math as {lines:[{latex,box,confidence}]}, no delimiters, normalized box [left,top,width,height]. Report per-line confidence from 0 to 1. Omit names and prose.",
           {},
           image,
         )

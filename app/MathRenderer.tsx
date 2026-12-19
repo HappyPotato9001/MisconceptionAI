@@ -8,7 +8,9 @@ class Boundary extends Component<{ source: string; children: ReactNode }> {
   }
   render() {
     return this.state.failed ? (
-      <span className="formula">{this.props.source}</span>
+      <span tabIndex={0} className="formula">
+        {this.props.source}
+      </span>
     ) : (
       this.props.children
     );
@@ -24,10 +26,18 @@ function Render({ s }: { s: string }) {
       trust: false,
     });
     return (
-      <span className="formula" dangerouslySetInnerHTML={{ __html: html }} />
+      <span
+        tabIndex={0}
+        className="formula"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
     );
   } catch {
-    return <span className="formula">{s}</span>;
+    return (
+      <span tabIndex={0} className="formula">
+        {s}
+      </span>
+    );
   }
 }
 export function MathLine({ s }: { s: string }) {

@@ -883,3 +883,517 @@ summary {
     animation: none !important;
   }
 }
+.skip {
+  position: fixed;
+  left: 10px;
+  top: -120px;
+  padding: 14px;
+  background: white;
+  z-index: 90;
+}
+.skip:focus {
+  top: 5px;
+}
+.utilities {
+  background: #f4f6fc;
+  border-bottom: 1px solid #e0e4ee;
+}
+.utilities .wrap,
+.brushes,
+.tour,
+.tourActions,
+.safety {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.utilities .wrap {
+  height: auto;
+  justify-content: flex-end;
+  padding: 0;
+}
+.utilities button,
+.brushes button {
+  font-size: 13px;
+  color: #445474;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 12px;
+}
+.utilities button:hover,
+.utilities button[aria-pressed="true"],
+.brushes button[aria-pressed="true"] {
+  background: #e2e6ff;
+  color: #302aa4;
+}
+.utilities .judgeSwitch {
+  margin-right: auto;
+  color: #3733bb;
+}
+.utilities button svg {
+  width: 16px;
+}
+.brushes {
+  justify-content: center;
+}
+.tour {
+  background: #eef0ff;
+  border: 1px solid #cbd1ff;
+  border-radius: 18px;
+  padding: 23px 55px 23px 25px;
+  position: relative;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+.tour h2 {
+  margin: 6px 0;
+}
+.tour p {
+  font-size: 15px;
+  color: #43476b;
+}
+.tour small,
+.eyebrow,
+.actionCard small,
+.pipeline small {
+  color: #423ab9;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 1.25px;
+  font-size: 12px;
+}
+.tourActions a:not(.primary),
+.actions a:not(.primary) {
+  color: #3e37bf;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.closeTour {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.explain {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 10px;
+}
+summary {
+  display: list-item;
+  line-height: 1.5;
+  padding: 10px 0;
+  font-weight: 650;
+  color: #3835ad;
+}
+.explain code {
+  overflow-wrap: anywhere;
+  color: #322c97;
+}
+.evidence {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.explain p,
+.bkt p {
+  margin: 12px 0;
+}
+.safety {
+  color: #076246;
+  margin-top: 15px;
+}
+.bkt {
+  padding: 18px;
+  background: #f6f8ff;
+  border-radius: 12px;
+  margin-top: 15px;
+  min-width: 0;
+}
+.eyebrow {
+  margin-bottom: 14px;
+}
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 32px 0;
+}
+.pipeline li {
+  position: relative;
+  padding: 20px;
+}
+.pipeline li:not(:last-child):after {
+  content: "→";
+  position: absolute;
+  right: -21px;
+  top: 44%;
+  color: #4943bf;
+}
+.pipeline small {
+  float: right;
+}
+.pipeline svg,
+.policies svg {
+  color: var(--blue);
+  display: inline-block;
+}
+.pipeline h2,
+.policies h2,
+.actionCard h2 {
+  margin: 14px 0 8px;
+  font-size: 20px;
+}
+.policies {
+  align-items: stretch;
+}
+.policies p,
+.pipeline p,
+.actionCard p {
+  line-height: 1.65;
+  color: #465475;
+}
+.actionCard {
+  border-left: 5px solid #524ae1;
+}
+.actionCard b {
+  display: block;
+  margin-top: 12px;
+}
+fieldset {
+  min-width: 0;
+}
+.card,
+.drop,
+.tour,
+.practice,
+.row > *,
+.split > * {
+  overflow-wrap: anywhere;
+}
+button,
+.primary {
+  white-space: normal;
+}
+nav a {
+  padding: 10px 12px;
+}
+input::placeholder {
+  color: #616d82;
+}
+:root {
+  --muted: #50617d;
+}
+:focus-visible {
+  outline: 3px solid #3431aa !important;
+  outline-offset: 3px;
+}
+.largeText body {
+  font-family: Verdana, Arial, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.035em;
+  word-spacing: 0.06em;
+  font-size: 19px;
+}
+.largeText
+  :is(
+    button,
+    nav a,
+    a.primary,
+    p,
+    small,
+    input,
+    .levels,
+    .skills button,
+    .quiet,
+    summary,
+    .pill
+  ) {
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+.largeText .row,
+.largeText nav,
+.largeText .levels,
+.largeText .utilities .wrap,
+.largeText header > .wrap {
+  flex-wrap: wrap;
+  height: auto;
+}
+.largeText header > .wrap {
+  padding: 10px 0;
+  gap: 12px;
+}
+.largeText .pipeline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.largeText .brand,
+.largeText h1,
+.largeText h2 {
+  letter-spacing: 0;
+}
+.largeText .primary {
+  max-width: 100%;
+}
+.largeText .steps > div {
+  grid-template-columns: 1fr;
+}
+.contrast {
+  --blue: #001a95;
+  --ink: #000;
+  --muted: #111;
+  --line: #252525;
+}
+.contrast
+  :is(
+    body,
+    .card,
+    header,
+    .utilities,
+    input,
+    .drop,
+    button,
+    .tour,
+    .skeleton,
+    .bkt,
+    .equation,
+    .project,
+    .paper,
+    .worked,
+    .scratch
+  ) {
+  background: white;
+  color: #000;
+  border-color: #111;
+}
+.contrast
+  :is(
+    p,
+    b,
+    small,
+    summary,
+    code,
+    nav a,
+    .pill,
+    .levels,
+    .levels span,
+    .skills button,
+    .formula,
+    .room span,
+    .safety
+  ) {
+  color: black;
+}
+.contrast
+  :is(
+    .primary,
+    button[aria-pressed="true"],
+    nav a.active,
+    .meter div,
+    .target,
+    .info span
+  ) {
+  background: #00166f;
+  color: white;
+}
+.contrast button[aria-pressed="true"] b,
+.contrast .primary span {
+  color: white;
+}
+.contrast .bad,
+.contrast .flagged {
+  background: #ffdf80;
+  color: #121000;
+  border: 2px solid #603100;
+}
+.contrast .good {
+  background: #ceffea;
+  color: #001f07;
+  border: 2px solid #005226;
+}
+.contrast .dim {
+  opacity: 1;
+  color: #444;
+  background: #eee;
+}
+.contrast .levels .current {
+  border-bottom: 3px solid #00166f;
+}
+.contrast :focus-visible {
+  outline-color: #9d1700 !important;
+}
+.contrast button,
+.contrast input {
+  border: 1px solid black;
+}
+@media (max-width: 1060px) {
+  header > .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pipeline li:after {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .utilities .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .utilities button {
+    width: 100%;
+    font-size: 12px;
+    padding: 5px 2px;
+    gap: 6px;
+  }
+  nav a {
+    font-size: 13px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 4px;
+  }
+  .tour {
+    padding: 18px;
+  }
+  .tour h2 {
+    padding-right: 20px;
+  }
+  .tourActions {
+    width: 100%;
+  }
+  .tourActions a,
+  .tourActions button {
+    width: 100%;
+  }
+  .largeText :is(.start, .split, .pipeline, .practice) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .largeText nav a {
+    width: 46%;
+  }
+  .largeText .room span {
+    max-width: 100%;
+  }
+  .largeText :is(.tabs, .actions, .answer, .example, .card form) {
+    flex-wrap: wrap;
+  }
+  .largeText .answer > div {
+    flex-basis: 100%;
+  }
+  .largeText .example {
+    justify-content: center;
+  }
+  .largeText .example svg {
+    margin-left: 0;
+  }
+  .tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .largeText .utilities button {
+    font-size: 16px;
+  }
+  .levels {
+    flex-wrap: wrap;
+  }
+  .actions button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 580px) {
+  .pipeline {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    gap: 0;
+  }
+  .room span {
+    max-width: 10ch;
+  }
+  .brand {
+    font-size: 16px;
+  }
+}
+@media print {
+  .tour,
+  .skip {
+    display: none !important;
+  }
+}
+.contrast nav a.active,
+.contrast nav a.active:hover {
+  color: #fff !important;
+  background: #00166f !important;
+}
+.dim {
+  opacity: 1;
+  color: #566379;
+  background: #f3f5fa;
+}
+.contrast .room:disabled {
+  opacity: 1;
+}
+.room:disabled {
+  opacity: 1;
+}
+.paper.large > div {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.tabs {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 800px) {
+  .tabs button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+}
+.contrast *,
+nav a {
+  transition: none;
+}
+.tour + h1 {
+  margin-top: 16px;
+}
+:has(> .tour) .split .paper.large {
+  padding: 30px 0;
+}
+:has(> .tour) .line {
+  margin: 8px 0;
+  padding: 8px 12px;
+}
+@media (min-width: 801px) {
+  main.wrap:has(> .tour) {
+    padding-top: 24px;
+  }
+  .tour + h1 {
+    font-size: 34px;
+  }
+}

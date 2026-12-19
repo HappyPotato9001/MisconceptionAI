@@ -55,3 +55,17 @@ Run the mobile, clipboard, retry and projected warm-up tests against a running d
 ```sh
 node tests/v2.mjs http://localhost:3000
 ```
+
+## Competition walkthrough
+
+Open `/?judge=1` or choose **Judge Demo Mode**. Compare the prepared lines, check the sample, expand **How AI Diagnosed This**, try a practice task, and generate a class warm-up. The judge flow uses a deterministic demo provider, a separate in-memory mastery estimate and a freshly seeded report. It bypasses model requests and database writes. Its sample match indicator compares with a prepared transcription and does not measure OCR accuracy. Connected scans show the provider's reported confidence where available.
+
+The diagnosis safety indicator covers the selected question and three hints. The server checks the exact approved wording, the skill ID, hint count and numeric content. It is a per-response check, not a guarantee about model performance. The first correction attempt updates mastery once. Until then the drawer labels both potential outcomes as projections. Judge mode starts at 20% and can pass the updated estimate to the practice page. Normal practice resumes the in-progress session counts from browser storage.
+
+The student workspace, practice, teacher and impact pages support English and Spanish. Contrast and larger text preferences persist on this browser. The impact page documents limitations and safeguards. Automated checks do not establish WCAG conformance or legal compliance.
+
+Run the guided browser journey with a demo server running.
+
+```sh
+node --import tsx tests/judge.mjs http://localhost:3000
+```

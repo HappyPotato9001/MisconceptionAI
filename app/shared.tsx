@@ -8,14 +8,18 @@ import {
   Layers,
   Users,
 } from "lucide-react";
+import { Language, useLanguage } from "./locale";
+import { Play, Languages, Contrast, Type, ShieldCheck } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { read, save } from "../lib/device";
 export { MathLine } from "./MathRenderer";
 import type { Attempt, Task } from "../lib/practice";
 import type { analytics } from "../lib/db";
 type Responses = {
-  scan: { lines: { latex: string }[] };
+  scan: { lines: { latex: string; confidence?: number }[] };
   diagnose: {
+    taxonomyId: string;
+    passed: boolean;
     id: string;
     index: number;
     skill: number;
@@ -28,7 +32,7 @@ type Responses = {
   "teacher/analytics": Awaited<ReturnType<typeof analytics>>;
   "teacher/warmup": { items: { latex: string; question: string }[] };
 };
-export const Room = createContext({ code: "DEMO", demo: true });
+export const Room = createContext({ code: "DEMO", demo: true, judge: false });
 export function Shell({
   children,
   demo,
@@ -39,82 +43,179 @@ export function Shell({
   const path = usePathname(),
     [code, set] = useState("DEMO"),
     [open, toggle] = useState(false);
-  useEffect(() => set(read("room") || "DEMO"), []);
+  const [es, spanish] = useState(false),
+    [contrast, dark] = useState(false),
+    [large, zoom] = useState(false),
+    [judge, tour] = useState(false);
+  const l = (a: string, b: string) => (es ? b : a);
+  useEffect(() => {
+    set(read("room") || "DEMO");
+    spanish(read("lang") === "es");
+    dark(read("contrast") === "1");
+    zoom(read("large") === "1");
+    tour(isJudge());
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = es ? "es" : "en";
+    document.documentElement.classList.toggle("contrast", contrast);
+    document.documentElement.classList.toggle("largeText", large);
+  }, [es, contrast, large]);
   return (
-    <Room.Provider value={{ code, demo }}>
-      <header>
-        <div className="wrap flex items-center justify-between">
-          <a href="/" className="brand">
-            <i>
-              <Layers size={24} />
-            </i>
-            Misconception<span>AI</span>
-          </a>
-          <nav>
-            {demo && <span className="demoBadge">Demo mode</span>}
-            {["Workspace", "Practice", "Teacher"].map((label, i) => {
-              const Icon = [ScanLine, BookOpen, ChartNoAxesColumn][i],
-                href = ["/", "/practice", "/teacher"][i];
-              return (
-                <a
-                  key={label}
-                  href={href}
-                  className={path === href ? "active" : ""}
-                >
-                  <Icon />
-                  {label}
-                </a>
-              );
-            })}
-          </nav>
-          <div className="relative">
-            <button className="room" onClick={() => toggle(!open)}>
-              <Users /> <span title={code}>Class {code}</span>
-              <ChevronDown size={15} />
-            </button>
-            {open && (
-              <form
-                className="card absolute right-0 top-12 z-10 w-64"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (
-                    !save(
-                      "room",
-                      String(
-                        new FormData(e.currentTarget).get("room"),
-                      ).toUpperCase(),
-                    )
-                  ) {
-                    set(
-                      String(
-                        new FormData(e.currentTarget).get("room"),
-                      ).toUpperCase(),
-                    );
-                    toggle(false);
-                    return;
-                  }
-                  location.reload();
+    <Language.Provider value={es}>
+      <Room.Provider
+        value={{ code: judge ? "DEMO" : code, demo: demo || judge, judge }}
+      >
+        <a className="skip" href="#content">
+          {l("Skip to content", "Ir al contenido")}
+        </a>
+        <header>
+          <div className="utilities">
+            <div className="wrap">
+              <button
+                aria-pressed={judge}
+                className="judgeSwitch"
+                onClick={() => location.assign(judge ? path : "/?judge=1")}
+              >
+                <Play size={16} />
+                {l("Judge Demo Mode", "Demo para jueces")}
+              </button>
+              <button
+                lang={es ? "en" : "es"}
+                onClick={() => {
+                  spanish(!es);
+                  save("lang", es ? "en" : "es");
                 }}
               >
-                Class code
-                <input
-                  name="room"
-                  required
-                  pattern="[a-zA-Z0-9\-]{1,20}"
-                  defaultValue={code}
-                />
-                <button className="primary mt-2">Switch class</button>
-              </form>
-            )}
+                <Languages />
+                {es ? "English" : "Español"}
+              </button>
+              <button
+                aria-pressed={contrast}
+                onClick={() => {
+                  dark(!contrast);
+                  save("contrast", contrast ? "0" : "1");
+                }}
+              >
+                <Contrast />
+                {l("High contrast", "Alto contraste")}
+              </button>
+              <button
+                aria-pressed={large}
+                onClick={() => {
+                  zoom(!large);
+                  save("large", large ? "0" : "1");
+                }}
+              >
+                <Type />
+                {l("Large text", "Texto grande")}
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
-      <main className="wrap">{children}</main>
-    </Room.Provider>
+          <div className="wrap flex items-center justify-between">
+            <a href="/" className="brand">
+              <i>
+                <Layers size={24} />
+              </i>
+              Misconception<span>AI</span>
+            </a>
+            <nav aria-label={l("Main", "Principal")}>
+              {["Workspace", "Practice", "Teacher", "Impact"].map(
+                (label, i) => {
+                  const Icon = [
+                      ScanLine,
+                      BookOpen,
+                      ChartNoAxesColumn,
+                      ShieldCheck,
+                    ][i],
+                    href = ["/", "/practice", "/teacher", "/impact"][i];
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      aria-current={path === href ? "page" : undefined}
+                      className={path === href ? "active" : ""}
+                    >
+                      <Icon />
+                      {es
+                        ? ["Inicio", "Práctica", "Docente", "Impacto"][i]
+                        : label}
+                    </a>
+                  );
+                },
+              )}
+            </nav>
+            <div className="relative">
+              <button
+                className="room"
+                aria-expanded={open}
+                disabled={judge}
+                onClick={() => toggle(!open)}
+              >
+                <Users />
+                <span title={judge ? "DEMO" : code}>
+                  {judge || (demo && code === "DEMO")
+                    ? l("Demo class", "Clase demo")
+                    : l("Class ", "Clase ") + code}
+                </span>
+                <ChevronDown />
+              </button>
+              {open && (
+                <form
+                  className="card absolute right-0 top-12 z-10 w-64"
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") toggle(false);
+                  }}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const room = String(
+                      new FormData(e.currentTarget).get("room"),
+                    ).toUpperCase();
+                    if (save("room", room)) location.reload();
+                    else {
+                      set(room);
+                      toggle(false);
+                    }
+                  }}
+                >
+                  <label>
+                    {l("Class code", "Código de clase")}
+                    <input
+                      name="room"
+                      required
+                      pattern="[a-zA-Z0-9\-]{1,20}"
+                      defaultValue={code}
+                    />
+                  </label>
+                  <small>
+                    {l(
+                      "Use a group code without names.",
+                      "Usa un código de grupo sin nombres.",
+                    )}
+                  </small>
+                  <button className="primary mt-2">
+                    {l("Switch class", "Cambiar clase")}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </header>
+        <main id="content" className="wrap">
+          {children}
+        </main>
+      </Room.Provider>
+    </Language.Provider>
+  );
+}
+export function isJudge() {
+  return (
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("judge") === "1"
   );
 }
 export function useApi() {
-  const { code, demo } = useContext(Room),
+  const { es, l } = useLanguage();
+  const { code, demo, judge } = useContext(Room),
     [busy, set] = useState(false),
     [error, warn] = useState("");
   const latest = useRef(0),
@@ -158,7 +259,7 @@ export function useApi() {
           path === "diagnose" ? 45000 : path === "verify-step" ? 22000 : 18000,
         ),
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ classCode: code, ...data }),
+        body: JSON.stringify({ classCode: code, judge: isJudge(), ...data }),
       });
       const r = await res.json();
       if (version !== latest.current) return;
@@ -181,6 +282,7 @@ export function useApi() {
   }
   return {
     code,
+    judge,
     demo,
     busy,
     run,
@@ -189,14 +291,38 @@ export function useApi() {
       <div role="status">
         {busy ? (
           <div className="skeleton">
-            {steps[Math.min(phase, steps.length - 1)]}
+            {es
+              ? (
+                  {
+                    scan: "Leyendo la escritura…",
+                    diagnose: [
+                      "Verificando los pasos…",
+                      "Comparando los pasos…",
+                      "Clasificando el error…",
+                    ][phase],
+                    "verify-step": "Comprobando tu cambio…",
+                    "practice/generate": "Preparando el ejercicio…",
+                    "practice/submit": "Revisando tu trabajo…",
+                    "teacher/analytics": "Preparando gráficos…",
+                    "teacher/warmup": "Preparando la actividad…",
+                  } as Record<string, string>
+                )[pathName]
+              : steps[Math.min(phase, steps.length - 1)]}
           </div>
         ) : (
           error && (
             <>
-              {error}
+              {es
+                ? error.startsWith("Enter one")
+                  ? "Escribe un número o cálculo válido. Revisa los paréntesis y denominadores."
+                  : error.startsWith("Demo supports")
+                    ? "La demo admite aritmética y ecuaciones lineales en x."
+                    : "No se pudo procesar la solicitud. Inténtalo de nuevo."
+                : error}
               {retry.current && (
-                <button onClick={() => retry.current?.()}>Retry</button>
+                <button onClick={() => retry.current?.()}>
+                  {l("Retry", "Reintentar")}
+                </button>
               )}
             </>
           )

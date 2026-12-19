@@ -1,5 +1,9 @@
 "use client";
-import { useState, useRef } from "react";
+import { useLanguage } from "./locale";
+import { read, save } from "../lib/device";
+import { update } from "../lib/bkt";
+import { Tour, Explain, type Extracted } from "./Tour";
+import { useState, useRef, useEffect } from "react";
 import {
   Upload,
   Camera,
@@ -22,7 +26,8 @@ import { MathLine, useApi } from "./shared";
 import { Whiteboard } from "./Whiteboard";
 import { Paper } from "./art";
 export default function Home() {
-  const { demo, run, busy, notice, warn } = useApi(),
+  const { es, l, tr } = useLanguage();
+  const { demo, judge, run, busy, notice, warn } = useApi(),
     file = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null),
     video = useRef<HTMLVideoElement>(null);
@@ -32,6 +37,8 @@ export default function Home() {
     [work, set] = useState<string[]>([]),
     [drag, hover] = useState(false),
     [result, show] = useState<{
+      taxonomyId: string;
+      passed: boolean;
       id: string;
       index: number;
       skill: number;
@@ -42,6 +49,18 @@ export default function Home() {
     [fixed, success] = useState<boolean>(),
     [fix, type] = useState(""),
     [live, stream] = useState(false);
+  const [scan, extracted] = useState<Extracted[]>([]),
+    [change, score] = useState<{ prior: number; after: number; ok: boolean }>();
+  useEffect(() => {
+    if (judge) {
+      pick(0);
+      set(samples[0].slice(2));
+    }
+  }, [judge]);
+  const practice =
+    "/practice?skill=" +
+    (result?.skill ?? 0) +
+    (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
   async function load(f?: File, rotate = false) {
     if (!f || busy) return;
     try {
@@ -50,13 +69,14 @@ export default function Home() {
       warn("");
       set(["", ""]);
       if (!demo)
-        run("scan", { image: url }, (r) =>
+        run("scan", { image: url }, (r) => {
+          extracted(r.lines);
           set(
             r.lines.length
               ? r.lines.map((l: { latex: string }) => l.latex)
               : ["", ""],
-          ),
-        );
+          );
+        });
     } catch {
       warn("Choose a JPG, PNG or WebP up to 10 MB.");
     }
@@ -81,6 +101,23 @@ export default function Home() {
   const idx = result?.index ?? -2;
   return (
     <>
+      {judge && (
+        <Tour step={result ? 2 : 1}>
+          {result ? (
+            <a className="primary" href={practice}>
+              {l("Try practice", "Practicar")} <ArrowRight />
+            </a>
+          ) : (
+            <button
+              className="primary"
+              disabled={busy || !work.length || work.some((v) => !v.trim())}
+              onClick={() => run("diagnose", { work }, show)}
+            >
+              {l("Check sample", "Revisar muestra")} <ArrowRight />
+            </button>
+          )}
+        </Tour>
+      )}
       <input
         hidden
         type="file"
@@ -112,17 +149,19 @@ export default function Home() {
             stop();
           }}
         >
-          Take photo
+          {l("Take photo", "Tomar foto")}
         </button>
-        <button onClick={stop}>Cancel</button>
+        <button onClick={stop}>{l("Cancel", "Cancelar")}</button>
       </div>
       {!work.length ? (
         <>
           <div className="intro">
-            <h1>Check your math</h1>
+            <h1>{l("Check your math", "Revisa tus cálculos")}</h1>
             <p>
-              Upload or draw your work to find the first misstep and get hints
-              to fix it.
+              {l(
+                "Upload or draw your work to find the first misstep and get hints to fix it.",
+                "Sube o escribe tus cálculos para encontrar el primer error y recibir pistas.",
+              )}
             </p>
           </div>
           <div className="start">
@@ -141,10 +180,19 @@ export default function Home() {
             >
               <div className="tabs">
                 <button aria-pressed={!drawing} onClick={() => draw(false)}>
-                  Image upload
+                  {l("Image upload", "Subir imagen")}
                 </button>
                 <button aria-pressed={drawing} onClick={() => draw(true)}>
-                  Draw / Whiteboard
+                  {l("Draw / Whiteboard", "Pizarra")}
+                </button>
+                <button
+                  onClick={() => {
+                    set(["", ""]);
+                    pick(-1);
+                    warn("");
+                  }}
+                >
+                  {l("Type steps", "Escribir")}
                 </button>
               </div>
               {drawing ? (
@@ -152,35 +200,58 @@ export default function Home() {
               ) : (
                 <>
                   <Paper />
-                  <h2>Drop your work here</h2>
-                  <p>JPG, PNG or WebP · Up to 10 MB</p>
+                  <h2>
+                    {l("Drop your work here", "Arrastra tu trabajo aquí")}
+                  </h2>
+                  <p>
+                    {l(
+                      "JPG, PNG or WebP \u00b7 Up to 10 MB",
+                      "JPG, PNG o WebP · Hasta 10 MB",
+                    )}
+                  </p>
                   <div className="actions">
                     <button
                       className="primary"
                       onClick={() => file.current?.click()}
                     >
                       <Upload />
-                      Upload image
+                      {l("Upload image", "Subir imagen")}
                     </button>
                     <button onClick={capture}>
                       <Camera />
-                      Use camera
+                      {l("Use camera", "Usar cámara")}
                     </button>
                   </div>
                   <small>
                     <LockKeyhole />
-                    Your image is never saved by this app
+                    {l(
+                      "Your image is never saved by this app",
+                      "La aplicación no guarda tu imagen",
+                    )}
                   </small>
                 </>
               )}
             </section>
             <section className="card examples">
-              <h2>Try a sample</h2>
-              <p>Explore with handwritten examples.</p>
+              <h2>{l("Try a sample", "Prueba un ejemplo")}</h2>
+              <p>
+                {l(
+                  "Explore with handwritten examples.",
+                  "Explora ejemplos escritos a mano.",
+                )}
+              </p>
               {samples.map(([name, topic, first, ...rest], i) => (
                 <button
                   className={"example tint" + i}
-                  key={name}
+                  key={
+                    es
+                      ? [
+                          "Distribución",
+                          "Suma de fracciones",
+                          "Signos negativos",
+                        ][i]
+                      : name
+                  }
                   onClick={() => {
                     pick(i);
                     set([first, ...rest]);
@@ -189,8 +260,16 @@ export default function Home() {
                 >
                   <span className="paper">{first}</span>
                   <span>
-                    {name}
-                    <small>{topic}</small>
+                    {es
+                      ? [
+                          "Distribución",
+                          "Suma de fracciones",
+                          "Signos negativos",
+                        ][i]
+                      : name}
+                    <small>
+                      {es ? ["Álgebra", "Fracciones", "Enteros"][i] : topic}
+                    </small>
                   </span>
                   <ChevronRight />
                 </button>
@@ -198,7 +277,7 @@ export default function Home() {
             </section>
           </div>
           <section className="steps">
-            <h2>How it works</h2>
+            <h2>{l("How it works", "Cómo funciona")}</h2>
             <div>
               {[ScanLine, ListChecks, Target].map((I, i) => (
                 <article className={"tint" + i} key={i}>
@@ -209,18 +288,30 @@ export default function Home() {
                     <b>
                       {
                         [
-                          "Scan your work",
-                          "Find the first misstep",
-                          "Practice your skill",
+                          l("Scan your work", "Escanea tu trabajo"),
+                          l(
+                            "Find the first misstep",
+                            "Encuentra el primer error",
+                          ),
+                          l("Practice your skill", "Practica"),
                         ][i]
                       }
                     </b>
                     <p>
                       {
                         [
-                          "Review each line before checking.",
-                          "Use guided hints to fix it yourself.",
-                          "Build mastery with tailored problems.",
+                          l(
+                            "Review each line before checking.",
+                            "Revisa cada línea antes de continuar.",
+                          ),
+                          l(
+                            "Use guided hints to fix it yourself.",
+                            "Usa pistas para corregirlo.",
+                          ),
+                          l(
+                            "Build mastery with tailored problems.",
+                            "Mejora con ejercicios personalizados.",
+                          ),
                         ][i]
                       }
                     </p>
@@ -231,31 +322,47 @@ export default function Home() {
           </section>
           {!demo && (
             <small>
-              Crop out names before uploading. Images are sent to the configured
-              AI provider for transcription.
+              {l(
+                "Crop out names before uploading. Images are sent to the configured AI provider for transcription.",
+                "Recorta los nombres antes de subir la imagen. El proveedor de IA recibe la imagen para transcribirla.",
+              )}
             </small>
           )}{" "}
           {demo && (
             <small className="mt-8">
-              <FlaskConical /> Demo mode · Type the lines for personal uploads.
+              <FlaskConical />{" "}
+              {l(
+                "Demo mode \u00b7 Type the lines for personal uploads.",
+                "Modo demo · Transcribe las imágenes que subas.",
+              )}
             </small>
           )}
         </>
       ) : (
         <>
-          <button onClick={() => location.reload()}>← Start over</button>
+          {!judge && (
+            <button onClick={() => location.assign("/")}>
+              {l("\u2190 Start over", "← Reiniciar")}
+            </button>
+          )}
           <h1 className="mt-5">
-            {result ? "Your step check" : "Review your work"}
+            {result
+              ? l("Your step check", "Revisión de pasos")
+              : l("Review your work", "Revisa tu trabajo")}
           </h1>
           <div className="split mt-6">
             <section className="card">
-              <h2>Original work</h2>
+              <h2>
+                {sample < 0 && !image
+                  ? l("Notebook", "Cuaderno")
+                  : l("Original work", "Trabajo original")}
+              </h2>
               {image ? (
                 <>
                   <img
                     className="my-5 max-h-96 mx-auto"
                     src={image}
-                    alt="Submitted math"
+                    alt={l("Submitted math", "Trabajo enviado")}
                   />
                   {!result && (
                     <button
@@ -272,27 +379,37 @@ export default function Home() {
                       }
                     >
                       <RotateCw />
-                      Rotate
+                      {l("Rotate", "Girar")}
                     </button>
                   )}
                 </>
               ) : (
                 <div className={"tint" + sample}>
                   <div className="paper large">
-                    {samples[sample].slice(2).map((l) => (
-                      <div key={l}>{l}</div>
+                    {(samples[sample]?.slice(2) ?? work).map((l, i) => (
+                      <div key={i}>{l}</div>
                     ))}
                   </div>
                 </div>
               )}
             </section>
             <section className="card">
-              <h2>{result ? "Step analysis" : "Transcription"}</h2>
+              <h2>
+                {result
+                  ? l("Step analysis", "Análisis de pasos")
+                  : l("Transcription", "Transcripción")}
+              </h2>
               {!result && (
                 <p>
                   {image && demo
-                    ? "Demo mode · Type your work below."
-                    : "Edit any misread lines before checking."}
+                    ? l(
+                        "Demo mode · Type your work below.",
+                        "Modo demo · Escribe tus pasos abajo.",
+                      )
+                    : l(
+                        "Edit any misread lines before checking.",
+                        "Corrige la transcripción antes de continuar.",
+                      )}
                 </p>
               )}
               {work.map((s, i) => (
@@ -313,10 +430,10 @@ export default function Home() {
                   <div className="min-w-0 flex-1">
                     {!result && (
                       <input
-                        aria-label={"Step " + (i + 1)}
+                        aria-label={l("Step ", "Paso ") + (i + 1)}
                         value={s}
                         maxLength={200}
-                        placeholder={"Step " + (i + 1)}
+                        placeholder={l("Step ", "Paso ") + (i + 1)}
                         onChange={(e) =>
                           set(
                             work.map((l, j) => (i === j ? e.target.value : l)),
@@ -328,7 +445,7 @@ export default function Home() {
                   </div>
                   {!result && work.length > 1 ? (
                     <button
-                      aria-label="Remove"
+                      aria-label={l("Remove step ", "Eliminar paso ") + (i + 1)}
                       onClick={() => set(work.filter((_, j) => j !== i))}
                     >
                       <X />
@@ -336,7 +453,7 @@ export default function Home() {
                   ) : result && (idx < 0 || idx > i) ? (
                     <Check />
                   ) : idx === i ? (
-                    "Check here"
+                    l("Check here", "Revisa aquí")
                   ) : (
                     ""
                   )}
@@ -349,42 +466,55 @@ export default function Home() {
                     onClick={() => set([...work, ""])}
                   >
                     <Plus />
-                    Add line
+                    {l("Add line", "Añadir línea")}
                   </button>
                   <button
                     className="primary"
                     disabled={busy || work.some((l) => !l.trim())}
                     onClick={() => run("diagnose", { work }, show)}
                   >
-                    Check steps <ArrowRight />
+                    {l("Check steps", "Revisar pasos")} <ArrowRight />
                   </button>
                 </div>
               )}
               {idx === -1 && (
-                <p>No error detected. Can you explain each change?</p>
+                <p>
+                  {l(
+                    "No error detected. Can you explain each change?",
+                    "No se detectaron errores. ¿Puedes explicar cada cambio?",
+                  )}
+                </p>
               )}
             </section>
           </div>
           {result && idx >= 0 && (
             <section className="card mt-5">
               <b className="text-amber-700">
-                Step {idx + 1} · {skills[result.skill][0]}
+                {l("Step", "Paso")} {idx + 1} · {tr(skills[result.skill][0])}
               </b>
-              <h2 className="my-4">{result.question}</h2>
+              <h2 className="my-4">{tr(result.question)}</h2>
               {result.hints.slice(0, level).map((h: string, i: number) => (
                 <p key={i}>
-                  {["Concept", "Structure", "Focus"][i]} · {h}
+                  {
+                    [
+                      l("Concept", "Concepto"),
+                      l("Structure", "Estructura"),
+                      l("Focus", "Enfoque"),
+                    ][i]
+                  }{" "}
+                  · {tr(h)}
                 </p>
               ))}
               {level < 3 && (
                 <button className="mb-4" onClick={() => hint(level + 1)}>
                   <Lightbulb />
-                  Hint {level + 1} of 3
+                  {l("Hint", "Pista")} {level + 1} {l("of", "de")} 3
                 </button>
               )}
               {fixed ? (
-                <a className="primary" href={"/practice?skill=" + result.skill}>
-                  Nice fix! Start practice <ArrowRight />
+                <a className="primary" href={practice}>
+                  {l("Nice fix! Start practice", "¡Bien! Practicar")}{" "}
+                  <ArrowRight />
                 </a>
               ) : (
                 <form
@@ -394,23 +524,61 @@ export default function Home() {
                     run(
                       "verify-step",
                       { work: work.slice(0, idx + 1), id: result.id, fix },
-                      (r) => success(r.valid),
+                      (r) => {
+                        success(r.valid);
+                        if (!change) {
+                          const start = Number(
+                            read("mastery" + result.skill) ?? 0.2,
+                          );
+                          const prior =
+                              judge || !(start >= 0 && start <= 1)
+                                ? 0.2
+                                : start,
+                            after = update(prior, r.valid);
+                          score({ prior, after, ok: r.valid });
+                          if (!judge)
+                            save("mastery" + result.skill, String(after));
+                        }
+                      },
                     );
                   }}
                 >
                   <input
                     required
                     maxLength={200}
-                    placeholder={"Fix Step " + (idx + 1)}
+                    aria-label={l("Fix Step ", "Corregir paso ") + (idx + 1)}
+                    placeholder={l("Fix Step ", "Corregir paso ") + (idx + 1)}
                     value={fix}
                     onChange={(e) => type(e.target.value)}
                   />
                   <button disabled={busy} className="primary">
-                    Check fix
+                    {l("Check fix", "Verificar")}
                   </button>
                 </form>
               )}
-              {fixed === false && <p>Try again. {result.hints[2]}</p>}
+              <Explain
+                index={idx}
+                demo={demo}
+                sample={sample}
+                work={work}
+                scan={scan}
+                skill={result.skill}
+                judge={judge}
+                taxonomyId={result.taxonomyId}
+                passed={result.passed}
+                change={change}
+              />
+              {judge && !fixed && (
+                <a className="primary mt-4" href={practice}>
+                  {l("Continue to practice", "Continuar a la práctica")}{" "}
+                  <ArrowRight />
+                </a>
+              )}
+              {fixed === false && (
+                <p>
+                  {l("Try again.", "Inténtalo de nuevo.")} {tr(result.hints[2])}
+                </p>
+              )}
             </section>
           )}
         </>

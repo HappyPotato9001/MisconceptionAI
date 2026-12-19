@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "../locale";
 import { useRef, useState } from "react";
 import { MathLine } from "../shared";
 import { NotebookPen } from "lucide-react";
@@ -45,6 +46,7 @@ export default function Editor({
   submit: (answer: string, steps: string[]) => void;
   demo: boolean;
 }) {
+  const { es, l, tr } = useLanguage();
   const [lines, set] = useState(["", "", "", ""]),
     [pad, toggle] = useState(false);
   const refs = useRef<(HTMLInputElement | null)[]>([]),
@@ -73,7 +75,10 @@ export default function Editor({
     });
   }
   function field(i: number) {
-    const label = i === 3 ? "Your answer" : "Step " + (i + 1);
+    const label =
+      i === 3
+        ? l("Your answer", "Tu respuesta")
+        : l("Step ", "Paso ") + (i + 1);
     return (
       <div key={i} className={index === i ? "flagged" : ""}>
         <input
@@ -102,7 +107,7 @@ export default function Editor({
     >
       <fieldset disabled={busy}>
         <div className="row">
-          <b>Show your thinking</b>
+          <b>{l("Show your thinking", "Muestra tu razonamiento")}</b>
           <button
             type="button"
             className="quiet"
@@ -113,15 +118,46 @@ export default function Editor({
             }}
           >
             <NotebookPen />
-            Scratchpad {pad ? "on" : "off"}
+            {l("Scratchpad", "Borrador")}{" "}
+            {pad ? l("on", "activo") : l("off", "inactivo")}
           </button>
         </div>
         <div className="symbols">
-          {buttons.map(([label, title, token]) => (
+          {buttons.map(([label, title, token], i) => (
             <button
               key={title}
-              title={title}
-              aria-label={title}
+              title={
+                es
+                  ? [
+                      "Fracción",
+                      "Cuadrado",
+                      "Potencia",
+                      "Raíz cuadrada",
+                      "Más o menos",
+                      "Menor o igual",
+                      "Mayor o igual",
+                      "Distinto",
+                      "Pi",
+                      "Paréntesis",
+                    ][i]
+                  : title
+              }
+              aria-label={
+                es
+                  ? [
+                      "Fracción",
+                      "Cuadrado",
+                      "Potencia",
+                      "Raíz cuadrada",
+                      "Más o menos",
+                      "Menor o igual",
+                      "Mayor o igual",
+                      "Distinto",
+                      "Pi",
+                      "Paréntesis",
+                    ][i]
+                  : title
+              }
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => insert(token)}
@@ -134,8 +170,14 @@ export default function Editor({
           <div className="scratch">
             <p>
               {demo
-                ? "Each line should be another expression for the requested number."
-                : "Show up to three intermediate calculations."}
+                ? l(
+                    "Each line should be another expression for the requested number.",
+                    "Cada línea debe representar el número solicitado.",
+                  )
+                : l(
+                    "Show up to three intermediate calculations.",
+                    "Escribe hasta tres cálculos intermedios.",
+                  )}
             </p>
             {[0, 1, 2].map(field)}
           </div>
@@ -143,10 +185,15 @@ export default function Editor({
         <div className="answer">
           {field(3)}
           <button className="primary" disabled={!lines[3].trim()}>
-            Check
+            {l("Check", "Verificar")}
           </button>
         </div>
-        <small>Enter a number or a calculation. Press Enter to check.</small>
+        <small>
+          {l(
+            "Enter a number or a calculation. Press Enter to check.",
+            "Escribe un número o cálculo. Pulsa Intro para verificar.",
+          )}
+        </small>
       </fieldset>
     </form>
   );

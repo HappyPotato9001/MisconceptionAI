@@ -57,11 +57,12 @@ export async function checkSteps(
   p: number,
   n: number,
   steps: string[],
+  judge = false,
 ) {
   const populated = steps.flatMap((line, i) => (line.trim() ? [i] : []));
   if (!populated.length) return -1;
   const [prompt, target] = problem(skill, p, n);
-  if (process.env.AI_API_KEY) {
+  if (!judge && process.env.AI_API_KEY) {
     const index = await provider.practiceIndex(
       prompt,
       populated.map((i) => steps[i]),

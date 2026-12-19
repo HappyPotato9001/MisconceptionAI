@@ -12,11 +12,15 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
+import { localMath, useLanguage } from "../locale";
+import { skills } from "../../lib/taxonomy";
+import { Tour } from "../Tour";
 import { Export, Warmup } from "./Tools";
 import { useApi } from "../shared";
 import type { analytics } from "../../lib/db";
 export default function Teacher() {
-  const { code, run, busy, notice } = useApi(),
+  const { l, es, tr } = useLanguage();
+  const { code, judge, run, busy, notice } = useApi(),
     [data, set] = useState<Awaited<ReturnType<typeof analytics>>>(),
     [items, show] = useState<{ latex: string; question: string }[]>([]);
   useEffect(() => {
@@ -24,14 +28,47 @@ export default function Teacher() {
   }, [code]);
   return (
     <>
+      {judge && (
+        <Tour step={4} done={items.length > 0}>
+          {items.length ? (
+            <a href="/impact">{l("Explore impact", "Ver impacto")}</a>
+          ) : (
+            <button
+              disabled={busy}
+              className="primary"
+              onClick={() =>
+                run("teacher/warmup", {}, (r) => {
+                  show(r.items);
+                  requestAnimationFrame(() =>
+                    document.getElementById("warmup")?.scrollIntoView(),
+                  );
+                })
+              }
+            >
+              {l("Create activity", "Crear actividad")}
+            </button>
+          )}
+        </Tour>
+      )}
       <div className="row">
-        <h1>Class insights</h1>
+        <h1>{l("Class insights", "Resumen de la clase")}</h1>
         {data && <Export data={data} code={code} />}
       </div>
       {data?.temporary && (
-        <small>Temporary demo data · resets when the server restarts</small>
+        <small>
+          {l(
+            "Temporary demo data · resets when the server restarts",
+            "Datos de muestra temporales",
+          )}
+        </small>
       )}
-      <p>{code} · Anonymous submissions · Last 7 days</p>
+      <p>
+        {code} ·{" "}
+        {l(
+          "Anonymous submissions · Last 7 days",
+          "Entregas anónimas · Últimos siete días",
+        )}
+      </p>
       {notice}
       {data && (
         <>
@@ -42,17 +79,36 @@ export default function Teacher() {
               "Self-resolution rate",
             ].map((k, i) => (
               <section key={k} className="card">
-                <p>{k}</p>
+                <p>
+                  {es
+                    ? [
+                        "Diagnósticos semanales",
+                        "Error más frecuente",
+                        "Tasa de autocorrección",
+                      ][i]
+                    : k}
+                </p>
                 <h2>
-                  {[data.total, data.rank[0]?.name || "—", data.rate + "%"][i]}
+                  {
+                    [
+                      data.total,
+                      tr(data.rank[0]?.name || "—"),
+                      data.rate + "%",
+                    ][i]
+                  }
                 </h2>
               </section>
             ))}
           </div>
           <div className="split">
             <section className="card">
-              <h2>Top class misconceptions</h2>
-              <p>Count and share of weekly submissions</p>
+              <h2>{l("Top class misconceptions", "Errores frecuentes")}</h2>
+              <p>
+                {l(
+                  "Count and share of weekly submissions",
+                  "Número y porcentaje de entregas semanales",
+                )}
+              </p>
               <ResponsiveContainer width="100%" height={290}>
                 <BarChart
                   data={data.rank.slice(0, 5)}
@@ -62,6 +118,7 @@ export default function Teacher() {
                   <XAxis type="number" hide domain={[0, 100]} />
                   <YAxis
                     dataKey="name"
+                    tickFormatter={tr}
                     type="category"
                     width={125}
                     tick={{ fontSize: 12 }}
@@ -82,13 +139,18 @@ export default function Teacher() {
               </ResponsiveContainer>
               {data.rank.slice(0, 5).map((r) => (
                 <small key={r.skill}>
-                  {r.name} · {r.n} ({r.pct}%)
+                  {tr(r.name)} · {r.n} ({r.pct}%)
                 </small>
               ))}
             </section>
             <section className="card">
-              <h2>Misconception trends</h2>
-              <p>Daily share of submissions · 14 days</p>
+              <h2>{l("Misconception trends", "Evolución de los errores")}</h2>
+              <p>
+                {l(
+                  "Daily share of submissions · 14 days",
+                  "Porcentaje diario de entregas · 14 días",
+                )}
+              </p>
               <ResponsiveContainer width="100%" height={320}>
                 <LineChart data={data.trend}>
                   <CartesianGrid vertical={false} />
@@ -100,6 +162,7 @@ export default function Teacher() {
                     <Line
                       key={r.skill}
                       dataKey={r.name}
+                      name={tr(r.name)}
                       stroke={["#3864ef", "#0a9983", "#ef9041"][i]}
                       strokeWidth={3}
                       dot={false}
@@ -109,14 +172,42 @@ export default function Teacher() {
               </ResponsiveContainer>
             </section>
           </div>
-          <section className="card mt-5">
-            <Warmup key={JSON.stringify(items)} items={items} />
+          {data.rank[0] && (
+            <section className="card actionCard mt-5">
+              <small>
+                {l("Suggested Classroom Action", "Intervención recomendada")}
+              </small>
+              <h2>
+                {tr(data.rank[0].name)} · {data.rank[0].pct}%
+              </h2>
+              <p>
+                {data.rank[0].n} {l("of", "de")} {data.total}{" "}
+                {l(
+                  "submissions this week. Start with a five-minute whiteboard check in pairs.",
+                  "entregas esta semana. Dedica cinco minutos a trabajar en parejas en la pizarra.",
+                )}
+              </p>
+              <b>
+                {tr(skills[data.rank[0].skill][3])}{" "}
+                {tr(skills[data.rank[0].skill][4])}
+              </b>
+            </section>
+          )}
+          <section id="warmup" className="card mt-5">
+            <Warmup
+              key={JSON.stringify(items) + es}
+              items={items.map((item) => ({
+                ...item,
+                latex: localMath(item.latex, es),
+                question: tr(item.question),
+              }))}
+            />
             <button
               disabled={!data.rank.length || busy}
               className="primary mt-4"
               onClick={() => run("teacher/warmup", {}, (r) => show(r.items))}
             >
-              Generate warm-up
+              {l("Generate warm-up", "Generar actividad")}
             </button>
           </section>
         </>
