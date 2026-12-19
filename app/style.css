@@ -1685,3 +1685,83 @@ nav a {
   margin: 12px 0 0;
   gap: 22px;
 }
+.paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.paths .card {
+  padding: 24px;
+  min-width: 0;
+}
+.pathLine,
+.hiddenStep {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 8px;
+  background: #f4f6fc;
+  border-radius: 12px;
+  min-height: 62px;
+}
+.pathLine > span:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 84px;
+}
+.hiddenStep {
+  border: 1px dashed #a6b4d1;
+  justify-content: center;
+  color: #485975;
+}
+button.pathLine {
+  border: 2px solid #b3c4ef;
+  justify-content: flex-start;
+  color: var(--ink);
+}
+button.pathLine[aria-pressed="true"] {
+  border-color: #315fee;
+  background: #e0e9ff;
+}
+.pathLine.miss {
+  background: #fff0d6;
+  color: #823902;
+}
+.pathLine.valid {
+  background: #dff8ed;
+  color: #11553c;
+}
+.pathLine.later {
+  color: #586581;
+}
+.pathFeedback,
+.comparisonNotes {
+  margin-top: 20px;
+}
+.pathFeedback strong,
+.compare a {
+  color: #2447be;
+}
+.comparisonNotes p {
+  margin: 12px 0;
+}
+.compare .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 720px) {
+  .paths {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .paths .card {
+    padding: 14px;
+  }
+  .pathLine,
+  .hiddenStep {
+    min-height: 46px;
+    padding: 8px;
+  }
+}

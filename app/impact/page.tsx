@@ -118,10 +118,62 @@ export default function Impact() {
           );
         })}
       </ol>
+      <section className="card comparisonNotes">
+        <h2>
+          {l(
+            "Same wrong answer. Different mistakes.",
+            "Misma respuesta incorrecta. Errores distintos.",
+          )}
+        </h2>
+        <p>
+          {l(
+            "Could a grader see the difference without the middle step? Try predicting the first error in two pieces of work.",
+            "¿Se puede ver la diferencia sin el paso intermedio? Intenta localizar el primer error en dos trabajos.",
+          )}
+        </p>
+        <a className="primary" href="/compare">
+          {l("Compare two students →", "Comparar dos estudiantes →")}
+        </a>
+      </section>
       <Evidence />
+      <section className="card comparisonNotes">
+        <h2>
+          {l("Research behind the design", "Fundamentos de investigación")}
+        </h2>
+        <p>
+          <a href="https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219NP8.pdf">
+            NAEP 2024
+          </a>{" "}
+          ·{" "}
+          {l(
+            "41% of U.S. public school eighth graders scored below NAEP Basic in math. This national figure gives context. A local pilot would need its own baseline.",
+            "El 41 % de estudiantes de octavo grado de escuelas públicas de EE. UU. quedó por debajo del nivel básico en matemáticas. Un estudio local necesita sus propios datos iniciales.",
+          )}
+        </p>
+        <p>
+          <a href="https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/wwc_algebra_summary_072115.pdf">
+            What Works Clearinghouse
+          </a>{" "}
+          ·{" "}
+          {l(
+            "The algebra guide recommends discussing errors in worked examples. The comparison lab asks learners to locate the first change that breaks equivalence before reading feedback.",
+            "La guía de álgebra recomienda discutir errores en ejemplos resueltos. El laboratorio invita a identificar el primer cambio que rompe la equivalencia antes de ver comentarios.",
+          )}
+        </p>
+        <p>
+          <a href="https://doi.org/10.1007/BF01099821">
+            Corbett &amp; Anderson (1994)
+          </a>{" "}
+          ·{" "}
+          {l(
+            "Knowledge tracing informs the practice meter. Its starting probabilities are design assumptions. The meter estimates mastery and should never determine grades.",
+            "El seguimiento del conocimiento inspira el medidor. Las probabilidades iniciales son supuestos. La estimación de dominio no debe determinar calificaciones.",
+          )}
+        </p>
+      </section>
       <section className="card screening" id="video">
         <small className="eyebrow">
-          {l("Project film · 1 min 44 sec", "Video del proyecto · 1 min 44 s")}
+          {l("Project film · 2 min", "Video del proyecto · 2 min")}
         </small>
         <h2>
           {l(

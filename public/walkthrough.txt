@@ -1,38 +1,44 @@
-00:00  The classroom problem
+00:00  Same wrong answer
+Two students started with the same equation and wrote the same wrong answer. Would you give them the same hint?
+
+00:08  Different first mistakes
+A lost a term while distributing. B divided correctly, then changed only one side. Each gets a different question.
+
+00:16  The classroom problem
 A wrong answer can hide several good steps. How can a teacher find the first misunderstanding on every worksheet?
 
-00:08  A student’s view
+00:24  A student’s view
 Start with a prepared handwriting sample. Students can edit each line before the app checks their reasoning.
 
-00:16  First error isolation
+00:32  First error isolation
 The first line is valid. The second changes the equation. The last line fades so the student can focus on one decision.
 
-00:24  A question before a solution
+00:40  A question before a solution
 The student gets a question and chooses when to open a hint. The app checks the wording against a reviewed list.
 
-00:32  How the model works
+00:48  How the model works
 A classifier learns six patterns from 136 synthetic pairs of math steps. It compares nearby operators and how numbers carry over.
 
-00:40  Language access
+00:56  Language access
 Switch to Spanish without losing the work or hints. The math stays the same, and students can still test their own revision.
 
-00:48  One skill at a time
+01:04  One skill at a time
 The same idea appears with new numbers. The student can use symbols, a scratchpad or a keyboard to show their thinking.
 
-00:56  What changed
+01:12  What changed
 After a correct attempt, Bayesian knowledge tracing updates the skill estimate. A single success still leaves room for practice.
 
-01:04  A teacher’s view
+01:20  A teacher’s view
 This synthetic class now includes the sample diagnosis. The most common issue suggests a small activity the teacher can use today.
 
-01:12  Five minutes tomorrow
+01:28  Five minutes tomorrow
 The teacher gets two problems to project. Each comes with a discussion question that invites students to explain their reasoning.
 
-01:20  Testing the demo
+01:36  Testing the demo
 On 30 synthetic development cases the app found every stopping point. It matched 22 of 24 error labels. These are not classroom results.
 
-01:28  Knowing when to step back
+01:44  Knowing when to step back
 Two patterns were ambiguous. The app now asks a general question in those cases. A teacher should always review the diagnosis.
 
-01:36  What comes next
+01:52  What comes next
 The next question is whether students can explain a new problem a week later. That takes a classroom study with school approval.

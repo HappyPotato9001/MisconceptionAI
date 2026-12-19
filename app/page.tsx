@@ -183,6 +183,12 @@ export default function Home() {
                 {l("Take the 60-second tour", "Recorrido de 60 segundos")}{" "}
                 <ArrowRight />
               </a>
+              <a href="/compare">
+                {l(
+                  "Same answer, different mistakes →",
+                  "Misma respuesta, errores distintos →",
+                )}
+              </a>
               <a href="/impact#evidence">{l("Test the AI", "Evaluar la IA")}</a>
             </div>
           </div>

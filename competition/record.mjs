@@ -51,6 +51,19 @@ async function shot(title, caption, selectors, duration = 8) {
   scenes.push({ title, caption, frame, duration });
 }
 try {
+  await p.goto(url + "/compare", { waitUntil: "networkidle" });
+  await shot(
+    "Same wrong answer",
+    "Two students started with the same equation and wrote the same wrong answer. Would you give them the same hint?",
+    [".paths"],
+  );
+  await p.getByText("See the steps").click();
+  await p.getByText("Reveal diagnoses").click();
+  await shot(
+    "Different first mistakes",
+    "A lost a term while distributing. B divided correctly, then changed only one side. Each gets a different question.",
+    [".paths"],
+  );
   await p.goto(url, { waitUntil: "networkidle" });
   await shot(
     "The classroom problem",
