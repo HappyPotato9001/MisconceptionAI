@@ -1850,3 +1850,188 @@ button.pathLine[aria-pressed="true"] {
     padding: 16px;
   }
 }
+main.wrap:has(.welcome) {
+  padding-top: 34px;
+}
+.welcome {
+  margin-bottom: 24px;
+}
+.welcome .primary {
+  background: white;
+  color: #3732b3;
+  border: 1px solid #cdd4f7;
+  box-shadow: none;
+}
+.welcome .primary:hover {
+  background: #edf0ff;
+}
+.start .mode-type {
+  justify-content: flex-start;
+  align-items: stretch;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+.mode-type.drag {
+  background: #eaf0ff;
+  border: 2px dashed var(--blue);
+}
+.mode-type .tabs {
+  align-self: flex-start;
+}
+.notebook h2 {
+  margin: 4px 0 5px;
+  font-size: 23px;
+}
+.notebook .actions {
+  justify-content: space-between;
+  margin: 20px 0 0;
+}
+.noteSheet {
+  margin-top: 17px;
+  border: 1px solid #d4def2;
+  border-radius: 14px;
+  background-color: #f8faff;
+  background-image:
+    linear-gradient(#7392c410 1px, transparent 1px),
+    linear-gradient(90deg, #7392c410 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.noteRow {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px;
+}
+.noteRow + .noteRow {
+  border-top: 1px solid #d4def2;
+}
+.noteRow b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5ebff;
+  color: #3248b8;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+.noteRow input,
+.noteRow button {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px;
+  color: var(--ink);
+  width: 100%;
+}
+.noteRow input {
+  font-size: 18px;
+  min-width: 0;
+}
+.noteRow input::placeholder {
+  color: #586986;
+}
+.noteRow button:hover,
+.noteRow:focus-within {
+  background: #eef3ff;
+  border-radius: 12px;
+}
+.noteRow .formula {
+  margin: 3px 8px;
+  max-width: calc(100% - 16px);
+}
+.referenceHint {
+  max-width: 440px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff2d8;
+  color: #75400a;
+}
+.labLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 22px;
+  gap: 14px;
+}
+.labLinks a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+}
+.labLinks a:hover,
+.example:hover {
+  border-color: #787dea;
+  box-shadow: 0 4px 12px #25327810;
+}
+.labLinks svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.labLinks svg:last-child {
+  margin-left: auto;
+}
+.labLinks small {
+  margin-top: 3px;
+  font-weight: 500;
+}
+.contrast .noteSheet,
+.contrast .referenceHint {
+  background: white;
+  border: 1px solid black;
+  color: black;
+}
+@media (max-width: 950px) {
+  .labLinks {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .labLinks a {
+    padding: 12px;
+  }
+  .welcome {
+    gap: 10px;
+  }
+}
+@media (max-width: 800px) {
+  main.wrap:has(.welcome) {
+    padding-top: 20px;
+  }
+  .welcome .eyebrow {
+    display: none;
+  }
+  .welcome .primary {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+  .welcome {
+    margin-bottom: 16px;
+  }
+  .start .mode-type {
+    padding: 14px;
+  }
+  .mode-type .tabs {
+    align-self: center;
+  }
+  .noteRow {
+    padding: 6px;
+    grid-template-columns: 28px minmax(0, 1fr) 36px;
+    gap: 2px;
+  }
+  .noteRow input {
+    font-size: 16px;
+  }
+  .notebook .actions {
+    margin-top: 14px;
+  }
+  .notebook h2 {
+    font-size: 20px;
+  }
+}

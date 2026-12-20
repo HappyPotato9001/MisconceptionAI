@@ -19,12 +19,16 @@ import {
   ListChecks,
   Target,
   X,
+  PlayCircle,
+  GitCompare,
+  ClipboardCheck,
   FlaskConical,
 } from "lucide-react";
 import { samples, skills } from "../lib/taxonomy";
 import { prepare } from "../lib/image";
 import { MathLine, useApi } from "./shared";
 import { Whiteboard } from "./Whiteboard";
+import Notebook from "./Notebook";
 import { Paper } from "./art";
 export default function Home() {
   const { es, l, tr } = useLanguage();
@@ -32,8 +36,9 @@ export default function Home() {
     file = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null),
     video = useRef<HTMLVideoElement>(null);
-  const [drawing, draw] = useState(false),
-    [image, pic] = useState(""),
+  const [mode, switchMode] = useState<"type" | "draw" | "upload" | null>(null);
+  const active = mode ?? (demo ? "type" : "upload");
+  const [image, pic] = useState(""),
     [sample, pick] = useState(-1),
     [work, set] = useState<string[]>([]),
     [drag, hover] = useState(false),
@@ -217,28 +222,22 @@ export default function Home() {
               </h1>
               <p>
                 {l(
-                  "Bring your math work. Get a question that helps you fix it yourself.",
-                  "Trae tus cálculos. Recibe una pregunta que te ayude a corregirlos.",
+                  "See where your reasoning changed. Get a question to help you fix it.",
+                  "Encuentra el primer error y recibe una pregunta para corregirlo.",
                 )}
               </p>
             </div>
             <div className="quickstart">
               <a className="primary" href="/?judge=1">
+                <PlayCircle size={19} />
                 {l("Take the 60-second tour", "Recorrido de 60 segundos")}{" "}
                 <ArrowRight />
               </a>
-              <a href="/compare">
-                {l(
-                  "Same answer, different mistakes →",
-                  "Misma respuesta, errores distintos →",
-                )}
-              </a>
-              <a href="/impact#evidence">{l("Test the AI", "Evaluar la IA")}</a>
             </div>
           </div>
           <div className="start">
             <section
-              className={"drop " + (drag ? "drag" : "")}
+              className={"drop mode-" + active + (drag ? " drag" : "")}
               onDragOver={(e) => {
                 e.preventDefault();
                 hover(true);
@@ -251,23 +250,43 @@ export default function Home() {
               }}
             >
               <div className="tabs">
-                <button aria-pressed={!drawing} onClick={() => draw(false)}>
-                  {l("Image upload", "Subir imagen")}
-                </button>
-                <button aria-pressed={drawing} onClick={() => draw(true)}>
-                  {l("Draw / Whiteboard", "Pizarra")}
-                </button>
                 <button
-                  onClick={() => {
-                    set(["", ""]);
-                    pick(-1);
-                    warn("");
-                  }}
+                  aria-pressed={active === "type"}
+                  onClick={() => switchMode("type")}
                 >
                   {l("Type steps", "Escribir")}
                 </button>
+                <button
+                  aria-pressed={active === "upload"}
+                  onClick={() => switchMode("upload")}
+                >
+                  {l("Image upload", "Subir imagen")}
+                </button>
+                <button
+                  aria-pressed={active === "draw"}
+                  onClick={() => switchMode("draw")}
+                >
+                  {l("Draw / Whiteboard", "Pizarra")}
+                </button>
               </div>
-              {drawing ? (
+              <Notebook
+                hidden={active !== "type"}
+                submit={(lines) => {
+                  set(lines);
+                  pick(-1);
+                  run("diagnose", { work: lines }, show);
+                  window.scrollTo(0, 0);
+                }}
+              />
+              {active !== "type" && demo && (
+                <small className="referenceHint">
+                  {l(
+                    "Demo mode · Use your image as a reference and type the steps yourself.",
+                    "Modo demo · Usa la imagen como referencia y escribe los pasos.",
+                  )}
+                </small>
+              )}
+              {active === "type" ? null : active === "draw" ? (
                 <Whiteboard scan={load} />
               ) : (
                 <>
@@ -348,6 +367,45 @@ export default function Home() {
               ))}
             </section>
           </div>
+          <div className="labLinks">
+            {(
+              [
+                [
+                  "/compare",
+                  l("Compare two students", "Compara dos estudiantes"),
+                  l(
+                    "Same answer, different mistakes",
+                    "Misma respuesta, errores distintos",
+                  ),
+                  GitCompare,
+                ],
+                [
+                  "/review",
+                  l("Review like a teacher", "Revisa como docente"),
+                  l(
+                    "Make your call before the AI",
+                    "Decide antes de ver la IA",
+                  ),
+                  ClipboardCheck,
+                ],
+                [
+                  "/impact#evidence",
+                  l("Test the AI", "Evaluar la IA"),
+                  l("Inspect 30 sample cases", "Explora 30 casos de prueba"),
+                  FlaskConical,
+                ],
+              ] as const
+            ).map(([href, title, detail, Icon]) => (
+              <a key={href} href={href}>
+                <Icon size={21} />
+                <span>
+                  <b>{title}</b>
+                  <small>{detail}</small>
+                </span>
+                <ChevronRight size={17} />
+              </a>
+            ))}
+          </div>
           <section className="steps">
             <h2>{l("How it works", "Cómo funciona")}</h2>
             <div>
@@ -360,7 +418,7 @@ export default function Home() {
                     <b>
                       {
                         [
-                          l("Scan your work", "Escanea tu trabajo"),
+                          l("Enter your work", "Escribe tus pasos"),
                           l(
                             "Find the first misstep",
                             "Encuentra el primer error",
@@ -400,15 +458,6 @@ export default function Home() {
               )}
             </small>
           )}{" "}
-          {demo && (
-            <small className="mt-8">
-              <FlaskConical />{" "}
-              {l(
-                "Demo mode · Samples are transcribed. For your own work, enter the lines manually.",
-                "Modo demo · Transcribe las imágenes que subas.",
-              )}
-            </small>
-          )}
         </>
       ) : (
         <>
