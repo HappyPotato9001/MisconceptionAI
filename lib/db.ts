@@ -1,75 +1,160 @@
 import { PrismaClient } from "@prisma/client";
+import { z } from "zod";
+import { ApiError, type Member } from "./access";
 import { skills } from "./taxonomy";
 import { seed } from "./seed";
+
+export const UNCLASSIFIED = -2;
 const hosted = Boolean(
-  process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY,
+  process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY,
 );
-const temporary =
-  !hosted &&
-  (!!process.env.VERCEL || !process.env.DATABASE_URL?.startsWith("file:"));
-function cache() {
-  return (g.events ??= seed());
-}
-const g = globalThis as typeof globalThis & {
-  db?: PrismaClient;
-  events?: ReturnType<typeof seed>;
-};
-function db() {
-  return (g.db ??= new PrismaClient());
+export const durableClassrooms =
+  hosted ||
+  (!process.env.VERCEL &&
+    !process.env.SUPABASE_URL &&
+    !!process.env.DATABASE_URL?.startsWith("file:"));
+const g = globalThis as typeof globalThis & { db?: PrismaClient };
+const db = () => (g.db ??= new PrismaClient());
+function requireStorage() {
+  if (!durableClassrooms)
+    throw new ApiError(503, "Durable classroom storage is unavailable.");
 }
 async function rpc(name: string, args: object) {
+  const key = process.env.SUPABASE_SECRET_KEY!;
   const res = await fetch(process.env.SUPABASE_URL + "/rest/v1/rpc/" + name, {
     method: "POST",
     headers: {
-      apikey: process.env.SUPABASE_PUBLISHABLE_KEY!,
+      apikey: key,
       "Content-Type": "application/json",
+      ...(key.startsWith("eyJ") ? { Authorization: "Bearer " + key } : {}),
     },
     body: JSON.stringify(args),
     cache: "no-store",
     signal: AbortSignal.timeout(7000),
   });
-  if (!res.ok) throw Error();
+  if (!res.ok)
+    throw new ApiError(503, "Classroom storage is temporarily unavailable.");
   return res.status === 204 ? null : res.json();
 }
-export async function record(code: string, category: number) {
-  if (temporary) {
-    const id = crypto.randomUUID(),
-      events = cache();
-    if (events.length >= 5000)
-      events.splice(
-        events.findIndex((row) => !row.id.startsWith("demo-")),
-        1,
-      );
-    events.push({
-      id,
-      classCode: code,
-      skill: category,
-      createdAt: new Date(),
-      resolved: false,
-    });
-    return id;
-  }
+
+export async function record(
+  member: Member,
+  category: number,
+  proof: string,
+  submission: string,
+) {
+  requireStorage();
   return hosted
-    ? rpc("record_scan", { code, category })
+    ? z
+        .uuid()
+        .parse(
+          await rpc("class_record", {
+            room_code: member.room,
+            owner_id: member.member,
+            category,
+            work_proof: proof,
+            submission_key: submission,
+          }),
+        )
     : (
-        await db().diagnosis.create({
-          data: { classCode: code, skill: category },
+        await db().diagnosis.upsert({
+          where: { submission },
+          update: {},
+          create: {
+            classCode: member.room,
+            skill: category,
+            ownerId: member.member,
+            proof,
+            submission,
+          },
         })
       ).id;
 }
-export async function resolve(code: string, token: string) {
-  if (temporary) {
-    const event = cache().find((e) => e.id === token && e.classCode === code);
-    if (event) event.resolved = true;
+export async function resolve(member: Member, id: string, proof: string) {
+  requireStorage();
+  if (hosted)
+    return z
+      .boolean()
+      .parse(
+        await rpc("class_resolve", {
+          room_code: member.room,
+          owner_id: member.member,
+          event_id: id,
+          work_proof: proof,
+        }),
+      );
+  const result = await db().diagnosis.updateMany({
+    where: {
+      id,
+      classCode: member.room,
+      ownerId: member.member,
+      proof,
+      skill: { not: -1 },
+    },
+    data: { resolved: true },
+  });
+  return result.count === 1;
+}
+
+export async function reserveAi(
+  member: Member,
+  cost: number,
+  now = Date.now(),
+  paid = true,
+) {
+  requireStorage();
+  const namespace = paid ? "ai/" : "report/";
+  const person = namespace + member.room + "/" + member.member;
+  const limits = [
+    {
+      key: namespace + "global/day",
+      window: Math.floor(now / 86400000),
+      cap: paid ? 120 : 2000,
+    },
+    {
+      key: person + "/day",
+      window: Math.floor(now / 86400000),
+      cap: paid ? 24 : 50,
+    },
+    {
+      key: person + "/minute",
+      window: Math.floor(now / 60000),
+      cap: paid ? 6 : 12,
+    },
+  ];
+  if (hosted) {
+    if (!z.boolean().parse(await rpc("class_reserve_ai", { limits, cost })))
+      throw new ApiError(429, "AI request limit reached. Try again later.", 60);
     return;
   }
-  if (hosted) await rpc("resolve_scan", { code, token });
-  else
-    await db().diagnosis.updateMany({
-      where: { id: token, classCode: code },
-      data: { resolved: true },
-    });
+  await db().$transaction(async (tx) => {
+    for (const limit of limits) {
+      const changed =
+        await tx.$executeRaw`INSERT INTO "RequestBudget" ("key","window","used")
+        VALUES (${limit.key},${limit.window},${cost})
+        ON CONFLICT ("key") DO UPDATE SET "window"=excluded."window",
+          "used"=CASE WHEN "RequestBudget"."window"=excluded."window" THEN "RequestBudget"."used"+excluded."used" ELSE excluded."used" END
+        WHERE "RequestBudget"."window"<excluded."window" OR
+          ("RequestBudget"."window"=excluded."window" AND "RequestBudget"."used"+excluded."used"<=${limit.cap})`;
+      if (!changed)
+        throw new ApiError(
+          429,
+          "AI request limit reached. Try again later.",
+          60,
+        );
+    }
+  });
 }
+
+const row = z.object({
+  day: z.string(),
+  skill: z
+    .int()
+    .min(-2)
+    .max(skills.length - 1),
+  resolved: z.boolean(),
+  total: z.int().nonnegative(),
+});
 export async function analytics(
   code: string,
   walkthrough = false,
@@ -78,27 +163,27 @@ export async function analytics(
   const days = Array.from({ length: 14 }, (_, i) =>
     new Date(Date.now() - (13 - i) * 86400000).toISOString().slice(0, 10),
   );
-  const rows: {
-    day: string;
-    skill: number;
-    resolved: boolean;
-    total: number;
-  }[] = walkthrough
+  const demo = walkthrough || code === "DEMO";
+  if (!demo) requireStorage();
+  const rows: z.infer<typeof row>[] = demo
     ? seed().map((e) => ({
         ...e,
         day: e.createdAt.toISOString().slice(0, 10),
         total: 1,
       }))
     : hosted
-      ? await rpc("summary", { code })
-      : (temporary
-          ? cache().filter((e) => e.classCode === code)
-          : await db().diagnosis.findMany({
-              where: { classCode: code, createdAt: { gte: new Date(days[0]) } },
-            })
-        ).map((r) => ({
-          ...r,
-          day: r.createdAt.toISOString().slice(0, 10),
+      ? z.array(row).parse(await rpc("class_summary", { room_code: code }))
+      : (
+          await db().diagnosis.findMany({
+            where: {
+              classCode: code,
+              ownerId: { not: null },
+              createdAt: { gte: new Date(days[0]) },
+            },
+          })
+        ).map((e) => ({
+          ...e,
+          day: e.createdAt.toISOString().slice(0, 10),
           total: 1,
         }));
   if (walkthrough && event) rows.push({ ...event, day: days[13], total: 1 });
@@ -132,7 +217,8 @@ export async function analytics(
   });
   return {
     sampleEvent: walkthrough ? event : null,
-    temporary: temporary || walkthrough,
+    temporary: demo,
+    unclassified: count(week.filter((r) => r.skill === UNCLASSIFIED)),
     total,
     rank,
     trend,

@@ -11,5 +11,13 @@ model Diagnosis {
  skill Int
  resolved Boolean @default(false)
  createdAt DateTime @default(now())
+ ownerId String?
+ proof String?
+ submission String? @unique
  @@index([classCode, createdAt])
+}
+model RequestBudget {
+ key String @id
+ window Int
+ used Int
 }

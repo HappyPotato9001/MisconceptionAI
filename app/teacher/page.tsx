@@ -20,12 +20,12 @@ import { useApi } from "../shared";
 import type { analytics } from "../../lib/db";
 export default function Teacher() {
   const { l, es, tr } = useLanguage();
-  const { code, judge, run, busy, notice } = useApi(),
+  const { code, judge, run, busy, notice, ready } = useApi(),
     [data, set] = useState<Awaited<ReturnType<typeof analytics>>>(),
     [items, show] = useState<{ latex: string; question: string }[]>([]);
   useEffect(() => {
-    run("teacher/analytics", {}, set);
-  }, [code]);
+    if (ready) run("teacher/analytics", {}, set);
+  }, [ready, code]);
   return (
     <>
       {judge && (
@@ -112,6 +112,12 @@ export default function Teacher() {
       {notice}
       {data && (
         <>
+          {data.unclassified > 0 && (
+            <p>
+              {l("Unclassified diagnoses", "Diagnósticos sin clasificar")} ·{" "}
+              {data.unclassified}
+            </p>
+          )}
           <div className="grid md:grid-cols-3 gap-4 my-6">
             {[
               "Weekly diagnoses",

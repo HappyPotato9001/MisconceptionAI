@@ -12,7 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <Shell demo={!process.env.AI_API_KEY}>{children}</Shell>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

@@ -16,12 +16,17 @@ import { read, save } from "../lib/device";
 export { MathLine } from "./MathRenderer";
 import type { Attempt, Task } from "../lib/practice";
 import type { analytics } from "../lib/db";
+import { classroomSession, responses } from "../lib/responses";
 import type { Report } from "../lib/evaluation";
 type Responses = {
   evaluate: Report;
   scan: { lines: { latex: string; confidence?: number }[] };
   diagnose: {
-    match?: { similarity: number; uncertain: boolean; source?: "operation" | "similarity" };
+    match?: {
+      similarity: number;
+      uncertain: boolean;
+      source?: "operation" | "similarity";
+    };
     uncertain: boolean;
     taxonomyId: string;
     passed: boolean;
@@ -37,16 +42,21 @@ type Responses = {
   "teacher/analytics": Awaited<ReturnType<typeof analytics>>;
   "teacher/warmup": { items: { latex: string; question: string }[] };
 };
-export const Room = createContext({ code: "DEMO", demo: true, judge: false });
-export function Shell({
-  children,
-  demo,
-}: {
-  children: React.ReactNode;
-  demo: boolean;
-}) {
+export const Room = createContext({
+  code: "DEMO",
+  demo: true,
+  judge: false,
+  ready: false,
+  scope: "demo",
+});
+export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
-    [code, set] = useState("DEMO"),
+    [session, setSession] = useState<ReturnType<typeof classroomSession.parse>>(
+      { member: null, connected: false },
+    ),
+    [ready, setReady] = useState(false),
+    [membershipError, setMembershipError] = useState(""),
+    [membershipBusy, setMembershipBusy] = useState(false),
     [open, toggle] = useState(false);
   const [es, spanish] = useState(false),
     [contrast, dark] = useState(false),
@@ -54,21 +64,57 @@ export function Shell({
     [judge, tour] = useState(false);
   const l = (a: string, b: string) => (es ? b : a);
   useEffect(() => {
-    set(read("room") || "DEMO");
     spanish(read("lang") === "es");
     dark(read("contrast") === "1");
     zoom(read("large") === "1");
     tour(isJudge());
+    fetch("/api/classroom/session", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    })
+      .then((r) => r.json())
+      .then((value) => setSession(classroomSession.parse(value)))
+      .catch(() => {})
+      .finally(() => setReady(true));
   }, []);
   useEffect(() => {
     document.documentElement.lang = es ? "es" : "en";
     document.documentElement.classList.toggle("contrast", contrast);
     document.documentElement.classList.toggle("largeText", large);
   }, [es, contrast, large]);
+  const code = judge ? "DEMO" : (session.member?.room ?? "DEMO");
+  async function changeMembership(action: "join" | "leave", data: object) {
+    if (membershipBusy) return;
+    setMembershipBusy(true);
+    setMembershipError("");
+    try {
+      const response = await fetch("/api/classroom/" + action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error();
+      location.reload();
+    } catch {
+      setMembershipError(
+        l(
+          "Could not change classrooms. Check your credential or try again later.",
+          "No se pudo cambiar de clase. Comprueba la credencial o inténtalo de nuevo.",
+        ),
+      );
+      setMembershipBusy(false);
+    }
+  }
   return (
     <Language.Provider value={es}>
       <Room.Provider
-        value={{ code: judge ? "DEMO" : code, demo: demo || judge, judge }}
+        value={{
+          code,
+          demo: !session.member || !session.connected || judge,
+          judge,
+          scope: judge ? "judge" : (session.member?.scope ?? "demo"),
+          ready,
+        }}
       >
         <a className="skip" href="#content">
           {l("Skip to content", "Ir al contenido")}
@@ -158,7 +204,7 @@ export function Shell({
               >
                 <Users />
                 <span title={judge ? "DEMO" : code}>
-                  {judge || (demo && code === "DEMO")
+                  {code === "DEMO"
                     ? l("Demo class", "Clase demo")
                     : l("Class ", "Clase ") + code}
                 </span>
@@ -172,14 +218,11 @@ export function Shell({
                   }}
                   onSubmit={(e) => {
                     e.preventDefault();
-                    const room = String(
-                      new FormData(e.currentTarget).get("room"),
-                    ).toUpperCase();
-                    if (save("room", room)) location.reload();
-                    else {
-                      set(room);
-                      toggle(false);
-                    }
+                    const fields = new FormData(e.currentTarget);
+                    void changeMembership("join", {
+                      room: String(fields.get("room")).trim().toUpperCase(),
+                      credential: String(fields.get("credential")).trim(),
+                    });
                   }}
                 >
                   <label>
@@ -188,18 +231,41 @@ export function Shell({
                       name="room"
                       required
                       pattern="[a-zA-Z0-9\-]{1,20}"
-                      defaultValue={code}
+                      defaultValue={code === "DEMO" ? "" : code}
+                    />
+                  </label>
+                  <label>
+                    {l("Membership credential", "Credencial de miembro")}
+                    <input
+                      name="credential"
+                      type="password"
+                      autoComplete="off"
+                      required
+                      maxLength={43}
                     />
                   </label>
                   <small>
                     {l(
-                      "Use a group code without names.",
-                      "Usa un código de grupo sin nombres.",
+                      "Use the credential provided by your classroom administrator.",
+                      "Usa la credencial que te dio el administrador de tu clase.",
                     )}
                   </small>
-                  <button className="primary mt-2">
-                    {l("Switch class", "Cambiar clase")}
+                  {membershipError && <p role="alert">{membershipError}</p>}
+                  <button
+                    className="primary mt-2"
+                    disabled={membershipBusy || !ready}
+                  >
+                    {l("Join classroom", "Unirse a la clase")}
                   </button>
+                  {session.member && (
+                    <button
+                      type="button"
+                      disabled={membershipBusy}
+                      onClick={() => void changeMembership("leave", {})}
+                    >
+                      {l("Leave classroom", "Salir de la clase")}
+                    </button>
+                  )}
                 </form>
               )}
             </div>
@@ -220,10 +286,11 @@ export function isJudge() {
 }
 export function useApi() {
   const { es, l } = useLanguage();
-  const { code, demo, judge } = useContext(Room),
+  const { code, demo, judge, scope, ready } = useContext(Room),
     [busy, set] = useState(false),
     [error, warn] = useState("");
   const latest = useRef(0),
+    activeSubmission = useRef(false),
     retry = useRef<(() => void) | null>(null);
   const [pathName, pathSet] = useState(""),
     [phase, stage] = useState(0);
@@ -252,6 +319,12 @@ export function useApi() {
     data: object,
     done: (r: Responses[K]) => void,
   ) {
+    const writes =
+      path === "diagnose" ||
+      path === "verify-step" ||
+      path === "practice/submit";
+    if (writes && activeSubmission.current) return;
+    if (writes) activeSubmission.current = true;
     const version = ++latest.current;
     retry.current = null;
     stage(0);
@@ -261,9 +334,7 @@ export function useApi() {
     try {
       const res = await fetch("/api/" + path, {
         method: "POST",
-        signal: AbortSignal.timeout(
-          path === "diagnose" ? 45000 : path === "verify-step" ? 22000 : 18000,
-        ),
+        signal: AbortSignal.timeout(path === "diagnose" ? 40000 : 25000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           classCode: code,
@@ -274,15 +345,24 @@ export function useApi() {
           ...data,
         }),
       });
-      const r = await res.json();
+      const r: unknown = await res.json().catch(() => null);
       if (version !== latest.current) return;
       if (!res.ok) {
-        if (res.status !== 422 && res.status !== 400)
+        if (res.status >= 500 || res.status === 408 || res.status === 429)
           retry.current = () => run(path, data, done);
-        warn(r.error || "Please try again.");
+        const message =
+          r &&
+          typeof r === "object" &&
+          "error" in r &&
+          typeof r.error === "string"
+            ? r.error
+            : "Please try again.";
+        warn(message);
         return;
       }
-      done(r);
+      const parsed = responses[path].safeParse(r);
+      if (!parsed.success) throw new Error("Unexpected API response");
+      done(parsed.data as Responses[K]);
     } catch (e) {
       if (version === latest.current) {
         retry.current = () => run(path, data, done);
@@ -291,13 +371,16 @@ export function useApi() {
         );
       }
     } finally {
+      if (writes) activeSubmission.current = false;
       if (version === latest.current) set(false);
     }
   }
   return {
     code,
-    judge,
+    scope,
+    ready,
     demo,
+    judge,
     busy,
     run,
     warn,

@@ -13,6 +13,15 @@ export function Export({ data, code }: { data: Stats; code: string }) {
       const row = data.rank.find((r) => r.skill === i);
       return '"' + tr(name) + '",' + (row?.n ?? 0) + "," + (row?.pct ?? 0);
     });
+    if (data.unclassified)
+      rows.push(
+        '"' +
+          l("Unclassified", "Sin clasificar") +
+          '",' +
+          data.unclassified +
+          "," +
+          Math.round((100 * data.unclassified) / (data.total || 1)),
+      );
     const link = document.createElement("a");
     link.download = code + "-last-7-days.csv";
     link.href = URL.createObjectURL(
