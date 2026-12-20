@@ -6,9 +6,16 @@ import { DemoProvider } from "../lib/provider";
 
 test("M-01 and M-02 reject unsupported nonlinear and undefined steps", async () => {
   const tutor = new DemoProvider();
-  for (const line of ["x*(x-1)*(x-2)*(x+3)+x", "11/(1/0)", "0*(1/0)", "1/(x-1)", "0^0"])
+  for (const line of [
+    "x*(x-1)*(x-2)*(x+3)+x",
+    "11/(1/0)",
+    "0*(1/0)",
+    "1/(x-1)",
+    "0^0",
+  ])
     await assert.rejects(tutor.inspect([line]), /line 1/);
-  for (const line of ["11/(1/0)", "1/√(-3)", "0^-1"]) assert.throws(() => numeric(line));
+  for (const line of ["11/(1/0)", "1/√(-3)", "0^-1"])
+    assert.throws(() => numeric(line));
 });
 
 test("M-03 and M-04 use exact constants and affine roots", () => {
@@ -42,6 +49,7 @@ test("M-06 rejects restatements while accepting mathematically valid progress", 
   const tutor = new DemoProvider();
   assert.equal(await tutor.verify(["5+3=9"], "5+3=5+3"), false);
   assert.equal(await tutor.verify(["7x+4=25", "7x=25"], "7x+4=25+0"), false);
+  assert.equal(await tutor.verify(["7x+4=25", "7x=25"], "7.0x+4=25+(3-3)"), false);
   assert.equal(await tutor.verify(["7x+4=25", "7x=25"], "x=3"), true);
   assert.equal(await tutor.verify(["4(y+7)=48", "4y+7=48"], "y+7=12"), true);
   assert.equal(await tutor.verify(["5+3=9"], "5+3=8"), true);

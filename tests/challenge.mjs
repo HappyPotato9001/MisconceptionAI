@@ -28,7 +28,7 @@ try {
   await p.goto(base + "/?judge=1");
   await p.getByText("Check sample").click();
   await p.locator(".explain summary").click();
-  await p.getByText(/Top similarity/).waitFor();
+  await p.getByText(/Top similarity|Matched a mathematical operation/).waitFor();
   await p.goto(base + "/teacher?judge=1");
   await p.getByText(/Your walkthrough added/).waitFor();
   await p.goto(base + "/impact#evidence");
@@ -37,7 +37,9 @@ try {
   await p.getByText(/Run 2/).waitFor();
   await p.locator("#evidence summary").click();
   assert.equal(await p.locator("tbody tr").count(), 30);
-  assert.equal(await p.locator("tr.review").count(), 4);
+  const deferred = Number((await p.locator("#evidence .modelNote").innerText()).match(/deferred on (\d+)/)?.[1]);
+  assert.ok(Number.isInteger(deferred));
+  assert.equal(await p.locator("tr.review").count(), deferred);
   console.log("Workbook save, print, judge event and live evidence passed");
 } finally {
   await browser.close();

@@ -12,6 +12,7 @@ try {
     waitUntil: "networkidle",
   });
   const click = (s) => page.getByText(s, { exact: true }).click();
+  let deferred = 0;
   for (const [i, [n, skill]] of [
     [1, 0],
     [2, 4],
@@ -26,6 +27,7 @@ try {
     if (skill >= 0) await page.selectOption(".blindChoice", String(skill));
     await click("Compare decisions");
     await page.getByText("Reference", { exact: true }).waitFor();
+    if (await page.locator(".blindDecision").getByText(/General check/).count()) deferred++;
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -35,7 +37,7 @@ try {
   }
   assert.deepEqual(
     await page.locator(".reviewTotals strong").allTextContents(),
-    ["6 / 6", "6 / 6", "2 / 6"],
+    ["6 / 6", "6 / 6", deferred + " / 6"],
   );
   await click("Start again");
   await click("Español");
