@@ -136,9 +136,10 @@ export function Explain({
   demo,
   taxonomyId,
   passed,
+  uncertain,
   change,
 }: {
-  match?: { similarity: number; uncertain: boolean };
+  match?: { similarity: number; uncertain: boolean; source?: "operation" | "similarity" };
   sample: number;
   work: string[];
   scan: Extracted[];
@@ -148,6 +149,7 @@ export function Explain({
   demo: boolean;
   taxonomyId: string;
   passed: boolean;
+  uncertain: boolean;
   change?: { prior: number; after: number; ok: boolean };
 }) {
   const { l, tr } = useLanguage();
@@ -189,15 +191,14 @@ export function Explain({
           </b>
           <p>
             {l(
-              "A nearest-centroid classifier compares operators and repeated numbers in adjacent lines with six groups of synthetic examples.",
-              "Un clasificador de centroides compara operaciones y números repetidos en líneas consecutivas con seis grupos de ejemplos sintéticos.",
+              "The classifier checks mathematical patterns in adjacent lines and compares less explicit changes with synthetic examples.",
+              "El clasificador revisa patrones matemáticos entre líneas y compara cambios menos claros con ejemplos sintéticos.",
             )}
           </p>
           <p>
-            {l("Top similarity", "Similitud máxima")} · {match.similarity}/100.{" "}
-            {l(
-              "This measures resemblance, not the probability that a diagnosis is correct.",
-              "Mide el parecido, no la probabilidad de que el diagnóstico sea correcto.",
+            {match.source === "operation" ? l("Matched a mathematical operation.", "Coincidió con una operación matemática.") : (
+              <>{l("Top similarity", "Similitud máxima")} · {match.similarity}/100.{" "}
+              {l("This score describes resemblance.", "Este puntaje describe el parecido.")}</>
             )}
           </p>
           <a href="/impact#evidence" target="_blank" rel="noreferrer">
@@ -228,7 +229,7 @@ export function Explain({
         </div>
       ))}
       <p>
-        {l("Taxonomy ID", "Código de clasificación")} <code>{taxonomyId}</code>
+        {l("Taxonomy ID", "Código de clasificación")} <code>{uncertain ? l("Unclassified", "Sin clasificar") : taxonomyId}</code>
       </p>
       {passed && (
         <b className="safety">
@@ -245,14 +246,14 @@ export function Explain({
           "Se verificaron la pregunta y las tres pistas con las guías aprobadas.",
         )}
       </small>
-      <Bkt
+      {!uncertain && <Bkt
         prior={
           change?.prior ??
           (judge || !(initial >= 0 && initial <= 1) ? 0.2 : initial)
         }
         after={change?.after}
         ok={change?.ok}
-      />
+      />}
     </details>
   );
 }

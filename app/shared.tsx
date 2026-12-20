@@ -21,7 +21,8 @@ type Responses = {
   evaluate: Report;
   scan: { lines: { latex: string; confidence?: number }[] };
   diagnose: {
-    match?: { similarity: number; uncertain: boolean };
+    match?: { similarity: number; uncertain: boolean; source?: "operation" | "similarity" };
+    uncertain: boolean;
     taxonomyId: string;
     passed: boolean;
     id: string;

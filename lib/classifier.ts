@@ -1,4 +1,5 @@
 import { clean } from "./math";
+import { errorPatterns } from "./error-patterns";
 
 // Small supervised nearest-centroid model. Synthetic training pairs only.
 // Left and right are the student's adjacent lines, never a suggested repair.
@@ -65,6 +66,11 @@ function fit(rows: Pair[]) {
 }
 const model = fit(training);
 export function classify(before: string, after: string) {
+  const evidence = errorPatterns(before, after);
+  if (evidence.length === 1) return {
+    skill: evidence[0],
+    match: { uncertain: false, similarity: 0, source: "operation" as const },
+  };
   const input = features(before, after);
   const scores = Array.from(model, ([skill, vector]) => {
     let similarity = 0;
@@ -74,13 +80,13 @@ export function classify(before: string, after: string) {
   const [best, second] = scores;
   // Do not ask about adding denominators unless the line contains two fractions.
   const incompatible =
-    best.skill === 1 && (before.match(/\//g) ?? []).length < 2;
+    best.skill === 1 && !before.includes("+");
   const uncertain =
-    incompatible ||
+    evidence.length > 1 || incompatible ||
     best.similarity < 0.48 ||
     best.similarity - second.similarity < 0.1;
   return {
     skill: uncertain ? 16 : best.skill,
-    match: { uncertain, similarity: Math.round(100 * best.similarity) },
+    match: { uncertain, similarity: Math.round(100 * best.similarity), source: "similarity" as const },
   };
 }

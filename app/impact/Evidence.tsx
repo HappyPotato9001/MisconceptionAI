@@ -95,8 +95,8 @@ export default function Evidence() {
             <b>{l("Where it needs help", "Dónde necesita ayuda")}</b>
             <p>
               {l(
-                `The classifier deferred on ${data.deferred} of ${data.errors} errors. Two arithmetic cases received a general check that happened to share the expected label. Counting those as correct would overstate performance. All deferrals are marked below.`,
-                `El clasificador se abstuvo en ${data.deferred} de ${data.errors} errores. Dos revisiones generales coincidieron por casualidad con la etiqueta aritmética. Contarlas inflaría el resultado. Se marcan todas las abstenciones abajo.`,
+                `The classifier deferred on ${data.deferred} of ${data.errors} errors. All deferrals are marked below.`,
+                `El clasificador se abstuvo en ${data.deferred} de ${data.errors} errores. Se marcan todas las abstenciones abajo.`,
               )}
             </p>
             <a href="/review">

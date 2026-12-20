@@ -31,8 +31,8 @@ export default function Impact() {
     [
       l("Misconception classifier", "Clasificación del error"),
       l(
-        "The demo compares six learned patterns. A connected model can use all 17 categories.",
-        "La demo compara seis patrones aprendidos. El modelo conectado puede usar las 17 categorías.",
+        "The demo checks mathematical patterns and may defer when a change is ambiguous.",
+        "La demo revisa patrones matemáticos y puede abstenerse si un cambio es ambiguo.",
       ),
     ],
     [

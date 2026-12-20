@@ -39,7 +39,7 @@ export class DemoProvider {
         const { valid, before, current } = read(work[i]);
         if (!valid) {
           const { skill, match } = classify(before, current);
-          return { index: i, skill, match, ...guard(skill) };
+          return { index: i, skill, match, uncertain: match.uncertain, ...guard(skill) };
         }
       } catch (error) {
         throw new MathInputError(
@@ -48,7 +48,7 @@ export class DemoProvider {
         );
       }
     }
-    return { index: -1, skill: 16, ...guard(16) };
+    return { index: -1, skill: 16, uncertain: false, ...guard(16) };
   }
   async verify(work: string[], fix: string) {
     return verifyCorrection(work, fix);
@@ -122,31 +122,16 @@ class RemoteProvider extends DemoProvider {
     );
   }
   async inspect(work: string[]) {
-    const { index } = await super.inspect(work);
-    if (index < 0) return { index, skill: 16, ...guard(16) };
-    const { skill } = z
-      .object({ skill: skillId })
-      .strict()
-      .parse(
-        await this.call(
-          process.env.CLASSIFIER_MODEL,
-          "Classify only the last transition. Return {skill} zero based.",
-          { work: work.slice(0, index + 1), labels: skills.map((s) => s[0]) },
-        ),
-      );
-    const { tone } = z
-      .object({ tone: z.literal([0, 1]) })
-      .strict()
-      .parse(
-        await this.call(
-          process.env.TUTOR_MODEL,
-          "Compose Socratic support using this approved question and progressive hint ladder. Choose direct (0) or encouraging preface (1). Return {tone}.",
-          { work: work.slice(0, index + 1), guide: guard(skill) },
-        ),
-      );
-    return { index, skill, ...guard(skill, tone) };
+    const local = await super.inspect(work);
+    if (local.index < 0 || local.uncertain) return local;
+    const { skill } = z.object({ skill: skillId.nullable() }).strict().parse(
+      await this.call(process.env.CLASSIFIER_MODEL,
+        "Classify the verified wrong transition. Return {skill} zero based, or null when the cause is ambiguous.",
+        { work: work.slice(0, local.index + 1), labels: skills.map((s) => s[0]) }),
+    );
+    if (skill === local.skill) return local;
+    return { index: local.index, skill: 16, uncertain: true, ...guard(16) };
   }
-
 }
 export const provider = process.env.AI_API_KEY
   ? new RemoteProvider()

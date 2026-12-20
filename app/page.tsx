@@ -44,7 +44,8 @@ export default function Home() {
     [work, set] = useState<string[]>([]),
     [drag, hover] = useState(false),
     [result, show] = useState<{
-      match?: { similarity: number; uncertain: boolean };
+      match?: { similarity: number; uncertain: boolean; source?: "operation" | "similarity" };
+      uncertain: boolean;
       taxonomyId: string;
       passed: boolean;
       id: string;
@@ -68,7 +69,7 @@ export default function Home() {
   }, [judge]);
   const practice =
     "/practice?skill=" +
-    (result?.skill ?? 0) +
+    (result?.uncertain ? "" : result?.skill ?? 0) +
     (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
   async function load(f?: File, rotate = false) {
     if (!f || busy) return;
@@ -166,7 +167,7 @@ export default function Home() {
               disabled={busy || !work.length || work.some((v) => !v.trim())}
               onClick={() =>
                 run("diagnose", { work }, (r) => {
-                  if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                  if (judge) tourEvent(r.index < 0 || r.uncertain ? -1 : r.skill);
                   show(r);
                 })
               }
@@ -608,7 +609,7 @@ export default function Home() {
                     disabled={busy || work.some((l) => !l.trim())}
                     onClick={() =>
                       run("diagnose", { work }, (r) => {
-                        if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                        if (judge) tourEvent(r.index < 0 || r.uncertain ? -1 : r.skill);
                         show(r);
                       })
                     }
@@ -666,9 +667,9 @@ export default function Home() {
                 <>
                   <b className="text-amber-700">
                     {l("Step", "Paso")} {idx + 1} ·{" "}
-                    {tr(skills[result.skill][0])}
+                    {result.uncertain ? l("Cause uncertain", "Causa incierta") : tr(skills[result.skill][0])}
                   </b>
-                  {result.match?.uncertain && (
+                  {result.uncertain && (
                     <p>
                       {l(
                         "I found a change in the math, but I’m unsure why it happened. Let’s check it together.",
@@ -677,6 +678,13 @@ export default function Home() {
                     </p>
                   )}
                   <h2 className="my-4">{tr(result.question)}</h2>
+{result.uncertain && (
+  <details className="mb-4">
+    <summary>{l("Help narrow down the cause", "Ayuda a identificar la causa")}</summary>
+    <p>{l("Which operation did you intend to perform? Write it on its own, then check what it changes in the previous line.", "¿Qué operación querías hacer? Escríbela por separado y comprueba qué cambia en la línea anterior.")}</p>
+    <p>{l("Does the same rule work with simpler numbers? Try that before revising this step.", "¿Funciona la misma regla con números más sencillos? Pruébala antes de corregir este paso.")}</p>
+  </details>
+)}
                   {result.hints.slice(0, level).map((h: string, i: number) => (
                     <p key={i}>
                       {
@@ -712,8 +720,8 @@ export default function Home() {
                       { work: work.slice(0, idx + 1), id: result.id, fix },
                       (r) => {
                         success(r.valid);
-                        if (judge && r.valid) tourEvent(result.skill, true);
-                        if (!change) {
+                        if (judge && r.valid && !result.uncertain) tourEvent(result.skill, true);
+                        if (!change && !result.uncertain) {
                           const start = Number(
                             read("mastery" + result.skill) ?? 0.2,
                           );
@@ -757,6 +765,7 @@ export default function Home() {
                 skill={result.skill}
                 judge={judge}
                 taxonomyId={result.taxonomyId}
+                uncertain={result.uncertain}
                 passed={result.passed}
                 change={change}
               />
