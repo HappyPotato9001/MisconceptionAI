@@ -9,6 +9,12 @@
     "start": "next start",
     "setup": "node -e \"require('fs').closeSync(require('fs').openSync('prisma/dev.db','a'))\" && prisma db push && tsx prisma/seed.ts"
   },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.0",
+      "effect": "3.22.1"
+    }
+  },
   "keywords": [],
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
