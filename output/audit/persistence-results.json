@@ -1,0 +1,11 @@
+[
+  {
+    "name": "SQLite event and resolution survive process restart",
+    "status": "pass",
+    "detail": {
+      "total": 1,
+      "rate": 100,
+      "ms": 227.52089999998861
+    }
+  }
+]

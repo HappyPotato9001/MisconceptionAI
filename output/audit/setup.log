@@ -1,0 +1,5 @@
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": SQLite database "audit.db" at "file:../output/audit/audit.db"
+
+Error: Schema engine error:
+

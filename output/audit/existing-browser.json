@@ -1,0 +1,56 @@
+[
+  {
+    "name": "browser-challenge",
+    "exit": 0,
+    "signal": null,
+    "ms": 9941.0707
+  },
+  {
+    "name": "browser-compare",
+    "exit": 0,
+    "signal": null,
+    "ms": 6917.2194
+  },
+  {
+    "name": "browser-judge",
+    "exit": 0,
+    "signal": null,
+    "ms": 6202.1031
+  },
+  {
+    "name": "browser-review",
+    "exit": 0,
+    "signal": null,
+    "ms": 7577.3139999999985
+  },
+  {
+    "name": "browser-session",
+    "exit": 0,
+    "signal": null,
+    "ms": 5181.0452000000005
+  },
+  {
+    "name": "browser-smoke",
+    "exit": 0,
+    "signal": null,
+    "ms": 6505.345399999998
+  },
+  {
+    "name": "browser-topics",
+    "exit": 0,
+    "signal": null,
+    "ms": 4668.809099999999
+  },
+  {
+    "name": "browser-v2",
+    "exit": 0,
+    "signal": null,
+    "ms": 6434.598399999995
+  },
+  {
+    "name": "browser-workspace",
+    "exit": 0,
+    "signal": null,
+    "ms": 4027.9285999999993
+  }
+]

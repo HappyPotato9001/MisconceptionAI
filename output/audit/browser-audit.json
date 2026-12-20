@@ -1,0 +1,322 @@
+[
+  {
+    "name": "Route health, layout and accessibility at 1440",
+    "status": "pass",
+    "ms": 4508.3255,
+    "detail": [
+      {
+        "path": "/",
+        "elapsed": 1138.4487000000004,
+        "ttfb": 41.89999997615814,
+        "domContentLoaded": 313.60000002384186,
+        "scrollWidth": 1440,
+        "title": "Find the first misstep."
+      },
+      {
+        "path": "/practice",
+        "elapsed": 1316.6628999999994,
+        "ttfb": 48.299999952316284,
+        "domContentLoaded": 170,
+        "scrollWidth": 1440,
+        "title": "Adaptive practice"
+      },
+      {
+        "path": "/teacher",
+        "elapsed": 818.2167999999992,
+        "ttfb": 37.39999997615814,
+        "domContentLoaded": 105.79999995231628,
+        "scrollWidth": 1440,
+        "title": "Class insights"
+      },
+      {
+        "path": "/impact",
+        "elapsed": 453.5142000000005,
+        "ttfb": 62,
+        "domContentLoaded": 132.89999997615814,
+        "scrollWidth": 1440,
+        "title": "One wrong step can hide a lot of good thinking."
+      },
+      {
+        "path": "/compare",
+        "elapsed": 229.3023000000003,
+        "ttfb": 42.39999997615814,
+        "domContentLoaded": 104.39999997615814,
+        "scrollWidth": 1440,
+        "title": "Same wrong answer. Different mistakes."
+      },
+      {
+        "path": "/review",
+        "elapsed": 203.65700000000015,
+        "ttfb": 35.5,
+        "domContentLoaded": 93.90000009536743,
+        "scrollWidth": 1440,
+        "title": "Would you ask the same question?"
+      },
+      {
+        "path": "/?judge=1",
+        "elapsed": 169.78700000000026,
+        "ttfb": 10.100000023841858,
+        "domContentLoaded": 66.39999997615814,
+        "scrollWidth": 1440,
+        "title": "Review your work"
+      }
+    ]
+  },
+  {
+    "name": "Route health, layout and accessibility at 768",
+    "status": "pass",
+    "ms": 2611.2749000000003,
+    "detail": [
+      {
+        "path": "/",
+        "elapsed": 579.2290999999987,
+        "ttfb": 16.800000071525574,
+        "domContentLoaded": 419.39999997615814,
+        "scrollWidth": 768,
+        "title": "Find the first misstep."
+      },
+      {
+        "path": "/practice",
+        "elapsed": 385.96589999999924,
+        "ttfb": 8.5,
+        "domContentLoaded": 102.5,
+        "scrollWidth": 768,
+        "title": "Adaptive practice"
+      },
+      {
+        "path": "/teacher",
+        "elapsed": 684.5108,
+        "ttfb": 8,
+        "domContentLoaded": 64.30000007152557,
+        "scrollWidth": 768,
+        "title": "Class insights"
+      },
+      {
+        "path": "/impact",
+        "elapsed": 299.8788000000004,
+        "ttfb": 7.699999928474426,
+        "domContentLoaded": 59.89999997615814,
+        "scrollWidth": 768,
+        "title": "One wrong step can hide a lot of good thinking."
+      },
+      {
+        "path": "/compare",
+        "elapsed": 184.25400000000081,
+        "ttfb": 8.399999976158142,
+        "domContentLoaded": 59.39999997615814,
+        "scrollWidth": 768,
+        "title": "Same wrong answer. Different mistakes."
+      },
+      {
+        "path": "/review",
+        "elapsed": 175.5005000000001,
+        "ttfb": 7.5,
+        "domContentLoaded": 62,
+        "scrollWidth": 768,
+        "title": "Would you ask the same question?"
+      },
+      {
+        "path": "/?judge=1",
+        "elapsed": 176.8199999999997,
+        "ttfb": 10.600000023841858,
+        "domContentLoaded": 66.5,
+        "scrollWidth": 768,
+        "title": "Review your work"
+      }
+    ]
+  },
+  {
+    "name": "Route health, layout and accessibility at 375",
+    "status": "pass",
+    "ms": 2683.5447000000004,
+    "detail": [
+      {
+        "path": "/",
+        "elapsed": 522.3737999999994,
+        "ttfb": 9.200000047683716,
+        "domContentLoaded": 255.5,
+        "scrollWidth": 375,
+        "title": "Find the first misstep."
+      },
+      {
+        "path": "/practice",
+        "elapsed": 363.7060999999994,
+        "ttfb": 8.800000071525574,
+        "domContentLoaded": 146.39999997615814,
+        "scrollWidth": 375,
+        "title": "Adaptive practice"
+      },
+      {
+        "path": "/teacher",
+        "elapsed": 730.2110999999986,
+        "ttfb": 8.299999952316284,
+        "domContentLoaded": 71.69999992847443,
+        "scrollWidth": 375,
+        "title": "Class insights"
+      },
+      {
+        "path": "/impact",
+        "elapsed": 372.2014999999992,
+        "ttfb": 12.599999904632568,
+        "domContentLoaded": 67.19999992847443,
+        "scrollWidth": 375,
+        "title": "One wrong step can hide a lot of good thinking."
+      },
+      {
+        "path": "/compare",
+        "elapsed": 204.0673999999999,
+        "ttfb": 14,
+        "domContentLoaded": 66.5,
+        "scrollWidth": 375,
+        "title": "Same wrong answer. Different mistakes."
+      },
+      {
+        "path": "/review",
+        "elapsed": 195.81650000000081,
+        "ttfb": 11,
+        "domContentLoaded": 67.70000004768372,
+        "scrollWidth": 375,
+        "title": "Would you ask the same question?"
+      },
+      {
+        "path": "/?judge=1",
+        "elapsed": 202.3739999999998,
+        "ttfb": 9.699999928474426,
+        "domContentLoaded": 56.09999990463257,
+        "scrollWidth": 375,
+        "title": "Review your work"
+      }
+    ]
+  },
+  {
+    "name": "Workspace upload, rotate, edit, hints and correction",
+    "status": "pass",
+    "ms": 2466.8978000000025
+  },
+  {
+    "name": "Oversized image is rejected before scan",
+    "status": "pass",
+    "ms": 3741.4746000000014
+  },
+  {
+    "name": "Camera opens with a synthetic device and captures",
+    "status": "pass",
+    "ms": 1187.5262000000002
+  },
+  {
+    "name": "Camera interface captures from a controlled canvas stream",
+    "status": "pass",
+    "ms": 1081.243699999999
+  },
+  {
+    "name": "Spanish, skip link and accessibility settings persist",
+    "status": "pass",
+    "ms": 3456.4714999999997
+  },
+  {
+    "name": "Project film plays and the transcript opens",
+    "status": "pass",
+    "ms": 2285.9745000000003,
+    "detail": {
+      "captionsTracks": 0,
+      "note": "The recording script burns English caption text into the video"
+    }
+  },
+  {
+    "name": "Practice offline recovery and reload",
+    "status": "pass",
+    "ms": 1848.5119999999988
+  },
+  {
+    "name": "Practice handles blocked browser storage and signals temporary progress",
+    "status": "pass",
+    "ms": 1121.518699999997
+  },
+  {
+    "name": "Retrial after a 400 upstream-style failure offers Retry",
+    "status": "fail",
+    "ms": 1606.2006000000038,
+    "detail": "AssertionError [ERR_ASSERTION]: The message promises a retry but the UI omits the button\n\n0 !== 1\n",
+    "pageErrors": [],
+    "screenshot": "retrial-after-a-400-upstream-style-failure-offers-retry.png"
+  },
+  {
+    "name": "Unexpected JSON shape in practice leaves a recovery path",
+    "status": "fail",
+    "ms": 5896.136899999998,
+    "detail": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Retry', exact: true }) to be visible\u001b[22m\n",
+    "pageErrors": [
+      "Cannot read properties of undefined (reading 'includes')"
+    ],
+    "screenshot": "unexpected-json-shape-in-practice-leaves-a-recovery-path.png"
+  },
+  {
+    "name": "Preview scratchpad symbols agree with the validator",
+    "status": "fail",
+    "ms": 2069.8484000000026,
+    "detail": "AssertionError [ERR_ASSERTION]: The final-answer toolbar inserts a symbol the numeric validator rejects",
+    "pageErrors": [],
+    "screenshot": "preview-scratchpad-symbols-agree-with-the-validator.png"
+  },
+  {
+    "name": "Teacher 7-day CSV and same-class totals",
+    "status": "pass",
+    "ms": 5464.561300000001
+  },
+  {
+    "name": "Class menu persists an ordinary class switch and handles empty data",
+    "status": "pass",
+    "ms": 2035.3732000000018
+  },
+  {
+    "name": "Whiteboard pen, eraser, undo, clear and scan",
+    "status": "pass",
+    "ms": 2343.883200000004
+  },
+  {
+    "name": "Reasoning Lab replay and next pair reset line selections",
+    "status": "pass",
+    "ms": 1213.5810999999958
+  },
+  {
+    "name": "Accessibility settings keep mobile practice and review within the viewport",
+    "status": "pass",
+    "ms": 3373.4124999999985
+  },
+  {
+    "name": "All practice skill buttons, topic filters and editor symbols",
+    "status": "pass",
+    "ms": 10610.812099999996,
+    "detail": {
+      "skills": 48,
+      "groups": 14,
+      "symbols": 10
+    }
+  },
+  {
+    "name": "Notebook edits, language switch, internal links and tour exit",
+    "status": "pass",
+    "ms": 6254.385400000014
+  },
+  {
+    "name": "Teacher print button and clipboard denial fallback",
+    "status": "pass",
+    "ms": 1752.5708000000013
+  },
+  {
+    "name": "Uncertain category remains distinct in the class report",
+    "status": "fail",
+    "ms": 2512.0455000000075,
+    "detail": "AssertionError [ERR_ASSERTION]: Unknown operation was reported as arithmetic",
+    "pageErrors": [],
+    "screenshot": "uncertain-category-remains-distinct-in-the-class-report.png"
+  },
+  {
+    "name": "Switching away from a demo worksheet while the camera is open stops capture",
+    "status": "fail",
+    "ms": 1205.8061999999918,
+    "detail": "AssertionError [ERR_ASSERTION]: Camera still active in sample transcription",
+    "pageErrors": [],
+    "screenshot": "switching-away-from-a-demo-worksheet-while-the-camera-is-open-stops-capture.png"
+  }
+]

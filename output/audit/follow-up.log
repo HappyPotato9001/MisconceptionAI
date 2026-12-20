@@ -1,0 +1,25 @@
+(node:2168) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"SQLite diagnosis records exclude worksheet text and images","status":"pass","details":{"columns":["classCode","createdAt","id","resolved","skill"],"syntheticRows":21}}
+{"name":"Correction 19+7=27 revised to 19+7=26","status":"pass","details":{"work":["19+7=27"],"fix":"19+7=26","expected":true,"actual":true}}
+{"name":"Correction 4(y+7)=48 → 4y+7=48 revised to y=5","status":"pass","details":{"work":["4(y+7)=48","4y+7=48"],"fix":"y=5","expected":true,"actual":true}}
+{"name":"Correction 4(y+7)=48 → 4y+7=48 revised to y+7=12","status":"pass","details":{"work":["4(y+7)=48","4y+7=48"],"fix":"y+7=12","expected":true,"actual":true}}
+{"name":"Correction 4(y+7)=48 → 4y+7=48 revised to 4(y+7)=48","status":"pass","details":{"work":["4(y+7)=48","4y+7=48"],"fix":"4(y+7)=48","expected":false,"actual":false}}
+{"name":"Correction 15+4 → 21 revised to 19","status":"pass","details":{"work":["15+4","21"],"fix":"19","expected":true,"actual":true}}
+{"name":"Correction 13-6 → 8 revised to 13-6=7","status":"pass","details":{"work":["13-6","8"],"fix":"13-6=7","expected":true,"actual":true}}
+{"name":"Correction 13-6 → 8 revised to 7=7","status":"pass","details":{"work":["13-6","8"],"fix":"7=7","expected":true,"actual":true}}
+{"name":"Correction 5+3=9 revised to 5+3=5+3","status":"fail","details":{"work":["5+3=9"],"fix":"5+3=5+3","expected":false,"actual":true},"error":"Expected values to be strictly equal:\n\ntrue !== false\n"}
+{"name":"Correction 7x+4=25 → 7x=25 revised to 7x+4=25+0","status":"fail","details":{"work":["7x+4=25","7x=25"],"fix":"7x+4=25+0","expected":false,"actual":true},"error":"Expected values to be strictly equal:\n\ntrue !== false\n"}
+{"name":"Correction 5/6+1/4 → 6/10 revised to 13/12","status":"pass","details":{"work":["5/6+1/4","6/10"],"fix":"13/12","expected":true,"actual":true}}
+{"name":"Correction 2x=10 → x=4 revised to x^2=25","status":"pass","details":{"work":["2x=10","x=4"],"fix":"x^2=25","expected":false,"actual":false}}
+{"name":"Correction 3x+9=27 → 3x=27 revised to 3x=18","status":"pass","details":{"work":["3x+9=27","3x=27"],"fix":"3x=18","expected":true,"actual":true}}
+{"name":"Correction 19+7=28 revised to 26=26","status":"pass","details":{"work":["19+7=28"],"fix":"26=26","expected":false,"actual":false}}
+{"name":"Correction 2(3x+7)=16 → 6x+7=16 revised to 6x+14=16","status":"pass","details":{"work":["2(3x+7)=16","6x+7=16"],"fix":"6x+14=16","expected":true,"actual":true}}
+{"name":"Correction 11+4 → 20 revised to 12+4","status":"pass","details":{"work":["11+4","20"],"fix":"12+4","expected":false,"actual":false}}
+{"name":"Correction x+1=8 → x=8 revised to x=7","status":"pass","details":{"work":["x+1=8","x=8"],"fix":"x=7","expected":true,"actual":true}}
+{"name":"Practice preview matches 3/2^2","status":"fail","details":{"numericValue":0.75,"latex":"\\frac{3}{2}^{2}","screenshot":"preview-3-2-2.png"},"error":"Displayed grouping differs from the expression evaluated"}
+{"name":"Practice preview matches 3^2/4","status":"fail","details":{"numericValue":2.25,"latex":"3^\\frac{2}{4}","screenshot":"preview-3-2-4.png"},"error":"Displayed grouping differs from the expression evaluated"}
+{"name":"Practice preview matches 1.5/2","status":"fail","details":{"numericValue":0.75,"latex":"1.\\frac{5}{2}","screenshot":"preview-1-5-2.png"},"error":"Displayed grouping differs from the expression evaluated"}
+{"name":"Refresh preserves work in progress","status":"fail","details":{"answer":"","scratchpadVisible":false},"error":"Expected values to be strictly equal:\n\n'' !== '13'\n"}
+{"name":"Switching classes preserves isolation of browser progress","status":"fail","details":{"initial":"20","previousClass":"15","newClass":"15"},"error":"Expected values to be strictly equal:\n\n'20' !== '15'\n"}
+{"name":"Repeating the problem on both sides should not earn progress credit","status":"fail","details":{"result":{"valid":true}},"error":"Expected values to be strictly equal:\n\ntrue !== false\n"}

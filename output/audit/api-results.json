@@ -1,0 +1,66 @@
+[
+  {
+    "name": "SQLite diagnosis, valid correction and analytics",
+    "status": "pass",
+    "detail": {
+      "diagnosisMs": 56.27639999999997,
+      "verifyMs": 48.63170000000002,
+      "analyticsMs": 29.06230000000005
+    }
+  },
+  {
+    "name": "Judge diagnosis is isolated from real class totals",
+    "status": "pass"
+  },
+  {
+    "name": "Blank class label, blank math and oversized API image are rejected",
+    "status": "pass",
+    "detail": [
+      {
+        "status": 400,
+        "ms": 183.07229999999993
+      },
+      {
+        "status": 400,
+        "ms": 185.2249999999999
+      },
+      {
+        "status": 400,
+        "ms": 184.5634
+      }
+    ]
+  },
+  {
+    "name": "Eight concurrent ordinary submissions are recorded consistently",
+    "status": "pass",
+    "detail": {
+      "count": 8,
+      "p50": 109.64,
+      "p95": 151.54,
+      "max": 151.54
+    }
+  },
+  {
+    "name": "A resubmission does not double-count the same unchanged worksheet",
+    "status": "fail",
+    "detail": "AssertionError [ERR_ASSERTION]: A duplicate diagnosis changes the analytics total\n\n2 !== 1\n\n    at file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:88:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:22:52)\n    at async apiAudit (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:81:3)\n    at async file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:190:54"
+  },
+  {
+    "name": "Timing baseline for ordinary practice and aggregate reads",
+    "status": "pass",
+    "detail": {
+      "practice": {
+        "count": 12,
+        "p50": 10.38,
+        "p95": 12.6,
+        "max": 12.6
+      },
+      "analytics": {
+        "count": 12,
+        "p50": 12.13,
+        "p95": 15.98,
+        "max": 15.98
+      }
+    }
+  }
+]

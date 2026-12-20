@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+!.env.example
+*.db*
+.vercel
+*.tsbuildinfo
+MisconceptionAI-team-draft*.html
+competition/*.pdf

@@ -1,0 +1,42 @@
+
+> misconceptionai@1.0.0 build
+> prisma generate && next build --webpack
+
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 198ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+▲ Next.js 16.5.3 (webpack)
+✓ Running next.config took 101ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 22.9s
+  Running TypeScript ...
+  Finished TypeScript in 7.5s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/8) ...
+  Generating static pages using 10 workers (2/8) 
+  Generating static pages using 10 workers (4/8) 
+  Generating static pages using 10 workers (6/8) 
+✓ Generating static pages using 10 workers (8/8) in 1203ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/[...path]
+├ ○ /compare
+├ ○ /impact
+├ ○ /practice
+├ ○ /review
+└ ○ /teacher
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

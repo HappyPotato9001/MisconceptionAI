@@ -1,0 +1,137 @@
+Varied bank {"count":36,"correct":25,"deferred":9,"accuracy":0.6944444444444444,"deferral":0.25,"answeredAccuracy":0.9259259259259259,"macro":{"precision":0.9206349206349208,"recall":0.6944444444444445,"f1":0.7753949753949754},"perClass":[{"label":0,"support":6,"predicted":5,"tp":5,"precision":1,"recall":0.8333333333333334,"f1":0.9090909090909091},{"label":1,"support":6,"predicted":5,"tp":5,"precision":1,"recall":0.8333333333333334,"f1":0.9090909090909091},{"label":2,"support":6,"predicted":7,"tp":6,"precision":0.8571428571428571,"recall":1,"f1":0.9230769230769231},{"label":3,"support":6,"predicted":3,"tp":3,"precision":1,"recall":0.5,"f1":0.6666666666666666},{"label":4,"support":6,"predicted":4,"tp":4,"precision":1,"recall":0.6666666666666666,"f1":0.8},{"label":16,"support":6,"predicted":3,"tp":2,"precision":0.6666666666666666,"recall":0.3333333333333333,"f1":0.4444444444444444}],"matrix":{"0":{"0":5,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"defer":1},"1":{"0":0,"1":5,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"defer":1},"2":{"0":0,"1":0,"2":6,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"defer":0},"3":{"0":0,"1":0,"2":0,"3":3,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":1,"defer":2},"4":{"0":0,"1":0,"2":0,"3":0,"4":4,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"defer":2},"16":{"0":0,"1":0,"2":1,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":2,"defer":3}}}
+{
+  "runner": "DemoProvider.inspect",
+  "math": {
+    "count": 280,
+    "passed": 247,
+    "mathMs": 154.97920000000022,
+    "families": {
+      "arithmetic": {
+        "total": 28,
+        "passed": 28
+      },
+      "fractions": {
+        "total": 28,
+        "passed": 28
+      },
+      "negatives": {
+        "total": 28,
+        "passed": 28
+      },
+      "distribution": {
+        "total": 28,
+        "passed": 28
+      },
+      "linear alternative method": {
+        "total": 14,
+        "passed": 14
+      },
+      "linear": {
+        "total": 14,
+        "passed": 14
+      },
+      "multiple mistakes": {
+        "total": 14,
+        "passed": 14
+      },
+      "numeric equality": {
+        "total": 14,
+        "passed": 14
+      },
+      "radicals and powers": {
+        "total": 28,
+        "passed": 28
+      },
+      "equivalent linear notation": {
+        "total": 14,
+        "passed": 0
+      },
+      "invalid denominator": {
+        "total": 28,
+        "passed": 14
+      },
+      "decimals": {
+        "total": 14,
+        "passed": 14
+      },
+      "nonlinear": {
+        "total": 5,
+        "passed": 2
+      },
+      "unsupported notation": {
+        "total": 4,
+        "passed": 4
+      },
+      "domain": {
+        "total": 2,
+        "passed": 2
+      },
+      "malformed": {
+        "total": 6,
+        "passed": 6
+      },
+      "integer precision": {
+        "total": 1,
+        "passed": 0
+      },
+      "tolerance": {
+        "total": 1,
+        "passed": 0
+      },
+      "format": {
+        "total": 3,
+        "passed": 3
+      },
+      "exponent precedence": {
+        "total": 2,
+        "passed": 2
+      },
+      "same endpoint different reasoning": {
+        "total": 4,
+        "passed": 4
+      }
+    },
+    "valid": 118,
+    "falsePositive": 0,
+    "validRejected": 14,
+    "errors": 117,
+    "falseNegative": 2,
+    "errorRejected": 0,
+    "firstErrorCorrect": 115,
+    "unsupported": 45,
+    "unsupportedRejected": 28,
+    "unsupportedAccepted": 17
+  },
+  "classifier": {
+    "all": {
+      "count": 94,
+      "correct": 24,
+      "deferred": 67,
+      "accuracy": 0.2553191489361702,
+      "deferral": 0.7127659574468085,
+      "answeredAccuracy": 0.8888888888888888,
+      "macro": {
+        "precision": 0.1092436974789916,
+        "recall": 0.11764705882352941,
+        "f1": 0.11312217194570136
+      }
+    },
+    "trainedLabels": {
+      "count": 72,
+      "correct": 24,
+      "deferred": 48,
+      "accuracy": 0.3333333333333333,
+      "deferral": 0.6666666666666666,
+      "answeredAccuracy": 1,
+      "macro": {
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333
+      }
+    }
+  }
+}
+(node:32216) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/lib/steps.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Sonny\OneDrive\Codex Projects\MisconceptionAI-main\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

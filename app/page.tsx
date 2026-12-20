@@ -1,0 +1,775 @@
+"use client";
+import { useLanguage } from "./locale";
+import { tourEvent } from "../lib/tourEvent";
+import { read, save } from "../lib/device";
+import { update } from "../lib/bkt";
+import { Tour, Explain, type Extracted } from "./Tour";
+import { useState, useRef, useEffect } from "react";
+import {
+  Upload,
+  Camera,
+  ArrowRight,
+  LockKeyhole,
+  Lightbulb,
+  Plus,
+  Check,
+  ChevronRight,
+  RotateCw,
+  ScanLine,
+  ListChecks,
+  Target,
+  X,
+  FlaskConical,
+} from "lucide-react";
+import { samples, skills } from "../lib/taxonomy";
+import { prepare } from "../lib/image";
+import { MathLine, useApi } from "./shared";
+import { Whiteboard } from "./Whiteboard";
+import { Paper } from "./art";
+export default function Home() {
+  const { es, l, tr } = useLanguage();
+  const { demo, judge, run, busy, notice, warn } = useApi(),
+    file = useRef<HTMLInputElement>(null),
+    camera = useRef<HTMLInputElement>(null),
+    video = useRef<HTMLVideoElement>(null);
+  const [drawing, draw] = useState(false),
+    [image, pic] = useState(""),
+    [sample, pick] = useState(-1),
+    [work, set] = useState<string[]>([]),
+    [drag, hover] = useState(false),
+    [result, show] = useState<{
+      match?: { similarity: number; uncertain: boolean };
+      taxonomyId: string;
+      passed: boolean;
+      id: string;
+      index: number;
+      skill: number;
+      question: string;
+      hints: string[];
+    }>(),
+    [level, hint] = useState(0),
+    [fixed, success] = useState<boolean>(),
+    [fix, type] = useState(""),
+    [live, stream] = useState(false);
+  const [scan, extracted] = useState<Extracted[]>([]),
+    [change, score] = useState<{ prior: number; after: number; ok: boolean }>();
+  useEffect(() => {
+    if (judge) {
+      tourEvent(-1);
+      pick(0);
+      set(samples[0].slice(2));
+    }
+  }, [judge]);
+  const practice =
+    "/practice?skill=" +
+    (result?.skill ?? 0) +
+    (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
+  async function load(f?: File, rotate = false) {
+    if (!f || busy) return;
+    try {
+      const url = await prepare(f, rotate);
+      pic(url);
+      warn("");
+      set(["", ""]);
+      if (!demo)
+        run("scan", { image: url }, (r) => {
+          extracted(r.lines);
+          set(
+            r.lines.length
+              ? r.lines.map((l: { latex: string }) => l.latex)
+              : ["", ""],
+          );
+        });
+    } catch {
+      warn("Choose a JPG, PNG or WebP up to 10 MB.");
+    }
+  }
+  async function capture() {
+    if (matchMedia("(pointer:coarse)").matches || !navigator.mediaDevices)
+      return camera.current?.click();
+    try {
+      const media = await navigator.mediaDevices.getUserMedia({ video: true });
+      stream(true);
+      video.current!.srcObject = media;
+    } catch {
+      warn("Camera unavailable. Allow camera access or upload a photo.");
+    }
+  }
+  function stop() {
+    (video.current!.srcObject as MediaStream)
+      ?.getTracks()
+      .forEach((t) => t.stop());
+    stream(false);
+  }
+  const idx = result?.index ?? -2;
+  function resume() {
+    if (fixed) set(work.map((line, i) => (i === idx ? fix : line)));
+    show(undefined);
+    score(undefined);
+    hint(0);
+    type("");
+    success(undefined);
+    warn("");
+    requestAnimationFrame(() => {
+      const inputs = document.querySelectorAll<HTMLInputElement>(".line input");
+      inputs[
+        Math.min(inputs.length - 1, Math.max(0, idx + (fixed ? 1 : 0)))
+      ]?.focus();
+    });
+  }
+  function pasteSteps(
+    event: React.ClipboardEvent<HTMLInputElement>,
+    i: number,
+  ) {
+    const text = event.clipboardData.getData("text");
+    if (!/[\r\n]/.test(text)) return;
+    event.preventDefault();
+    const lines = text
+      .split(/\r\n?|\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!lines.length) return;
+    let end = i + 1;
+    while (end < work.length && end < i + lines.length && !work[end].trim())
+      end++;
+    const updated = [...work.slice(0, i), ...lines, ...work.slice(end)];
+    if (updated.length > 20 || lines.some((s) => s.length > 200)) {
+      warn(
+        l(
+          "Paste up to 20 lines, with at most 200 characters per line.",
+          "Pega hasta 20 líneas de 200 caracteres como máximo.",
+        ),
+      );
+      return;
+    }
+    warn("");
+    set(updated);
+    if (lines.length !== end - i) extracted([]);
+  }
+  return (
+    <>
+      {judge && (
+        <Tour step={result ? 2 : 1}>
+          {result ? (
+            <a className="primary" href={practice}>
+              {l("Try practice", "Practicar")} <ArrowRight />
+            </a>
+          ) : (
+            <button
+              className="primary"
+              disabled={busy || !work.length || work.some((v) => !v.trim())}
+              onClick={() =>
+                run("diagnose", { work }, (r) => {
+                  if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                  show(r);
+                })
+              }
+            >
+              {l("Check sample", "Revisar muestra")} <ArrowRight />
+            </button>
+          )}
+        </Tour>
+      )}
+      <input
+        hidden
+        type="file"
+        accept="image/jpeg,image/webp,image/png"
+        ref={file}
+        onChange={(e) => load(e.target.files?.[0])}
+      />
+      <input
+        hidden
+        type="file"
+        accept="image/*"
+        capture="environment"
+        ref={camera}
+        onChange={(e) => load(e.target.files?.[0])}
+      />
+      <div hidden={!live}>
+        <video muted autoPlay playsInline ref={video} />
+        <button
+          onClick={() => {
+            const v = video.current!,
+              c = document.createElement("canvas");
+            c.width = v.videoWidth;
+            c.height = v.videoHeight;
+            c.getContext("2d")!.drawImage(v, 0, 0);
+            c.toBlob(
+              (b) => b && load(new File([b], "photo.jpg", { type: b.type })),
+              "image/jpeg",
+            );
+            stop();
+          }}
+        >
+          {l("Take photo", "Tomar foto")}
+        </button>
+        <button onClick={stop}>{l("Cancel", "Cancelar")}</button>
+      </div>
+      {!work.length ? (
+        <>
+          <div className="welcome">
+            <div>
+              <small className="eyebrow">
+                {l("Math workspace", "Espacio de matemáticas")}
+              </small>
+              <h1>
+                {l("Find the first misstep.", "Encuentra el primer error.")}
+              </h1>
+              <p>
+                {l(
+                  "Bring your math work. Get a question that helps you fix it yourself.",
+                  "Trae tus cálculos. Recibe una pregunta que te ayude a corregirlos.",
+                )}
+              </p>
+            </div>
+            <div className="quickstart">
+              <a className="primary" href="/?judge=1">
+                {l("Take the 60-second tour", "Recorrido de 60 segundos")}{" "}
+                <ArrowRight />
+              </a>
+              <a href="/compare">
+                {l(
+                  "Same answer, different mistakes →",
+                  "Misma respuesta, errores distintos →",
+                )}
+              </a>
+              <a href="/impact#evidence">{l("Test the AI", "Evaluar la IA")}</a>
+            </div>
+          </div>
+          <div className="start">
+            <section
+              className={"drop " + (drag ? "drag" : "")}
+              onDragOver={(e) => {
+                e.preventDefault();
+                hover(true);
+              }}
+              onDragLeave={() => hover(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                hover(false);
+                load(e.dataTransfer.files[0]);
+              }}
+            >
+              <div className="tabs">
+                <button aria-pressed={!drawing} onClick={() => draw(false)}>
+                  {l("Image upload", "Subir imagen")}
+                </button>
+                <button aria-pressed={drawing} onClick={() => draw(true)}>
+                  {l("Draw / Whiteboard", "Pizarra")}
+                </button>
+                <button
+                  onClick={() => {
+                    set(["", ""]);
+                    pick(-1);
+                    warn("");
+                  }}
+                >
+                  {l("Type steps", "Escribir")}
+                </button>
+              </div>
+              {drawing ? (
+                <Whiteboard scan={load} />
+              ) : (
+                <>
+                  <Paper />
+                  <h2>
+                    {l("Drop your work here", "Arrastra tu trabajo aquí")}
+                  </h2>
+                  <p>
+                    {l(
+                      "JPG, PNG or WebP \u00b7 Up to 10 MB",
+                      "JPG, PNG o WebP · Hasta 10 MB",
+                    )}
+                  </p>
+                  <div className="actions">
+                    <button
+                      className="primary"
+                      onClick={() => file.current?.click()}
+                    >
+                      <Upload />
+                      {l("Upload image", "Subir imagen")}
+                    </button>
+                    <button onClick={capture}>
+                      <Camera />
+                      {l("Use camera", "Usar cámara")}
+                    </button>
+                  </div>
+                  <small>
+                    <LockKeyhole />
+                    {l(
+                      "Your image is never saved by this app",
+                      "La aplicación no guarda tu imagen",
+                    )}
+                  </small>
+                </>
+              )}
+            </section>
+            <section className="card examples">
+              <h2>{l("Try a sample", "Prueba un ejemplo")}</h2>
+              <p>
+                {l(
+                  "Instant feedback. No upload needed.",
+                  "Respuesta inmediata sin subir imágenes.",
+                )}
+              </p>
+              {samples.map(([name, topic, first, ...rest], i) => (
+                <button
+                  className={"example tint" + i}
+                  key={
+                    es
+                      ? [
+                          "Distribución",
+                          "Suma de fracciones",
+                          "Signos negativos",
+                        ][i]
+                      : name
+                  }
+                  onClick={() => {
+                    pick(i);
+                    set([first, ...rest]);
+                    warn("");
+                  }}
+                >
+                  <span className="paper">{first}</span>
+                  <span>
+                    {es
+                      ? [
+                          "Distribución",
+                          "Suma de fracciones",
+                          "Signos negativos",
+                        ][i]
+                      : name}
+                    <small>
+                      {es ? ["Álgebra", "Fracciones", "Enteros"][i] : topic}
+                    </small>
+                  </span>
+                  <ChevronRight />
+                </button>
+              ))}
+            </section>
+          </div>
+          <section className="steps">
+            <h2>{l("How it works", "Cómo funciona")}</h2>
+            <div>
+              {[ScanLine, ListChecks, Target].map((I, i) => (
+                <article className={"tint" + i} key={i}>
+                  <i>
+                    <I />
+                  </i>
+                  <div>
+                    <b>
+                      {
+                        [
+                          l("Scan your work", "Escanea tu trabajo"),
+                          l(
+                            "Find the first misstep",
+                            "Encuentra el primer error",
+                          ),
+                          l("Practice your skill", "Practica"),
+                        ][i]
+                      }
+                    </b>
+                    <p>
+                      {
+                        [
+                          l(
+                            "Review each line before checking.",
+                            "Revisa cada línea antes de continuar.",
+                          ),
+                          l(
+                            "Use guided hints to fix it yourself.",
+                            "Usa pistas para corregirlo.",
+                          ),
+                          l(
+                            "Build mastery with tailored problems.",
+                            "Mejora con ejercicios personalizados.",
+                          ),
+                        ][i]
+                      }
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+          {!demo && (
+            <small>
+              {l(
+                "Crop out names before uploading. Images are sent to the configured AI provider for transcription.",
+                "Recorta los nombres antes de subir la imagen. El proveedor de IA recibe la imagen para transcribirla.",
+              )}
+            </small>
+          )}{" "}
+          {demo && (
+            <small className="mt-8">
+              <FlaskConical />{" "}
+              {l(
+                "Demo mode · Samples are transcribed. For your own work, enter the lines manually.",
+                "Modo demo · Transcribe las imágenes que subas.",
+              )}
+            </small>
+          )}
+        </>
+      ) : (
+        <>
+          {!judge && (
+            <button onClick={() => location.assign("/")}>
+              {l("\u2190 Start over", "← Reiniciar")}
+            </button>
+          )}
+          {judge && !result && (
+            <div
+              className="switchSample"
+              aria-label={l("Sample problem", "Ejemplo")}
+            >
+              {samples.map(([name, , ...lines], i) => (
+                <button
+                  disabled={busy}
+                  key={name}
+                  aria-pressed={sample === i}
+                  onClick={() => {
+                    pick(i);
+                    set(lines);
+                    warn("");
+                  }}
+                >
+                  {es ? ["Distribución", "Fracciones", "Signos"][i] : name}
+                </button>
+              ))}
+            </div>
+          )}
+          <h1 className="mt-5">
+            {result
+              ? l("Your step check", "Revisión de pasos")
+              : l("Review your work", "Revisa tu trabajo")}
+          </h1>
+          <div className="split mt-6">
+            <section className="card">
+              <h2>
+                {sample < 0 && !image
+                  ? l("Notebook", "Cuaderno")
+                  : l("Original work", "Trabajo original")}
+              </h2>
+              {image ? (
+                <>
+                  <img
+                    className="my-5 max-h-96 mx-auto"
+                    src={image}
+                    alt={l("Submitted math", "Trabajo enviado")}
+                  />
+                  {!result && (
+                    <button
+                      disabled={busy}
+                      onClick={async () =>
+                        load(
+                          new File(
+                            [await (await fetch(image)).blob()],
+                            "turn.jpg",
+                            { type: "image/jpeg" },
+                          ),
+                          true,
+                        )
+                      }
+                    >
+                      <RotateCw />
+                      {l("Rotate", "Girar")}
+                    </button>
+                  )}
+                </>
+              ) : (
+                <div className={"tint" + sample}>
+                  <div className="paper large">
+                    {(samples[sample]?.slice(2) ?? work).map((l, i) => (
+                      <div key={i}>{l}</div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+            <section className="card">
+              <h2>
+                {result
+                  ? l("Step analysis", "Análisis de pasos")
+                  : l("Transcription", "Transcripción")}
+              </h2>
+              {!result && (
+                <p>
+                  {image && demo
+                    ? l(
+                        "Demo mode · Type your work below.",
+                        "Modo demo · Escribe tus pasos abajo.",
+                      )
+                    : l(
+                        "Edit any misread lines before checking.",
+                        "Corrige la transcripción antes de continuar.",
+                      )}
+                </p>
+              )}
+              {!result && !judge && (
+                <small className="my-3">
+                  {l(
+                    "Paste several lines at once or press Enter for a new step.",
+                    "Pega varias líneas o pulsa Intro para añadir un paso.",
+                  )}{" "}
+                  {demo &&
+                    l(
+                      "Use one variable throughout. Arithmetic steps can start with =.",
+                      "Usa una sola variable. Los pasos aritméticos pueden empezar con =.",
+                    )}
+                </small>
+              )}
+              {work.map((s, i) => (
+                <div
+                  key={i}
+                  className={
+                    "line " +
+                    (!result
+                      ? ""
+                      : idx === i
+                        ? fixed
+                          ? "good"
+                          : "bad"
+                        : idx < 0 || idx > i
+                          ? "good"
+                          : "dim")
+                  }
+                >
+                  <b>{i + 1}</b>
+                  <div className="min-w-0 flex-1">
+                    {!result && (
+                      <input
+                        aria-label={l("Step ", "Paso ") + (i + 1)}
+                        value={s}
+                        disabled={busy}
+                        onPaste={(event) => pasteSteps(event, i)}
+                        onKeyDown={(event) => {
+                          if (
+                            event.key !== "Enter" ||
+                            event.nativeEvent.isComposing
+                          )
+                            return;
+                          event.preventDefault();
+                          if (!work[i].trim()) return;
+                          if (i === work.length - 1 && work.length < 20)
+                            set([...work, ""]);
+                          requestAnimationFrame(() =>
+                            document
+                              .querySelectorAll<HTMLInputElement>(".line input")
+                              [i + 1]?.focus(),
+                          );
+                        }}
+                        maxLength={200}
+                        placeholder={l("Step ", "Paso ") + (i + 1)}
+                        onChange={(e) =>
+                          set(
+                            work.map((l, j) => (i === j ? e.target.value : l)),
+                          )
+                        }
+                      />
+                    )}
+                    <MathLine s={fixed && idx === i ? fix : s} />
+                  </div>
+                  {!result && work.length > 1 ? (
+                    <button
+                      disabled={busy}
+                      aria-label={l("Remove step ", "Eliminar paso ") + (i + 1)}
+                      onClick={() => set(work.filter((_, j) => j !== i))}
+                    >
+                      <X />
+                    </button>
+                  ) : fixed && idx === i ? (
+                    <strong>{l("Corrected", "Corregido")}</strong>
+                  ) : result && (idx < 0 || idx > i) ? (
+                    <Check />
+                  ) : idx === i ? (
+                    l("Check here", "Revisa aquí")
+                  ) : (
+                    ""
+                  )}
+                </div>
+              ))}
+              {!result && (
+                <div className="actions">
+                  <button
+                    disabled={busy || work.length >= 20}
+                    onClick={() => set([...work, ""])}
+                  >
+                    <Plus />
+                    {l("Add line", "Añadir línea")}
+                  </button>
+                  <button
+                    className="primary"
+                    disabled={busy || work.some((l) => !l.trim())}
+                    onClick={() =>
+                      run("diagnose", { work }, (r) => {
+                        if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                        show(r);
+                      })
+                    }
+                  >
+                    {l("Check steps", "Revisar pasos")} <ArrowRight />
+                  </button>
+                </div>
+              )}
+              {result && !judge && (
+                <button disabled={busy} onClick={resume}>
+                  {fixed
+                    ? l(
+                        "Continue with my correction",
+                        "Continuar con mi corrección",
+                      )
+                    : l("Edit transcription", "Editar transcripción")}
+                </button>
+              )}
+              {idx === -1 && (
+                <p>
+                  {l(
+                    "No error detected. Can you explain each change?",
+                    "No se detectaron errores. ¿Puedes explicar cada cambio?",
+                  )}
+                </p>
+              )}
+            </section>
+          </div>
+          {result && idx >= 0 && (
+            <section className="card mt-5">
+              {fixed ? (
+                <div role="status" className="good rounded-xl p-4 mb-4">
+                  <strong>
+                    {l("You corrected step ", "Corregiste el paso ")}
+                    {idx + 1}
+                  </strong>
+                  <div className="actions my-2 flex-wrap">
+                    <MathLine s={work[idx]} />
+                    <ArrowRight />
+                    <MathLine s={fix} />
+                  </div>
+                  <p>
+                    {l(
+                      "What changed in your reasoning?",
+                      "¿Qué cambió en tu razonamiento?",
+                    )}{" "}
+                    {idx + 1 < work.length &&
+                      l(
+                        "Later steps still need checking.",
+                        "Aún quedan pasos por revisar.",
+                      )}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <b className="text-amber-700">
+                    {l("Step", "Paso")} {idx + 1} ·{" "}
+                    {tr(skills[result.skill][0])}
+                  </b>
+                  {result.match?.uncertain && (
+                    <p>
+                      {l(
+                        "I found a change in the math, but I’m unsure why it happened. Let’s check it together.",
+                        "Detecté un cambio, pero no sé por qué ocurrió. Revisémoslo.",
+                      )}
+                    </p>
+                  )}
+                  <h2 className="my-4">{tr(result.question)}</h2>
+                  {result.hints.slice(0, level).map((h: string, i: number) => (
+                    <p key={i}>
+                      {
+                        [
+                          l("Concept", "Concepto"),
+                          l("Structure", "Estructura"),
+                          l("Focus", "Enfoque"),
+                        ][i]
+                      }{" "}
+                      · {tr(h)}
+                    </p>
+                  ))}
+                  {level < 3 && (
+                    <button className="mb-4" onClick={() => hint(level + 1)}>
+                      <Lightbulb />
+                      {l("Hint", "Pista")} {level + 1} {l("of", "de")} 3
+                    </button>
+                  )}
+                </>
+              )}
+              {fixed ? (
+                <a className="primary" href={practice}>
+                  {l("Nice fix! Start practice", "¡Bien! Practicar")}{" "}
+                  <ArrowRight />
+                </a>
+              ) : (
+                <form
+                  className="flex gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    run(
+                      "verify-step",
+                      { work: work.slice(0, idx + 1), id: result.id, fix },
+                      (r) => {
+                        success(r.valid);
+                        if (judge && r.valid) tourEvent(result.skill, true);
+                        if (!change) {
+                          const start = Number(
+                            read("mastery" + result.skill) ?? 0.2,
+                          );
+                          const prior =
+                              judge || !(start >= 0 && start <= 1)
+                                ? 0.2
+                                : start,
+                            after = update(prior, r.valid);
+                          score({ prior, after, ok: r.valid });
+                          if (!judge)
+                            save("mastery" + result.skill, String(after));
+                        }
+                      },
+                    );
+                  }}
+                >
+                  <input
+                    required
+                    maxLength={200}
+                    aria-label={l("Fix Step ", "Corregir paso ") + (idx + 1)}
+                    placeholder={l("Fix Step ", "Corregir paso ") + (idx + 1)}
+                    value={fix}
+                    disabled={busy}
+                    onChange={(e) => {
+                      type(e.target.value);
+                      success(undefined);
+                    }}
+                  />
+                  <button disabled={busy} className="primary">
+                    {l("Check fix", "Verificar")}
+                  </button>
+                </form>
+              )}
+              <Explain
+                match={result.match}
+                index={idx}
+                demo={demo}
+                sample={sample}
+                work={work}
+                scan={scan}
+                skill={result.skill}
+                judge={judge}
+                taxonomyId={result.taxonomyId}
+                passed={result.passed}
+                change={change}
+              />
+              {judge && !fixed && (
+                <a className="primary mt-4" href={practice}>
+                  {l("Continue to practice", "Continuar a la práctica")}{" "}
+                  <ArrowRight />
+                </a>
+              )}
+              {fixed === false && (
+                <p>
+                  {l("Try again.", "Inténtalo de nuevo.")} {tr(result.hints[2])}
+                </p>
+              )}
+            </section>
+          )}
+        </>
+      )}
+      {notice}
+    </>
+  );
+}

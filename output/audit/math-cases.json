@@ -1,0 +1,5568 @@
+[
+  {
+    "id": "M001",
+    "family": "arithmetic",
+    "work": [
+      "(11+6)*3-2",
+      "17×3-2",
+      "49"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M002",
+    "family": "arithmetic",
+    "work": [
+      "11+6*3",
+      "51"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M003",
+    "family": "fractions",
+    "work": [
+      "1/11+2/14",
+      "\\frac{36}{154}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M004",
+    "family": "fractions",
+    "work": [
+      "2/11-1/14",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M005",
+    "family": "negatives",
+    "work": [
+      "-11−(−14)",
+      "-11+14",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M006",
+    "family": "negatives",
+    "work": [
+      "-11-(-14)",
+      "-11+14",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M007",
+    "family": "distribution",
+    "work": [
+      "-11(t-14)",
+      "154-11t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M008",
+    "family": "distribution",
+    "work": [
+      "-11(u-14)",
+      "-11u-154"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M009",
+    "family": "linear alternative method",
+    "work": [
+      "11(q+4)=154",
+      "14=q+4",
+      "10=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M010",
+    "family": "linear",
+    "work": [
+      "11x+5=159",
+      "11x=154",
+      "x=15"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M011",
+    "family": "multiple mistakes",
+    "work": [
+      "11(x+3)=154",
+      "11x+3=154",
+      "x=15"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M012",
+    "family": "numeric equality",
+    "work": [
+      "11+14=27",
+      "25"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M013",
+    "family": "radicals and powers",
+    "work": [
+      "√(121)+2^3",
+      "19"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M014",
+    "family": "radicals and powers",
+    "work": [
+      "(-11)^2",
+      "-121"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M015",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=33",
+      "3x=66",
+      "x=22"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M016",
+    "family": "invalid denominator",
+    "work": [
+      "11/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M017",
+    "family": "invalid denominator",
+    "work": [
+      "11/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M018",
+    "family": "decimals",
+    "work": [
+      ".11+0.5",
+      "=0.61"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M019",
+    "family": "arithmetic",
+    "work": [
+      "(12+6)*3-2",
+      "18×3-2",
+      "52"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M020",
+    "family": "arithmetic",
+    "work": [
+      "12+6*3",
+      "54"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M021",
+    "family": "fractions",
+    "work": [
+      "1/12+2/15",
+      "\\frac{39}{180}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M022",
+    "family": "fractions",
+    "work": [
+      "2/12-1/15",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M023",
+    "family": "negatives",
+    "work": [
+      "-12−(−15)",
+      "-12+15",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M024",
+    "family": "negatives",
+    "work": [
+      "-12-(-15)",
+      "-12+15",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M025",
+    "family": "distribution",
+    "work": [
+      "-12(t-15)",
+      "180-12t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M026",
+    "family": "distribution",
+    "work": [
+      "-12(u-15)",
+      "-12u-180"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M027",
+    "family": "linear alternative method",
+    "work": [
+      "12(q+4)=180",
+      "15=q+4",
+      "11=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M028",
+    "family": "linear",
+    "work": [
+      "12x+5=185",
+      "12x=180",
+      "x=16"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M029",
+    "family": "multiple mistakes",
+    "work": [
+      "12(x+3)=180",
+      "12x+3=180",
+      "x=16"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M030",
+    "family": "numeric equality",
+    "work": [
+      "12+15=29",
+      "27"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M031",
+    "family": "radicals and powers",
+    "work": [
+      "√(144)+2^3",
+      "20"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M032",
+    "family": "radicals and powers",
+    "work": [
+      "(-12)^2",
+      "-144"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M033",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=36",
+      "3x=72",
+      "x=24"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M034",
+    "family": "invalid denominator",
+    "work": [
+      "12/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M035",
+    "family": "invalid denominator",
+    "work": [
+      "12/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M036",
+    "family": "decimals",
+    "work": [
+      ".12+0.5",
+      "=0.62"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M037",
+    "family": "arithmetic",
+    "work": [
+      "(13+6)*3-2",
+      "19×3-2",
+      "55"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M038",
+    "family": "arithmetic",
+    "work": [
+      "13+6*3",
+      "57"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M039",
+    "family": "fractions",
+    "work": [
+      "1/13+2/16",
+      "\\frac{42}{208}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M040",
+    "family": "fractions",
+    "work": [
+      "2/13-1/16",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M041",
+    "family": "negatives",
+    "work": [
+      "-13−(−16)",
+      "-13+16",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M042",
+    "family": "negatives",
+    "work": [
+      "-13-(-16)",
+      "-13+16",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M043",
+    "family": "distribution",
+    "work": [
+      "-13(t-16)",
+      "208-13t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M044",
+    "family": "distribution",
+    "work": [
+      "-13(u-16)",
+      "-13u-208"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M045",
+    "family": "linear alternative method",
+    "work": [
+      "13(q+4)=208",
+      "16=q+4",
+      "12=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M046",
+    "family": "linear",
+    "work": [
+      "13x+5=213",
+      "13x=208",
+      "x=17"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M047",
+    "family": "multiple mistakes",
+    "work": [
+      "13(x+3)=208",
+      "13x+3=208",
+      "x=17"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M048",
+    "family": "numeric equality",
+    "work": [
+      "13+16=31",
+      "29"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M049",
+    "family": "radicals and powers",
+    "work": [
+      "√(169)+2^3",
+      "21"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M050",
+    "family": "radicals and powers",
+    "work": [
+      "(-13)^2",
+      "-169"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M051",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=39",
+      "3x=78",
+      "x=26"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M052",
+    "family": "invalid denominator",
+    "work": [
+      "13/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M053",
+    "family": "invalid denominator",
+    "work": [
+      "13/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M054",
+    "family": "decimals",
+    "work": [
+      ".13+0.5",
+      "=0.63"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M055",
+    "family": "arithmetic",
+    "work": [
+      "(14+6)*3-2",
+      "20×3-2",
+      "58"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M056",
+    "family": "arithmetic",
+    "work": [
+      "14+6*3",
+      "60"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M057",
+    "family": "fractions",
+    "work": [
+      "1/14+2/17",
+      "\\frac{45}{238}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M058",
+    "family": "fractions",
+    "work": [
+      "2/14-1/17",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M059",
+    "family": "negatives",
+    "work": [
+      "-14−(−17)",
+      "-14+17",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M060",
+    "family": "negatives",
+    "work": [
+      "-14-(-17)",
+      "-14+17",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M061",
+    "family": "distribution",
+    "work": [
+      "-14(t-17)",
+      "238-14t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M062",
+    "family": "distribution",
+    "work": [
+      "-14(u-17)",
+      "-14u-238"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M063",
+    "family": "linear alternative method",
+    "work": [
+      "14(q+4)=238",
+      "17=q+4",
+      "13=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M064",
+    "family": "linear",
+    "work": [
+      "14x+5=243",
+      "14x=238",
+      "x=18"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M065",
+    "family": "multiple mistakes",
+    "work": [
+      "14(x+3)=238",
+      "14x+3=238",
+      "x=18"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M066",
+    "family": "numeric equality",
+    "work": [
+      "14+17=33",
+      "31"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M067",
+    "family": "radicals and powers",
+    "work": [
+      "√(196)+2^3",
+      "22"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M068",
+    "family": "radicals and powers",
+    "work": [
+      "(-14)^2",
+      "-196"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M069",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=42",
+      "3x=84",
+      "x=28"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M070",
+    "family": "invalid denominator",
+    "work": [
+      "14/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M071",
+    "family": "invalid denominator",
+    "work": [
+      "14/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M072",
+    "family": "decimals",
+    "work": [
+      ".14+0.5",
+      "=0.64"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M073",
+    "family": "arithmetic",
+    "work": [
+      "(15+6)*3-2",
+      "21×3-2",
+      "61"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M074",
+    "family": "arithmetic",
+    "work": [
+      "15+6*3",
+      "63"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M075",
+    "family": "fractions",
+    "work": [
+      "1/15+2/18",
+      "\\frac{48}{270}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M076",
+    "family": "fractions",
+    "work": [
+      "2/15-1/18",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M077",
+    "family": "negatives",
+    "work": [
+      "-15−(−18)",
+      "-15+18",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M078",
+    "family": "negatives",
+    "work": [
+      "-15-(-18)",
+      "-15+18",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M079",
+    "family": "distribution",
+    "work": [
+      "-15(t-18)",
+      "270-15t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M080",
+    "family": "distribution",
+    "work": [
+      "-15(u-18)",
+      "-15u-270"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M081",
+    "family": "linear alternative method",
+    "work": [
+      "15(q+4)=270",
+      "18=q+4",
+      "14=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M082",
+    "family": "linear",
+    "work": [
+      "15x+5=275",
+      "15x=270",
+      "x=19"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M083",
+    "family": "multiple mistakes",
+    "work": [
+      "15(x+3)=270",
+      "15x+3=270",
+      "x=19"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M084",
+    "family": "numeric equality",
+    "work": [
+      "15+18=35",
+      "33"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M085",
+    "family": "radicals and powers",
+    "work": [
+      "√(225)+2^3",
+      "23"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M086",
+    "family": "radicals and powers",
+    "work": [
+      "(-15)^2",
+      "-225"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M087",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=45",
+      "3x=90",
+      "x=30"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M088",
+    "family": "invalid denominator",
+    "work": [
+      "15/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M089",
+    "family": "invalid denominator",
+    "work": [
+      "15/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M090",
+    "family": "decimals",
+    "work": [
+      ".15+0.5",
+      "=0.65"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M091",
+    "family": "arithmetic",
+    "work": [
+      "(16+6)*3-2",
+      "22×3-2",
+      "64"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M092",
+    "family": "arithmetic",
+    "work": [
+      "16+6*3",
+      "66"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M093",
+    "family": "fractions",
+    "work": [
+      "1/16+2/19",
+      "\\frac{51}{304}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M094",
+    "family": "fractions",
+    "work": [
+      "2/16-1/19",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M095",
+    "family": "negatives",
+    "work": [
+      "-16−(−19)",
+      "-16+19",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M096",
+    "family": "negatives",
+    "work": [
+      "-16-(-19)",
+      "-16+19",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M097",
+    "family": "distribution",
+    "work": [
+      "-16(t-19)",
+      "304-16t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M098",
+    "family": "distribution",
+    "work": [
+      "-16(u-19)",
+      "-16u-304"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M099",
+    "family": "linear alternative method",
+    "work": [
+      "16(q+4)=304",
+      "19=q+4",
+      "15=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M100",
+    "family": "linear",
+    "work": [
+      "16x+5=309",
+      "16x=304",
+      "x=20"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M101",
+    "family": "multiple mistakes",
+    "work": [
+      "16(x+3)=304",
+      "16x+3=304",
+      "x=20"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M102",
+    "family": "numeric equality",
+    "work": [
+      "16+19=37",
+      "35"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M103",
+    "family": "radicals and powers",
+    "work": [
+      "√(256)+2^3",
+      "24"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M104",
+    "family": "radicals and powers",
+    "work": [
+      "(-16)^2",
+      "-256"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M105",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=48",
+      "3x=96",
+      "x=32"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M106",
+    "family": "invalid denominator",
+    "work": [
+      "16/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M107",
+    "family": "invalid denominator",
+    "work": [
+      "16/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M108",
+    "family": "decimals",
+    "work": [
+      ".16+0.5",
+      "=0.66"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M109",
+    "family": "arithmetic",
+    "work": [
+      "(17+6)*3-2",
+      "23×3-2",
+      "67"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M110",
+    "family": "arithmetic",
+    "work": [
+      "17+6*3",
+      "69"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M111",
+    "family": "fractions",
+    "work": [
+      "1/17+2/20",
+      "\\frac{54}{340}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M112",
+    "family": "fractions",
+    "work": [
+      "2/17-1/20",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M113",
+    "family": "negatives",
+    "work": [
+      "-17−(−20)",
+      "-17+20",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M114",
+    "family": "negatives",
+    "work": [
+      "-17-(-20)",
+      "-17+20",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M115",
+    "family": "distribution",
+    "work": [
+      "-17(t-20)",
+      "340-17t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M116",
+    "family": "distribution",
+    "work": [
+      "-17(u-20)",
+      "-17u-340"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M117",
+    "family": "linear alternative method",
+    "work": [
+      "17(q+4)=340",
+      "20=q+4",
+      "16=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M118",
+    "family": "linear",
+    "work": [
+      "17x+5=345",
+      "17x=340",
+      "x=21"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M119",
+    "family": "multiple mistakes",
+    "work": [
+      "17(x+3)=340",
+      "17x+3=340",
+      "x=21"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M120",
+    "family": "numeric equality",
+    "work": [
+      "17+20=39",
+      "37"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M121",
+    "family": "radicals and powers",
+    "work": [
+      "√(289)+2^3",
+      "25"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M122",
+    "family": "radicals and powers",
+    "work": [
+      "(-17)^2",
+      "-289"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M123",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=51",
+      "3x=102",
+      "x=34"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M124",
+    "family": "invalid denominator",
+    "work": [
+      "17/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M125",
+    "family": "invalid denominator",
+    "work": [
+      "17/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M126",
+    "family": "decimals",
+    "work": [
+      ".17+0.5",
+      "=0.67"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M127",
+    "family": "arithmetic",
+    "work": [
+      "(18+6)*3-2",
+      "24×3-2",
+      "70"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M128",
+    "family": "arithmetic",
+    "work": [
+      "18+6*3",
+      "72"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M129",
+    "family": "fractions",
+    "work": [
+      "1/18+2/21",
+      "\\frac{57}{378}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M130",
+    "family": "fractions",
+    "work": [
+      "2/18-1/21",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M131",
+    "family": "negatives",
+    "work": [
+      "-18−(−21)",
+      "-18+21",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M132",
+    "family": "negatives",
+    "work": [
+      "-18-(-21)",
+      "-18+21",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M133",
+    "family": "distribution",
+    "work": [
+      "-18(t-21)",
+      "378-18t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M134",
+    "family": "distribution",
+    "work": [
+      "-18(u-21)",
+      "-18u-378"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M135",
+    "family": "linear alternative method",
+    "work": [
+      "18(q+4)=378",
+      "21=q+4",
+      "17=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M136",
+    "family": "linear",
+    "work": [
+      "18x+5=383",
+      "18x=378",
+      "x=22"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M137",
+    "family": "multiple mistakes",
+    "work": [
+      "18(x+3)=378",
+      "18x+3=378",
+      "x=22"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M138",
+    "family": "numeric equality",
+    "work": [
+      "18+21=41",
+      "39"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M139",
+    "family": "radicals and powers",
+    "work": [
+      "√(324)+2^3",
+      "26"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M140",
+    "family": "radicals and powers",
+    "work": [
+      "(-18)^2",
+      "-324"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M141",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=54",
+      "3x=108",
+      "x=36"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M142",
+    "family": "invalid denominator",
+    "work": [
+      "18/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M143",
+    "family": "invalid denominator",
+    "work": [
+      "18/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M144",
+    "family": "decimals",
+    "work": [
+      ".18+0.5",
+      "=0.68"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M145",
+    "family": "arithmetic",
+    "work": [
+      "(19+6)*3-2",
+      "25×3-2",
+      "73"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M146",
+    "family": "arithmetic",
+    "work": [
+      "19+6*3",
+      "75"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M147",
+    "family": "fractions",
+    "work": [
+      "1/19+2/22",
+      "\\frac{60}{418}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M148",
+    "family": "fractions",
+    "work": [
+      "2/19-1/22",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M149",
+    "family": "negatives",
+    "work": [
+      "-19−(−22)",
+      "-19+22",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M150",
+    "family": "negatives",
+    "work": [
+      "-19-(-22)",
+      "-19+22",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M151",
+    "family": "distribution",
+    "work": [
+      "-19(t-22)",
+      "418-19t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M152",
+    "family": "distribution",
+    "work": [
+      "-19(u-22)",
+      "-19u-418"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M153",
+    "family": "linear alternative method",
+    "work": [
+      "19(q+4)=418",
+      "22=q+4",
+      "18=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M154",
+    "family": "linear",
+    "work": [
+      "19x+5=423",
+      "19x=418",
+      "x=23"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M155",
+    "family": "multiple mistakes",
+    "work": [
+      "19(x+3)=418",
+      "19x+3=418",
+      "x=23"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M156",
+    "family": "numeric equality",
+    "work": [
+      "19+22=43",
+      "41"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M157",
+    "family": "radicals and powers",
+    "work": [
+      "√(361)+2^3",
+      "27"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M158",
+    "family": "radicals and powers",
+    "work": [
+      "(-19)^2",
+      "-361"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M159",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=57",
+      "3x=114",
+      "x=38"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M160",
+    "family": "invalid denominator",
+    "work": [
+      "19/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M161",
+    "family": "invalid denominator",
+    "work": [
+      "19/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M162",
+    "family": "decimals",
+    "work": [
+      ".19+0.5",
+      "=0.69"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M163",
+    "family": "arithmetic",
+    "work": [
+      "(20+6)*3-2",
+      "26×3-2",
+      "76"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M164",
+    "family": "arithmetic",
+    "work": [
+      "20+6*3",
+      "78"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M165",
+    "family": "fractions",
+    "work": [
+      "1/20+2/23",
+      "\\frac{63}{460}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M166",
+    "family": "fractions",
+    "work": [
+      "2/20-1/23",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M167",
+    "family": "negatives",
+    "work": [
+      "-20−(−23)",
+      "-20+23",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M168",
+    "family": "negatives",
+    "work": [
+      "-20-(-23)",
+      "-20+23",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M169",
+    "family": "distribution",
+    "work": [
+      "-20(t-23)",
+      "460-20t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M170",
+    "family": "distribution",
+    "work": [
+      "-20(u-23)",
+      "-20u-460"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M171",
+    "family": "linear alternative method",
+    "work": [
+      "20(q+4)=460",
+      "23=q+4",
+      "19=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M172",
+    "family": "linear",
+    "work": [
+      "20x+5=465",
+      "20x=460",
+      "x=24"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M173",
+    "family": "multiple mistakes",
+    "work": [
+      "20(x+3)=460",
+      "20x+3=460",
+      "x=24"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M174",
+    "family": "numeric equality",
+    "work": [
+      "20+23=45",
+      "43"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M175",
+    "family": "radicals and powers",
+    "work": [
+      "√(400)+2^3",
+      "28"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M176",
+    "family": "radicals and powers",
+    "work": [
+      "(-20)^2",
+      "-400"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M177",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=60",
+      "3x=120",
+      "x=40"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M178",
+    "family": "invalid denominator",
+    "work": [
+      "20/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M179",
+    "family": "invalid denominator",
+    "work": [
+      "20/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M180",
+    "family": "decimals",
+    "work": [
+      ".20+0.5",
+      "=0.7"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M181",
+    "family": "arithmetic",
+    "work": [
+      "(21+6)*3-2",
+      "27×3-2",
+      "79"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M182",
+    "family": "arithmetic",
+    "work": [
+      "21+6*3",
+      "81"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M183",
+    "family": "fractions",
+    "work": [
+      "1/21+2/24",
+      "\\frac{66}{504}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M184",
+    "family": "fractions",
+    "work": [
+      "2/21-1/24",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M185",
+    "family": "negatives",
+    "work": [
+      "-21−(−24)",
+      "-21+24",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M186",
+    "family": "negatives",
+    "work": [
+      "-21-(-24)",
+      "-21+24",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M187",
+    "family": "distribution",
+    "work": [
+      "-21(t-24)",
+      "504-21t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M188",
+    "family": "distribution",
+    "work": [
+      "-21(u-24)",
+      "-21u-504"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M189",
+    "family": "linear alternative method",
+    "work": [
+      "21(q+4)=504",
+      "24=q+4",
+      "20=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M190",
+    "family": "linear",
+    "work": [
+      "21x+5=509",
+      "21x=504",
+      "x=25"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M191",
+    "family": "multiple mistakes",
+    "work": [
+      "21(x+3)=504",
+      "21x+3=504",
+      "x=25"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M192",
+    "family": "numeric equality",
+    "work": [
+      "21+24=47",
+      "45"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M193",
+    "family": "radicals and powers",
+    "work": [
+      "√(441)+2^3",
+      "29"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M194",
+    "family": "radicals and powers",
+    "work": [
+      "(-21)^2",
+      "-441"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M195",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=63",
+      "3x=126",
+      "x=42"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M196",
+    "family": "invalid denominator",
+    "work": [
+      "21/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M197",
+    "family": "invalid denominator",
+    "work": [
+      "21/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M198",
+    "family": "decimals",
+    "work": [
+      ".21+0.5",
+      "=0.71"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M199",
+    "family": "arithmetic",
+    "work": [
+      "(22+6)*3-2",
+      "28×3-2",
+      "82"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M200",
+    "family": "arithmetic",
+    "work": [
+      "22+6*3",
+      "84"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M201",
+    "family": "fractions",
+    "work": [
+      "1/22+2/25",
+      "\\frac{69}{550}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M202",
+    "family": "fractions",
+    "work": [
+      "2/22-1/25",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M203",
+    "family": "negatives",
+    "work": [
+      "-22−(−25)",
+      "-22+25",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M204",
+    "family": "negatives",
+    "work": [
+      "-22-(-25)",
+      "-22+25",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M205",
+    "family": "distribution",
+    "work": [
+      "-22(t-25)",
+      "550-22t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M206",
+    "family": "distribution",
+    "work": [
+      "-22(u-25)",
+      "-22u-550"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M207",
+    "family": "linear alternative method",
+    "work": [
+      "22(q+4)=550",
+      "25=q+4",
+      "21=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M208",
+    "family": "linear",
+    "work": [
+      "22x+5=555",
+      "22x=550",
+      "x=26"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M209",
+    "family": "multiple mistakes",
+    "work": [
+      "22(x+3)=550",
+      "22x+3=550",
+      "x=26"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M210",
+    "family": "numeric equality",
+    "work": [
+      "22+25=49",
+      "47"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M211",
+    "family": "radicals and powers",
+    "work": [
+      "√(484)+2^3",
+      "30"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M212",
+    "family": "radicals and powers",
+    "work": [
+      "(-22)^2",
+      "-484"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M213",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=66",
+      "3x=132",
+      "x=44"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M214",
+    "family": "invalid denominator",
+    "work": [
+      "22/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M215",
+    "family": "invalid denominator",
+    "work": [
+      "22/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M216",
+    "family": "decimals",
+    "work": [
+      ".22+0.5",
+      "=0.72"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M217",
+    "family": "arithmetic",
+    "work": [
+      "(23+6)*3-2",
+      "29×3-2",
+      "85"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M218",
+    "family": "arithmetic",
+    "work": [
+      "23+6*3",
+      "87"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M219",
+    "family": "fractions",
+    "work": [
+      "1/23+2/26",
+      "\\frac{72}{598}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M220",
+    "family": "fractions",
+    "work": [
+      "2/23-1/26",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M221",
+    "family": "negatives",
+    "work": [
+      "-23−(−26)",
+      "-23+26",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M222",
+    "family": "negatives",
+    "work": [
+      "-23-(-26)",
+      "-23+26",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M223",
+    "family": "distribution",
+    "work": [
+      "-23(t-26)",
+      "598-23t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M224",
+    "family": "distribution",
+    "work": [
+      "-23(u-26)",
+      "-23u-598"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M225",
+    "family": "linear alternative method",
+    "work": [
+      "23(q+4)=598",
+      "26=q+4",
+      "22=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M226",
+    "family": "linear",
+    "work": [
+      "23x+5=603",
+      "23x=598",
+      "x=27"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M227",
+    "family": "multiple mistakes",
+    "work": [
+      "23(x+3)=598",
+      "23x+3=598",
+      "x=27"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M228",
+    "family": "numeric equality",
+    "work": [
+      "23+26=51",
+      "49"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M229",
+    "family": "radicals and powers",
+    "work": [
+      "√(529)+2^3",
+      "31"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M230",
+    "family": "radicals and powers",
+    "work": [
+      "(-23)^2",
+      "-529"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M231",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=69",
+      "3x=138",
+      "x=46"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M232",
+    "family": "invalid denominator",
+    "work": [
+      "23/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M233",
+    "family": "invalid denominator",
+    "work": [
+      "23/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M234",
+    "family": "decimals",
+    "work": [
+      ".23+0.5",
+      "=0.73"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M235",
+    "family": "arithmetic",
+    "work": [
+      "(24+6)*3-2",
+      "30×3-2",
+      "88"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M236",
+    "family": "arithmetic",
+    "work": [
+      "24+6*3",
+      "90"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 90
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M237",
+    "family": "fractions",
+    "work": [
+      "1/24+2/27",
+      "\\frac{75}{648}"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M238",
+    "family": "fractions",
+    "work": [
+      "2/24-1/27",
+      "1/3"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 71
+    },
+    "question": "Are the pieces you are counting the same size?",
+    "hints": [
+      "Denominators describe piece size.",
+      "Sketch matching strips and divide them into equal units.",
+      "What multiple could both denominators share?"
+    ]
+  },
+  {
+    "id": "M239",
+    "family": "negatives",
+    "work": [
+      "-24−(−27)",
+      "-24+27",
+      "=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M240",
+    "family": "negatives",
+    "work": [
+      "-24-(-27)",
+      "-24+27",
+      "-3"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 41
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M241",
+    "family": "distribution",
+    "work": [
+      "-24(t-27)",
+      "648-24t"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M242",
+    "family": "distribution",
+    "work": [
+      "-24(u-27)",
+      "-24u-648"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 54
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M243",
+    "family": "linear alternative method",
+    "work": [
+      "24(q+4)=648",
+      "27=q+4",
+      "23=q"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M244",
+    "family": "linear",
+    "work": [
+      "24x+5=653",
+      "24x=648",
+      "x=28"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 78
+    },
+    "question": "How did your change affect the other side?",
+    "hints": [
+      "Picture a balanced scale.",
+      "Write the operation beneath both sides.",
+      "Do the sides still balance?"
+    ]
+  },
+  {
+    "id": "M245",
+    "family": "multiple mistakes",
+    "work": [
+      "24(x+3)=648",
+      "24x+3=648",
+      "x=28"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "Which terms inside the parentheses does the outside factor reach?",
+    "hints": [
+      "Think of equal groups.",
+      "Draw an arrow from the factor to each term.",
+      "Which factor is attached to the constant?"
+    ]
+  },
+  {
+    "id": "M246",
+    "family": "numeric equality",
+    "work": [
+      "24+27=53",
+      "51"
+    ],
+    "expected": 0,
+    "actual": 0,
+    "pass": true,
+    "index": 0,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M247",
+    "family": "radicals and powers",
+    "work": [
+      "√(576)+2^3",
+      "32"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M248",
+    "family": "radicals and powers",
+    "work": [
+      "(-24)^2",
+      "-576"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 16,
+    "match": {
+      "uncertain": true,
+      "similarity": 45
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M249",
+    "family": "equivalent linear notation",
+    "work": [
+      "x/2+x=72",
+      "3x=144",
+      "x=48"
+    ],
+    "expected": -1,
+    "actual": "unsupported",
+    "pass": false,
+    "unsupported": 0
+  },
+  {
+    "id": "M250",
+    "family": "invalid denominator",
+    "work": [
+      "24/0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M251",
+    "family": "invalid denominator",
+    "work": [
+      "24/(1/0)",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M252",
+    "family": "decimals",
+    "work": [
+      ".24+0.5",
+      "=0.74"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M253",
+    "family": "nonlinear",
+    "work": [
+      "x^2+1",
+      "2x+1"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M254",
+    "family": "nonlinear",
+    "work": [
+      "x^3-x",
+      "0"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M255",
+    "family": "nonlinear",
+    "work": [
+      "x*(x-1)*(x-2)*(x+3)+x",
+      "x"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M256",
+    "family": "nonlinear",
+    "work": [
+      "x*(x-1)*(x-2)*(x+3)+x=3",
+      "x=3"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M257",
+    "family": "nonlinear",
+    "work": [
+      "3+x*(x-1)*(x-2)*(x+3)",
+      "3"
+    ],
+    "expected": "unsupported",
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M258",
+    "family": "unsupported notation",
+    "work": [
+      "x+y=2"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M259",
+    "family": "unsupported notation",
+    "work": [
+      "x<2"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M260",
+    "family": "unsupported notation",
+    "work": [
+      "x=2 or x=3"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M261",
+    "family": "unsupported notation",
+    "work": [
+      "x=|3|"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M262",
+    "family": "domain",
+    "work": [
+      "x/x",
+      "1"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M263",
+    "family": "domain",
+    "work": [
+      "√(-9)"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M264",
+    "family": "malformed",
+    "work": [
+      ""
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M265",
+    "family": "malformed",
+    "work": [
+      "3 4"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M266",
+    "family": "malformed",
+    "work": [
+      "(3+4"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M267",
+    "family": "malformed",
+    "work": [
+      "3==3"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M268",
+    "family": "malformed",
+    "work": [
+      "4+*2"
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M269",
+    "family": "malformed",
+    "work": [
+      "2x="
+    ],
+    "expected": "unsupported",
+    "actual": "unsupported",
+    "pass": true,
+    "unsupported": 0
+  },
+  {
+    "id": "M270",
+    "family": "integer precision",
+    "work": [
+      "9007199254740992",
+      "9007199254740993"
+    ],
+    "expected": 1,
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M271",
+    "family": "tolerance",
+    "work": [
+      "0",
+      "0.000000001"
+    ],
+    "expected": 1,
+    "actual": -1,
+    "pass": false,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M272",
+    "family": "format",
+    "work": [
+      "1/2+1/4",
+      "= .75",
+      "=3/4"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M273",
+    "family": "format",
+    "work": [
+      "1÷4",
+      "\\dfrac{1}{4}",
+      "0.25"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M274",
+    "family": "format",
+    "work": [
+      "3t−9=0",
+      "9=3t",
+      "t=3"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M275",
+    "family": "exponent precedence",
+    "work": [
+      "-2^2",
+      "-4"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M276",
+    "family": "exponent precedence",
+    "work": [
+      "2^3^2",
+      "512"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M277",
+    "family": "same endpoint different reasoning",
+    "work": [
+      "11+5*4",
+      "11+20",
+      "31"
+    ],
+    "expected": -1,
+    "actual": -1,
+    "pass": true,
+    "index": -1,
+    "skill": 16,
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M278",
+    "family": "same endpoint different reasoning",
+    "work": [
+      "11+5*4",
+      "16*4",
+      "31"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 91
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  },
+  {
+    "id": "M279",
+    "family": "same endpoint different reasoning",
+    "work": [
+      "11+5*4",
+      "11+20",
+      "64"
+    ],
+    "expected": 2,
+    "actual": 2,
+    "pass": true,
+    "index": 2,
+    "skill": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 75
+    },
+    "question": "What changed between these lines?",
+    "hints": [
+      "Estimate the size first.",
+      "Break the operation into smaller parts.",
+      "Can you check with the inverse operation?"
+    ]
+  },
+  {
+    "id": "M280",
+    "family": "same endpoint different reasoning",
+    "work": [
+      "11+5*4",
+      "16*4",
+      "64"
+    ],
+    "expected": 1,
+    "actual": 1,
+    "pass": true,
+    "index": 1,
+    "skill": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 91
+    },
+    "question": "Which operation takes priority here?",
+    "hints": [
+      "Look for groups first.",
+      "Box the products and quotients.",
+      "Which part can you evaluate before adding?"
+    ]
+  }
+]

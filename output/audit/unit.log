@@ -1,0 +1,26 @@
+
+> misconceptionai@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ matched pairs have identical endpoints but different errors and safe prompts (17.4964ms)
+✔ Distribution (2.7369ms)
+✔ Adding fractions (0.5878ms)
+✔ Negative signs (0.5641ms)
+✔ earlier valid lines (0.5814ms)
+✔ mastery and feedback (3.1577ms)
+✔ toolbar notation and malformed input (0.9432ms)
+✔ scratchpad isolates only the earliest error and preserves row numbers (0.5634ms)
+✔ worked examples differ in prompt and answer across all variants (38.0154ms)
+✔ all bilingual feedback passes the allowlist and altered guidance is blocked (1.203ms)
+✔ topic groups cover all skills with bilingual guidance and distinct worked examples (915.1984ms)
+✔ demo evaluation includes valid controls and flags ambiguous patterns (8.7854ms)
+✔ arithmetic continuations and complete equalities keep their context (5.4886ms)
+✔ one variable is preserved through diagnosis and repair (1.3962ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2073.1764

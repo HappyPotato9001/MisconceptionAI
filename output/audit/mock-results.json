@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Mock remote diagnosis uses three requests and approved hints",
+    "status": "pass",
+    "detail": {
+      "status": 200,
+      "ms": 344.6969000000008
+    }
+  },
+  {
+    "name": "Mock vision contract accepts a synthetic image",
+    "status": "pass",
+    "detail": {
+      "status": 200,
+      "ms": 31.517000000001644
+    }
+  },
+  {
+    "name": "Server credential marker stays out of HTML and first-party scripts",
+    "status": "pass",
+    "detail": {
+      "files": 11,
+      "firstPartyOnly": true
+    }
+  },
+  {
+    "name": "Service failure classified as server error: invalid-provider",
+    "status": "fail",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"status\":400,\"body\":{\"error\":\"Could not process this request. Please retry.\"},\"ms\":50.87719999999899}\n    at file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:182:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:22:52)\n    at async remoteAudit (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:178:5)\n    at async Promise.allSettled (index 3)\n    at async file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/run-local.mjs:80:13"
+  },
+  {
+    "name": "Service failure classified as server error: db-outage",
+    "status": "fail",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"status\":400,\"body\":{\"error\":\"Could not process this request. Please retry.\"},\"ms\":20.243800000000192}\n    at file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:182:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:22:52)\n    at async remoteAudit (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:178:5)\n    at async Promise.allSettled (index 3)\n    at async file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/run-local.mjs:80:13"
+  },
+  {
+    "name": "Service failure classified as server error: timeout",
+    "status": "fail",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"status\":400,\"body\":{\"error\":\"Could not process this request. Please retry.\"},\"ms\":11038.931400000001}\n    at file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:182:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:22:52)\n    at async remoteAudit (file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/api-audit.mjs:178:5)\n    at async Promise.allSettled (index 3)\n    at async file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/audit/run-local.mjs:80:13"
+  }
+]

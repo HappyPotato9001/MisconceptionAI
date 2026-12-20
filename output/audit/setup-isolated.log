@@ -1,0 +1,5 @@
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": SQLite database "qa-audit.db" at "file:./qa-audit.db"
+
+Your database is now in sync with your Prisma schema. Done in 87ms
+

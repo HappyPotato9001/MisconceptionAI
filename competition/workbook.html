@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MisconceptionAI | Team workbook</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;width:min(100%,850px);font:17px/1.55 system-ui;color:#192440;background:#f3f5fa}a{color:#3734aa}h1{letter-spacing:-1.5px;margin:4px 0}h2{font-size:22px;margin:0 0 8px}article,aside{background:white;padding:22px;border:1px solid #dce3f0;border-radius:16px;margin:15px 0}aside{background:#e9edff}section{position:sticky;top:0;background:#192440;color:white;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:12px}button{font:inherit;font-weight:600;padding:9px 14px;color:#1b2479;border:0;background:white;border-radius:8px;cursor:pointer}output{flex:1}textarea{display:block;min-height:155px;width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid #939fc0}label{display:block;padding:8px 0}input{width:20px;height:20px}pre{display:none}.print{display:none}
+@media print{@page{size:letter;margin:0.75in}body{font:12pt/1.42 Arial;background:white;width:100%;padding:0;color:black}h1{font-size:25pt}h2{font-size:15pt;break-after:avoid}aside,section,textarea,.screen,button,.unused{display:none!important}article:nth-of-type(-n+2){break-after:page}article{padding:0;border:0;margin:15pt 0}.print{display:block}pre{display:block;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}#attestation{break-inside:avoid}}
+</style>
+<body>
+<h1>MisconceptionAI</h1>
+<p>Presidential SI Challenge · Student Standard Track</p>
+<p><a href="https://misconception-ai.vercel.app/walkthrough.mp4">Watch the project video (2:08)</a> · <a href="https://misconception-ai.vercel.app/?judge=1">Open the guided demonstration</a> · <a href="https://misconception-ai.vercel.app/impact#evidence">Run the evaluation</a> · <a href="https://misconception-ai.vercel.app/compare">Explore matched pairs</a> · <a href="https://misconception-ai.vercel.app/review">Review six cases</a></p>
+<aside><h2>Team workspace · 2027 competition</h2>
+This workbook stays local. Download your draft before closing. Keep filled drafts and printed files private. Follow the <a href="https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html">official requirements</a> and <a href="https://orise.orau.gov/si-challenge/complete-the-challenge/rules.html">eligibility and originality rules</a>. Verify all content, team contributions and tools with your team leader. Registration and submission have separate deadlines.
+<p>Print one PDF with at most ten content pages plus a cover. Check that the summary fits on one page. Use 100% scale, at least 12-point text and a maximum file size of 30 MB. Open the video link on multiple devices without signing in. The video limit is four minutes and 300 MB. If you replace it with a team recording, update the title page link.</p></aside>
+<section><output id="count" aria-live="polite"></output><button id="save">Download draft</button><button id="export">Print / Save PDF</button></section>
+<article><h2>Team members and team leader</h2><p class="screen">List each student with school or homeschool and grade level. Include the team leader and their school or community group. Enter this information only in the private copy.</p><textarea aria-label="Team members and team leader" class="story"></textarea><pre></pre></article>
+<article><h2>Summary</h2><p class="screen">In one page or less, explain the problem, who benefits, your approach, and what you learned about responsible SI.</p><textarea aria-label="Summary" class="story"></textarea><pre></pre></article>
+<article><h2>Objective</h2><p class="screen">Describe a concrete need in your school or community. Why did you choose it? Describe one real observation. Include the setting, date, how often it happened and how the teacher currently responds. Separate local evidence from national statistics. Cite your sources and omit identifying details.</p><textarea aria-label="Objective" class="story"></textarea><pre></pre></article>
+<article><h2>Solution</h2><p class="screen">Walk through the student and teacher flows. Compare alternatives using evidence. Explain the six-label classifier, the math checker, the reviewed hints and adaptive estimates. Distinguish prepared samples from optional connected OCR.</p><textarea aria-label="Solution" class="story"></textarea><pre></pre></article>
+<article><h2>Safety</h2><p class="screen">Describe physical and emotional safety, who can access data and how you checked the guidance. Address shared devices, class codes, model-provider retention and the limits of the public demo.</p><textarea aria-label="Safety" class="story"></textarea><pre></pre></article>
+<article><h2>Learning achievements</h2><p class="screen">Try the blind review. Record one disagreement in your own words. Explain why matching a fallback by chance does not count as a prediction. Explain each member’s contributions and learning, the leader’s guidance, research, obstacles and fixes. Run the model checks. Describe the synthetic development results, the two ambiguous cases, and what the evidence cannot establish.</p><textarea aria-label="Learning achievements" class="story"></textarea><pre></pre></article>
+<article><h2>Next steps</h2><p class="screen">What would you do in three more weeks? Describe regional improvements, an approved classroom pilot, evaluation measures, privacy controls and deployment needs.</p><textarea aria-label="Next steps" class="story"></textarea><pre></pre></article>
+<article><h2>References and acknowledgements</h2><p class="screen">Verify and complete the credits. Add the sources your team used and describe any other assistance, including help preparing the narrative.</p><textarea aria-label="Credits">OpenAI Codex assisted with code generation, editing, debugging, tests and this workbook. The demo uses a locally trained classifier, synthetic examples, deterministic math checks and Bayesian knowledge tracing.
+Implementation tools include Next.js, React, TypeScript, Tailwind CSS, KaTeX, Lucide, Recharts, Prisma, SQLite, Supabase, Vercel, GitHub, Playwright and axe-core. Video production used Playwright and FFmpeg with caption writing and automation assisted by OpenAI Codex. Display assets include DM Sans, Caveat and KaTeX fonts.
+National context — NCES, 2024 NAEP Mathematics, grade 8. https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219NP8.pdf
+Error analysis — WWC, Teaching Strategies for Improving Algebra Knowledge. https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/wwc_algebra_summary_072115.pdf
+Knowledge tracing — Corbett and Anderson (1994). https://doi.org/10.1007/BF01099821</textarea><pre></pre>
+<a href="https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html">Presidential SI Challenge · Requirements and Deliverables</a></article>
+<p class="print" id="draft">Draft · Missing sections</p>
+<script>
+const fields=[...document.querySelectorAll('textarea')],checks=[...document.querySelectorAll('input')]
+function sync(){
+ let words=0
+ fields.forEach(field=>{field.nextElementSibling.textContent=field.value;if(field.classList.contains('story'))words+=(field.value.match(/\S+/g)||[]).length})
+ document.querySelector('#count').textContent=words+' words'
+ document.querySelector('#draft').classList.toggle('unused',fields.every(f=>f.value.trim()))
+}
+document.addEventListener('input',sync);sync()
+document.querySelector('#export').onclick=()=>{sync();window.print()}
+document.querySelector('#save').onclick=()=>{
+ const copy=document.documentElement.cloneNode(true)
+ copy.querySelectorAll('textarea').forEach((field,i)=>field.textContent=fields[i].value)
+ copy.querySelectorAll('input').forEach(c=>c.removeAttribute('checked'))
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));a.download='MisconceptionAI-team-draft.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+</script></body></html>
