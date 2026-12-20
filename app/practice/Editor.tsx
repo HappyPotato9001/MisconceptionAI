@@ -2,39 +2,16 @@
 import { useLanguage } from "../locale";
 import { useRef, useState } from "react";
 import { MathLine } from "../shared";
+import { previewMath } from "../../lib/expression";
 import { NotebookPen } from "lucide-react";
 const buttons = [
   ["a⁄b", "Fraction", "()/()"],
   ["x²", "Square", "^2"],
   ["xⁿ", "Power", "^()"],
   ["√", "Square root", "√()"],
-  ["±", "Plus or minus", "±"],
-  ["≤", "Less than or equal", "≤"],
-  ["≥", "Greater than or equal", "≥"],
-  ["≠", "Not equal", "≠"],
   ["π", "Pi", "π"],
   ["( )", "Parentheses", "()"],
 ];
-export function preview(s: string) {
-  let text = s
-    .replaceAll("*", "\\times ")
-    .replaceAll("π", "\\pi ")
-    .replaceAll("≤", "\\le ")
-    .replaceAll("≥", "\\ge ")
-    .replaceAll("≠", "\\ne ")
-    .replaceAll("±", "\\pm ");
-  for (let i = 0; i < 5; i++) {
-    const before = text;
-    text = text
-      .replace(/\(([^()]*)\)\/\(([^()]*)\)/g, "\\frac{$1}{$2}")
-      .replace(/√\(([^()]*)\)/g, "\\sqrt{$1}")
-      .replace(/\^\(([^()]*)\)/g, "^{$1}");
-    if (before === text) break;
-  }
-  return text
-    .replace(/(\d+)\/(\d+)/g, "\\frac{$1}{$2}")
-    .replace(/\^(\d+)/g, "^{$1}");
-}
 export default function Editor({
   busy,
   index,
@@ -79,6 +56,7 @@ export default function Editor({
       i === 3
         ? l("Your answer", "Tu respuesta")
         : l("Step ", "Paso ") + (i + 1);
+    const preview = previewMath(lines[i]);
     return (
       <div key={i} className={index === i ? "flagged" : ""}>
         <input
@@ -94,7 +72,7 @@ export default function Editor({
           autoComplete="off"
           onChange={(e) => edit(i, e.target.value)}
         />
-        {lines[i] && <MathLine s={preview(lines[i])} />}
+        {preview && <MathLine s={preview} />}
       </div>
     );
   }
@@ -133,10 +111,6 @@ export default function Editor({
                       "Cuadrado",
                       "Potencia",
                       "Raíz cuadrada",
-                      "Más o menos",
-                      "Menor o igual",
-                      "Mayor o igual",
-                      "Distinto",
                       "Pi",
                       "Paréntesis",
                     ][i]
@@ -149,10 +123,6 @@ export default function Editor({
                       "Cuadrado",
                       "Potencia",
                       "Raíz cuadrada",
-                      "Más o menos",
-                      "Menor o igual",
-                      "Mayor o igual",
-                      "Distinto",
                       "Pi",
                       "Paréntesis",
                     ][i]

@@ -1,4 +1,5 @@
 "use client";
+import { previewMath } from "../lib/expression";
 import { useLanguage } from "./locale";
 import { tourEvent } from "../lib/tourEvent";
 import { read, save } from "../lib/device";
@@ -26,6 +27,11 @@ import { prepare } from "../lib/image";
 import { MathLine, useApi } from "./shared";
 import { Whiteboard } from "./Whiteboard";
 import { Paper } from "./art";
+function StudentMath({ value }: { value: string }) {
+  const preview = previewMath(value);
+  return preview ? <MathLine s={preview} /> : <span>{value}</span>;
+}
+
 export default function Home() {
   const { es, l, tr } = useLanguage();
   const { demo, judge, run, busy, notice, warn } = useApi(),
@@ -567,7 +573,7 @@ export default function Home() {
                         }
                       />
                     )}
-                    <MathLine s={fixed && idx === i ? fix : s} />
+                    <StudentMath value={fixed && idx === i ? fix : s} />
                   </div>
                   {!result && work.length > 1 ? (
                     <button
@@ -640,9 +646,9 @@ export default function Home() {
                     {idx + 1}
                   </strong>
                   <div className="actions my-2 flex-wrap">
-                    <MathLine s={work[idx]} />
+                    <StudentMath value={work[idx]} />
                     <ArrowRight />
-                    <MathLine s={fix} />
+                    <StudentMath value={fix} />
                   </div>
                   <p>
                     {l(

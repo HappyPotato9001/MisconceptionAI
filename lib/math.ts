@@ -1,3 +1,5 @@
+import { equationSignature, equalRational, parseExpression, MathInputError } from "./expression";
+export { numeric } from "./expression";
 import { more } from "./more";
 import { tier } from "./bkt";
 export const clean = (s: string) =>
@@ -8,91 +10,19 @@ export const clean = (s: string) =>
     .replace(/÷|\\div/g, "/")
     .replace(/\\(?:d?frac){([^{}]+)}{([^{}]+)}/g, "(($1)/($2))")
     .replace(/(\d|\)|x)(?=x|\()/g, "$1*");
-function value(raw: string, x: number) {
-  let s = clean(raw),
-    i = 0;
-  function atom(): number {
-    if (s[i] === "-") {
-      i++;
-      return -power();
-    }
-    if (s.startsWith("√", i)) {
-      i++;
-      return Math.sqrt(atom());
-    }
-    if (s[i] === "π") {
-      i++;
-      return Math.PI;
-    }
-    if (s[i] === "(") {
-      i++;
-      let n = sum();
-      if (s[i++] !== ")") throw Error();
-      return n;
-    }
-    if (s[i] === "x") {
-      i++;
-      return x;
-    }
-    const m = s.slice(i).match(/^\d+(?:\.\d+)?/);
-    if (!m) throw Error();
-    i += m[0].length;
-    return +m[0];
-  }
-  function power(): number {
-    const base = atom();
-    if (s[i] !== "^") return base;
-    i++;
-    return base ** power();
-  }
-  function product() {
-    let n = power();
-    while (s[i] === "*" || s[i] === "/") {
-      let op = s[i++];
-      n = op === "*" ? n * power() : n / power();
-    }
-    return n;
-  }
-  function sum() {
-    let n = product();
-    while (s[i] === "+" || s[i] === "-") {
-      let op = s[i++];
-      n += op === "+" ? product() : -product();
-    }
-    return n;
-  }
-  const n = sum();
-  if (i !== s.length || !Number.isFinite(n)) throw Error();
-  return n;
-}
 export const close = (a: number, b: number) => Math.abs(a - b) < 1e-8;
 export function signature(line: string) {
-  let [a, b, ...rest] = line.split("=");
-  if (rest.length || b === "" || /\/[^(]*x|\/\(.*x/.test(clean(line)))
-    throw Error();
-  const f = (x: number) => value(a, x) - (b ? value(b, x) : 0);
-  let c = f(0),
-    m = f(1) - c;
-  if (!close(f(2), c + 2 * m) || !close(f(-3), c - 3 * m)) throw Error();
-  if (b) {
-    if (!m) return [2, c];
-    return [1, -c / m];
-  }
-  return [0, c, m];
+  const sides = line.split("=");
+  if (sides.length > 2) throw new MathInputError();
+  return equationSignature(parseExpression(sides[0]), sides.length === 2 ? parseExpression(sides[1]) : undefined);
 }
 export function equivalent(a: string, b: string) {
-  let l = signature(a),
-    r = signature(b);
-  return l.length === r.length && l.every((n, i) => close(n, r[i]));
-}
-export function numeric(raw: string) {
-  const s = raw
-    .trim()
-    .replace(/^x\s*=|^=/, "")
-    .replace(/(\d|\))(?=[π√])/g, "$1*")
-    .replace(/(^|[^\d])\./g, "$10.");
-  if (s.includes("x") || /\d\s+\d/.test(s)) throw Error();
-  return value(s, 0);
+  const left = signature(a), right = signature(b);
+  if (left.kind !== right.kind) return false;
+  if (left.kind === "solution" && right.kind === "solution") return equalRational(left.root, right.root);
+  if (left.kind === "expression" && right.kind === "expression")
+    return equalRational(left.constant, right.constant) && equalRational(left.coefficient, right.coefficient);
+  return true;
 }
 export function parameters(p: number, n: number) {
   const t = tier(p);

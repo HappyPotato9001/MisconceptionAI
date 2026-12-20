@@ -1,7 +1,7 @@
 import { classify } from "./classifier";
 import { z } from "zod";
-import { clean, signature } from "./math";
-import { stepReader } from "./steps";
+import { MathInputError } from "./expression";
+import { stepReader, verifyCorrection } from "./steps";
 import { skills } from "./taxonomy";
 const unit = z.number().min(0).max(1);
 const lines = z
@@ -41,32 +41,17 @@ export class DemoProvider {
           const { skill, match } = classify(before, current);
           return { index: i, skill, match, ...guard(skill) };
         }
-      } catch {
-        throw Error(
+      } catch (error) {
+        throw new MathInputError(
           "Demo supports arithmetic and linear equations with one variable. Check notation on line " +
-            (i + 1) +
-            ".",
+            (i + 1) + ". " + (error instanceof MathInputError ? error.message : ""),
         );
       }
     }
     return { index: -1, skill: 16, ...guard(16) };
   }
   async verify(work: string[], fix: string) {
-    try {
-      const read = stepReader();
-      const prefix = work.slice(0, -1);
-      for (const line of prefix) if (!read(line).valid) return false;
-      const repaired = read(fix);
-      if (!repaired.valid || clean(fix) === clean(work.at(-1)!)) return false;
-      if (!prefix.length)
-        return (
-          signature(repaired.line)[0] === 2 &&
-          clean(fix.split("=")[0]) === clean(work[0].split("=")[0])
-        );
-      return repaired.current !== repaired.before;
-    } catch {
-      return false;
-    }
+    return verifyCorrection(work, fix);
   }
 }
 class RemoteProvider extends DemoProvider {
@@ -137,22 +122,7 @@ class RemoteProvider extends DemoProvider {
     );
   }
   async inspect(work: string[]) {
-    const { index } = z
-      .object({
-        index: z
-          .number()
-          .int()
-          .min(-1)
-          .max(work.length - 1),
-      })
-      .strict()
-      .parse(
-        await this.call(
-          process.env.TUTOR_MODEL,
-          "Verify each line sequentially including arithmetic in the first. Stop at first mistake. Return {index} zero based or -1 if all valid.",
-          work,
-        ),
-      );
+    const { index } = await super.inspect(work);
     if (index < 0) return { index, skill: 16, ...guard(16) };
     const { skill } = z
       .object({ skill: skillId })
@@ -176,18 +146,7 @@ class RemoteProvider extends DemoProvider {
       );
     return { index, skill, ...guard(skill, tone) };
   }
-  async verify(work: string[], fix: string) {
-    return z
-      .object({ valid: z.boolean() })
-      .strict()
-      .parse(
-        await this.call(
-          process.env.TUTOR_MODEL,
-          "Does fix replace the last incorrect line with valid mathematical progress from its predecessor, preserving the original problem? Return {valid}.",
-          { work, fix },
-        ),
-      ).valid;
-  }
+
 }
 export const provider = process.env.AI_API_KEY
   ? new RemoteProvider()
