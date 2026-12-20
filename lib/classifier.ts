@@ -84,6 +84,10 @@ export function classify(before: string, after: string) {
   const uncertain =
     evidence.length > 1 ||
     incompatible ||
+    // An unexplained change to both sides needs a question about the operation.
+    // Surface resemblance alone is weak evidence for an equation diagnosis.
+    before.includes("=") ||
+    after.includes("=") ||
     best.similarity < 0.48 ||
     best.similarity - second.similarity < 0.1;
   return {

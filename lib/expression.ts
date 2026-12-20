@@ -337,16 +337,24 @@ export function previewMath(source: string): string | null {
 }
 
 export function progressKey(e: Expr): string {
+  if (e.kind === "number") {
+    const value = decimal(e.text);
+    return value.d === 1n ? String(value.n) : String(value.n) + "/" + value.d;
+  }
   if (e.kind !== "binary") return latex(e);
   const left = progressKey(e.left),
     right = progressKey(e.right);
+  function constantIs(node: Expr, target: Rational) {
+    const value = affine(node);
+    return value.coefficient.n === 0n && equalRational(value.constant, target);
+  }
   if (e.op === "+" || e.op === "-") {
-    if (right === "0") return left;
-    if (e.op === "+" && left === "0") return right;
+    if (constantIs(e.right, zero)) return left;
+    if (e.op === "+" && constantIs(e.left, zero)) return right;
   }
   if (e.op === "*" || e.op === "/" || e.op === "^") {
-    if (right === "1") return left;
-    if (e.op === "*" && left === "1") return right;
+    if (constantIs(e.right, one)) return left;
+    if (e.op === "*" && constantIs(e.left, one)) return right;
   }
   const terms =
     e.op === "+" || e.op === "*" ? [left, right].sort() : [left, right];
