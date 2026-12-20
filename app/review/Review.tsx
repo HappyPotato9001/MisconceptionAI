@@ -99,8 +99,8 @@ export default function Review({
         ))}
         <p>
           {l(
-            "These six selected development cases include two deferrals and one valid control. This is a rehearsal for human review. It measures neither student progress nor independent model accuracy.",
-            "Estos seis casos seleccionados incluyen dos abstenciones y un control válido. Es un ensayo de revisión humana. No mide el progreso ni la precisión independiente del modelo.",
+            "These six development cases let you practice reviewing a diagnosis. The answers come from synthetic examples.",
+            "Estos seis casos de desarrollo te permiten practicar la revisión de un diagnóstico. Las respuestas provienen de ejemplos sintéticos.",
           )}
         </p>
         <div className="actions mt-5">

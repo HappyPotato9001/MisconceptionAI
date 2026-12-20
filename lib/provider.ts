@@ -39,12 +39,20 @@ export class DemoProvider {
         const { valid, before, current } = read(work[i]);
         if (!valid) {
           const { skill, match } = classify(before, current);
-          return { index: i, skill, match, uncertain: match.uncertain, ...guard(skill) };
+          return {
+            index: i,
+            skill,
+            match,
+            uncertain: match.uncertain,
+            ...guard(skill),
+          };
         }
       } catch (error) {
         throw new MathInputError(
           "Demo supports arithmetic and linear equations with one variable. Check notation on line " +
-            (i + 1) + ". " + (error instanceof MathInputError ? error.message : ""),
+            (i + 1) +
+            ". " +
+            (error instanceof MathInputError ? error.message : ""),
         );
       }
     }
@@ -124,11 +132,19 @@ class RemoteProvider extends DemoProvider {
   async inspect(work: string[]) {
     const local = await super.inspect(work);
     if (local.index < 0 || local.uncertain) return local;
-    const { skill } = z.object({ skill: skillId.nullable() }).strict().parse(
-      await this.call(process.env.CLASSIFIER_MODEL,
-        "Classify the verified wrong transition. Return {skill} zero based, or null when the cause is ambiguous.",
-        { work: work.slice(0, local.index + 1), labels: skills.map((s) => s[0]) }),
-    );
+    const { skill } = z
+      .object({ skill: skillId.nullable() })
+      .strict()
+      .parse(
+        await this.call(
+          process.env.CLASSIFIER_MODEL,
+          "Classify the verified wrong transition. Return {skill} zero based, or null when the cause is ambiguous.",
+          {
+            work: work.slice(0, local.index + 1),
+            labels: skills.map((s) => s[0]),
+          },
+        ),
+      );
     if (skill === local.skill) return local;
     return { index: local.index, skill: 16, uncertain: true, ...guard(16) };
   }

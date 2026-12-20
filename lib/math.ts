@@ -1,4 +1,9 @@
-import { equationSignature, equalRational, parseExpression, MathInputError } from "./expression";
+import {
+  equationSignature,
+  equalRational,
+  parseExpression,
+  MathInputError,
+} from "./expression";
 export { numeric } from "./expression";
 import { more } from "./more";
 import { tier } from "./bkt";
@@ -14,14 +19,22 @@ export const close = (a: number, b: number) => Math.abs(a - b) < 1e-8;
 export function signature(line: string) {
   const sides = line.split("=");
   if (sides.length > 2) throw new MathInputError();
-  return equationSignature(parseExpression(sides[0]), sides.length === 2 ? parseExpression(sides[1]) : undefined);
+  return equationSignature(
+    parseExpression(sides[0]),
+    sides.length === 2 ? parseExpression(sides[1]) : undefined,
+  );
 }
 export function equivalent(a: string, b: string) {
-  const left = signature(a), right = signature(b);
+  const left = signature(a),
+    right = signature(b);
   if (left.kind !== right.kind) return false;
-  if (left.kind === "solution" && right.kind === "solution") return equalRational(left.root, right.root);
+  if (left.kind === "solution" && right.kind === "solution")
+    return equalRational(left.root, right.root);
   if (left.kind === "expression" && right.kind === "expression")
-    return equalRational(left.constant, right.constant) && equalRational(left.coefficient, right.coefficient);
+    return (
+      equalRational(left.constant, right.constant) &&
+      equalRational(left.coefficient, right.coefficient)
+    );
   return true;
 }
 export function parameters(p: number, n: number) {
