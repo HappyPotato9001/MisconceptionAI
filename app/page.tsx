@@ -2,7 +2,7 @@
 import { previewMath } from "../lib/expression";
 import { useLanguage } from "./locale";
 import { tourEvent } from "../lib/tourEvent";
-import { read, save } from "../lib/device";
+import { progressKey, read, save } from "../lib/device";
 import { update } from "../lib/bkt";
 import { Tour, Explain, type Extracted } from "./Tour";
 import { useState, useRef, useEffect } from "react";
@@ -34,17 +34,23 @@ function StudentMath({ value }: { value: string }) {
 
 export default function Home() {
   const { es, l, tr } = useLanguage();
-  const { demo, judge, run, busy, notice, warn } = useApi(),
+  const { demo, judge, run, busy, notice, warn, scope } = useApi(),
     file = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null),
-    video = useRef<HTMLVideoElement>(null);
+    video = useRef<HTMLVideoElement>(null),
+    media = useRef<MediaStream | null>(null),
+    captureGeneration = useRef(0);
   const [drawing, draw] = useState(false),
     [image, pic] = useState(""),
     [sample, pick] = useState(-1),
     [work, set] = useState<string[]>([]),
     [drag, hover] = useState(false),
     [result, show] = useState<{
-      match?: { similarity: number; uncertain: boolean; source?: "operation" | "similarity" };
+      match?: {
+        similarity: number;
+        uncertain: boolean;
+        source?: "operation" | "similarity";
+      };
       uncertain: boolean;
       taxonomyId: string;
       passed: boolean;
@@ -67,12 +73,25 @@ export default function Home() {
       set(samples[0].slice(2));
     }
   }, [judge]);
+  useEffect(() => {
+    function release() {
+      captureGeneration.current++;
+      media.current?.getTracks().forEach((track) => track.stop());
+      media.current = null;
+    }
+    window.addEventListener("pagehide", release);
+    return () => {
+      window.removeEventListener("pagehide", release);
+      release();
+    };
+  }, []);
   const practice =
     "/practice?skill=" +
-    (result?.uncertain ? "" : result?.skill ?? 0) +
+    (result?.uncertain ? "" : (result?.skill ?? 0)) +
     (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
   async function load(f?: File, rotate = false) {
     if (!f || busy) return;
+    stop();
     try {
       const url = await prepare(f, rotate);
       pic(url);
@@ -94,18 +113,27 @@ export default function Home() {
   async function capture() {
     if (matchMedia("(pointer:coarse)").matches || !navigator.mediaDevices)
       return camera.current?.click();
+    stop();
+    const generation = captureGeneration.current;
     try {
-      const media = await navigator.mediaDevices.getUserMedia({ video: true });
+      const next = await navigator.mediaDevices.getUserMedia({ video: true });
+      if (generation !== captureGeneration.current || !video.current) {
+        next.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      media.current = next;
+      video.current.srcObject = next;
       stream(true);
-      video.current!.srcObject = media;
     } catch {
-      warn("Camera unavailable. Allow camera access or upload a photo.");
+      if (generation === captureGeneration.current)
+        warn("Camera unavailable. Allow camera access or upload a photo.");
     }
   }
   function stop() {
-    (video.current!.srcObject as MediaStream)
-      ?.getTracks()
-      .forEach((t) => t.stop());
+    captureGeneration.current++;
+    media.current?.getTracks().forEach((track) => track.stop());
+    media.current = null;
+    if (video.current) video.current.srcObject = null;
     stream(false);
   }
   const idx = result?.index ?? -2;
@@ -167,7 +195,8 @@ export default function Home() {
               disabled={busy || !work.length || work.some((v) => !v.trim())}
               onClick={() =>
                 run("diagnose", { work }, (r) => {
-                  if (judge) tourEvent(r.index < 0 || r.uncertain ? -1 : r.skill);
+                  if (judge)
+                    tourEvent(r.index < 0 || r.uncertain ? -1 : r.skill);
                   show(r);
                 })
               }
@@ -258,14 +287,27 @@ export default function Home() {
               }}
             >
               <div className="tabs">
-                <button aria-pressed={!drawing} onClick={() => draw(false)}>
+                <button
+                  aria-pressed={!drawing}
+                  onClick={() => {
+                    stop();
+                    draw(false);
+                  }}
+                >
                   {l("Image upload", "Subir imagen")}
                 </button>
-                <button aria-pressed={drawing} onClick={() => draw(true)}>
+                <button
+                  aria-pressed={drawing}
+                  onClick={() => {
+                    stop();
+                    draw(true);
+                  }}
+                >
                   {l("Draw / Whiteboard", "Pizarra")}
                 </button>
                 <button
                   onClick={() => {
+                    stop();
                     set(["", ""]);
                     pick(-1);
                     warn("");
@@ -332,6 +374,7 @@ export default function Home() {
                       : name
                   }
                   onClick={() => {
+                    stop();
                     pick(i);
                     set([first, ...rest]);
                     warn("");
@@ -435,6 +478,7 @@ export default function Home() {
                   key={name}
                   aria-pressed={sample === i}
                   onClick={() => {
+                    stop();
                     pick(i);
                     set(lines);
                     warn("");
@@ -609,7 +653,8 @@ export default function Home() {
                     disabled={busy || work.some((l) => !l.trim())}
                     onClick={() =>
                       run("diagnose", { work }, (r) => {
-                        if (judge) tourEvent(r.index < 0 || r.uncertain ? -1 : r.skill);
+                        if (judge)
+                          tourEvent(r.index < 0 || r.uncertain ? -1 : r.skill);
                         show(r);
                       })
                     }
@@ -667,7 +712,9 @@ export default function Home() {
                 <>
                   <b className="text-amber-700">
                     {l("Step", "Paso")} {idx + 1} ·{" "}
-                    {result.uncertain ? l("Cause uncertain", "Causa incierta") : tr(skills[result.skill][0])}
+                    {result.uncertain
+                      ? l("Cause uncertain", "Causa incierta")
+                      : tr(skills[result.skill][0])}
                   </b>
                   {result.uncertain && (
                     <p>
@@ -678,13 +725,28 @@ export default function Home() {
                     </p>
                   )}
                   <h2 className="my-4">{tr(result.question)}</h2>
-{result.uncertain && (
-  <details className="mb-4">
-    <summary>{l("Help narrow down the cause", "Ayuda a identificar la causa")}</summary>
-    <p>{l("Which operation did you intend to perform? Write it on its own, then check what it changes in the previous line.", "¿Qué operación querías hacer? Escríbela por separado y comprueba qué cambia en la línea anterior.")}</p>
-    <p>{l("Does the same rule work with simpler numbers? Try that before revising this step.", "¿Funciona la misma regla con números más sencillos? Pruébala antes de corregir este paso.")}</p>
-  </details>
-)}
+                  {result.uncertain && (
+                    <details className="mb-4">
+                      <summary>
+                        {l(
+                          "Help narrow down the cause",
+                          "Ayuda a identificar la causa",
+                        )}
+                      </summary>
+                      <p>
+                        {l(
+                          "Which operation did you intend to perform? Write it on its own, then check what it changes in the previous line.",
+                          "¿Qué operación querías hacer? Escríbela por separado y comprueba qué cambia en la línea anterior.",
+                        )}
+                      </p>
+                      <p>
+                        {l(
+                          "Does the same rule work with simpler numbers? Try that before revising this step.",
+                          "¿Funciona la misma regla con números más sencillos? Pruébala antes de corregir este paso.",
+                        )}
+                      </p>
+                    </details>
+                  )}
                   {result.hints.slice(0, level).map((h: string, i: number) => (
                     <p key={i}>
                       {
@@ -720,10 +782,13 @@ export default function Home() {
                       { work: work.slice(0, idx + 1), id: result.id, fix },
                       (r) => {
                         success(r.valid);
-                        if (judge && r.valid && !result.uncertain) tourEvent(result.skill, true);
+                        if (judge && r.valid && !result.uncertain)
+                          tourEvent(result.skill, true);
                         if (!change && !result.uncertain) {
                           const start = Number(
-                            read("mastery" + result.skill) ?? 0.2,
+                            read(
+                              progressKey(scope, "mastery" + result.skill),
+                            ) ?? 0.2,
                           );
                           const prior =
                               judge || !(start >= 0 && start <= 1)
@@ -732,7 +797,10 @@ export default function Home() {
                             after = update(prior, r.valid);
                           score({ prior, after, ok: r.valid });
                           if (!judge)
-                            save("mastery" + result.skill, String(after));
+                            save(
+                              progressKey(scope, "mastery" + result.skill),
+                              String(after),
+                            );
                         }
                       },
                     );
@@ -766,6 +834,7 @@ export default function Home() {
                 judge={judge}
                 taxonomyId={result.taxonomyId}
                 uncertain={result.uncertain}
+                scope={scope}
                 passed={result.passed}
                 change={change}
               />

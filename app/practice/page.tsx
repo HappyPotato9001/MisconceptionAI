@@ -12,7 +12,15 @@ import {
 } from "lucide-react";
 import { practiceSkills as skills, topics } from "../../lib/catalog";
 import { level } from "../../lib/bkt";
-import { read, save } from "../../lib/device";
+import {
+  progressKey,
+  read,
+  readDraft,
+  save,
+  saveDraft,
+} from "../../lib/device";
+import { responses } from "../../lib/responses";
+import { z } from "zod";
 import type { Task, Attempt } from "../../lib/practice";
 import { MathLine, useApi, isJudge } from "../shared";
 import { Tour, Bkt } from "../Tour";
@@ -22,20 +30,32 @@ const delta = (v: number) =>
   (v >= 0 ? "+" : "−") + Math.abs(100 * v).toFixed(1) + "%";
 type Session = { attempts: number; completed: number; gain: number };
 const empty: Session = { attempts: 0, completed: 0, gain: 0 };
-function stored() {
+function stored(scope: string) {
   return skills.map((_, i) => {
-    const p = Number(read("mastery" + i) ?? 0.2);
+    const p = Number(read(progressKey(scope, "mastery" + i)) ?? 0.2);
     return p >= 0 && p <= 1 ? p : 0.2;
   });
 }
 const tiers = ["scaffolded", "standard", "challenge", "mastered"];
+const savedTask = z.object({
+  skill: z
+    .int()
+    .min(0)
+    .max(skills.length - 1),
+  task: responses["practice/generate"].extend({
+    start: z.number().min(0).max(1),
+  }),
+  misses: z.int().min(0).max(100),
+});
 export default function Practice() {
   const { es, l, tr } = useLanguage();
   const tierName = (name: string) =>
     es
       ? ["Con apoyo", "Estándar", "Reto", "Dominado"][tiers.indexOf(name)]
       : name;
-  const { run, busy, notice, demo, judge } = useApi();
+  const { run, busy, notice, demo, judge, ready, scope } = useApi();
+  const taskKey = progressKey(scope, "practice-task");
+  const draftKey = progressKey(scope, "practice-input");
   const [topic, filter] = useState(-1);
   const [values, master] = useState(skills.map(() => 0.2)),
     [skill, set] = useState(0),
@@ -132,6 +152,10 @@ export default function Practice() {
   };
   function next(s: number, all = values) {
     const start = all[s];
+    if (!isJudge()) {
+      saveDraft(taskKey, null);
+      saveDraft(draftKey, null);
+    }
     if (summary) {
       track(empty);
       finish(false);
@@ -149,21 +173,39 @@ export default function Practice() {
         p: start,
         ...(s === skill && task ? { previous: task.latex } : {}),
       },
-      (r: Omit<Task, "start">) => ask({ ...r, start }),
+      (r: Omit<Task, "start">) => {
+        const nextTask = { ...r, start };
+        ask(nextTask);
+        if (!isJudge())
+          saveDraft(taskKey, { skill: s, task: nextTask, misses: 0 });
+      },
     );
   }
   useEffect(() => {
-    const all = isJudge() ? skills.map(() => 0.2) : stored();
+    if (!ready) return;
+    const all = isJudge() ? skills.map(() => 0.2) : stored(scope);
     master(all);
-    const i = Number(new URLSearchParams(location.search).get("skill"));
+    const selected = new URLSearchParams(location.search).get("skill");
+    const i = Number(selected);
     const prior = Number(
       new URLSearchParams(location.search).get("prior") ?? 0.2,
     );
     if (isJudge() && skills[i] && prior >= 0 && prior <= 1) all[i] = prior;
-    next(Number.isInteger(i) && skills[i] ? i : 0, all);
+    const saved = !isJudge() && savedTask.safeParse(readDraft(taskKey));
+    if (
+      saved &&
+      saved.success &&
+      (selected === null || saved.data.skill === i)
+    ) {
+      set(saved.data.skill);
+      ask(saved.data.task);
+      miss(saved.data.misses);
+    } else next(Number.isInteger(i) && skills[i] ? i : 0, all);
     try {
       if (isJudge()) return;
-      const ongoing = JSON.parse(read("activeSession") || "null");
+      const ongoing = JSON.parse(
+        read(progressKey(scope, "activeSession")) || "null",
+      );
       if (
         ongoing &&
         Number.isInteger(ongoing.completed) &&
@@ -174,7 +216,9 @@ export default function Practice() {
         Number.isFinite(ongoing.gain)
       )
         track(ongoing);
-      const h = JSON.parse(read("practiceSessions") || "[]");
+      const h = JSON.parse(
+        read(progressKey(scope, "practiceSessions")) || "[]",
+      );
       if (Array.isArray(h))
         archive(
           h.filter(
@@ -186,9 +230,9 @@ export default function Practice() {
           ),
         );
     } catch {}
-  }, []);
+  }, [ready, scope]);
   function submit(answer: string, steps: string[]) {
-    if (!task) return;
+    if (!task || busy) return;
     run(
       "practice/submit",
       { skill, p, n: task.n, start: task.start, answer, steps, misses },
@@ -197,7 +241,8 @@ export default function Practice() {
         diff(r.p - p);
         show(r);
         reveal(false);
-        if (!judge && !save("mastery" + skill, String(r.p))) temporary(true);
+        if (!judge && !save(progressKey(scope, "mastery" + skill), String(r.p)))
+          temporary(true);
         if (!r.ok) miss(misses + 1);
         const updated = {
           attempts: session.attempts + 1,
@@ -205,13 +250,30 @@ export default function Practice() {
           gain: session.gain + r.p - p,
         };
         track(updated);
-        if (!judge) save("activeSession", JSON.stringify(updated));
+        if (!judge) {
+          save(progressKey(scope, "activeSession"), JSON.stringify(updated));
+          if (r.ok) {
+            saveDraft(taskKey, null);
+            saveDraft(draftKey, null);
+          } else
+            saveDraft(taskKey, {
+              skill,
+              task,
+              misses: Math.min(100, misses + 1),
+            });
+        }
         if (updated.completed >= 5 || (p < 0.85 && r.p >= 0.85)) {
           finish(true);
           const recent = [updated, ...history].slice(0, 20);
           archive(recent);
-          if (!judge) save("activeSession", "null");
-          if (!judge && !save("practiceSessions", JSON.stringify(recent)))
+          if (!judge) save(progressKey(scope, "activeSession"), "null");
+          if (
+            !judge &&
+            !save(
+              progressKey(scope, "practiceSessions"),
+              JSON.stringify(recent),
+            )
+          )
             temporary(true);
         }
       },
@@ -481,7 +543,8 @@ export default function Practice() {
                 ) : (
                   <>
                     <Editor
-                      key={task.n}
+                      key={scope + "/" + skill + "/" + task.n}
+                      draftKey={judge ? undefined : draftKey}
                       busy={busy}
                       index={result?.index ?? -1}
                       submit={submit}

@@ -3,6 +3,8 @@ import { useLanguage } from "../locale";
 import { useRef, useState } from "react";
 import { MathLine } from "../shared";
 import { previewMath } from "../../lib/expression";
+import { readDraft, saveDraft } from "../../lib/device";
+import { z } from "zod";
 import { NotebookPen } from "lucide-react";
 const buttons = [
   ["a⁄b", "Fraction", "()/()"],
@@ -12,24 +14,39 @@ const buttons = [
   ["π", "Pi", "π"],
   ["( )", "Parentheses", "()"],
 ];
+const draft = z.object({
+  lines: z.array(z.string().max(200)).length(4),
+  pad: z.boolean(),
+});
 export default function Editor({
   busy,
   index,
   submit,
   demo,
+  draftKey,
 }: {
   busy: boolean;
   index: number;
   submit: (answer: string, steps: string[]) => void;
   demo: boolean;
+  draftKey?: string;
 }) {
   const { es, l, tr } = useLanguage();
-  const [lines, set] = useState(["", "", "", ""]),
-    [pad, toggle] = useState(false);
+  const [entry, set] = useState(() => {
+    const saved = draftKey && draft.safeParse(readDraft(draftKey));
+    return saved && saved.success
+      ? saved.data
+      : { lines: ["", "", "", ""], pad: false };
+  });
+  const { lines, pad } = entry;
   const refs = useRef<(HTMLInputElement | null)[]>([]),
     active = useRef(3);
   function edit(i: number, s: string) {
-    set((prev) => prev.map((l, j) => (i === j ? s : l)));
+    remember({ ...entry, lines: lines.map((line, j) => (i === j ? s : line)) });
+  }
+  function remember(next: typeof entry) {
+    set(next);
+    if (draftKey) saveDraft(draftKey, next);
   }
   function insert(token: string) {
     const i = pad ? active.current : 3,
@@ -92,7 +109,7 @@ export default function Editor({
             aria-pressed={pad}
             onClick={() => {
               active.current = pad ? 3 : 0;
-              toggle(!pad);
+              remember({ ...entry, pad: !pad });
             }}
           >
             <NotebookPen />

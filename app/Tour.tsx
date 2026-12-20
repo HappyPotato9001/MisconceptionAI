@@ -5,7 +5,7 @@ import { X, ShieldCheck } from "lucide-react";
 import { useLanguage } from "./locale";
 import { MathLine } from "./MathRenderer";
 import { update } from "../lib/bkt";
-import { read } from "../lib/device";
+import { progressKey, read } from "../lib/device";
 import { samples, skills } from "../lib/taxonomy";
 export function Tour({
   step,
@@ -137,9 +137,14 @@ export function Explain({
   taxonomyId,
   passed,
   uncertain,
+  scope,
   change,
 }: {
-  match?: { similarity: number; uncertain: boolean; source?: "operation" | "similarity" };
+  match?: {
+    similarity: number;
+    uncertain: boolean;
+    source?: "operation" | "similarity";
+  };
   sample: number;
   work: string[];
   scan: Extracted[];
@@ -150,10 +155,11 @@ export function Explain({
   taxonomyId: string;
   passed: boolean;
   uncertain: boolean;
+  scope: string;
   change?: { prior: number; after: number; ok: boolean };
 }) {
   const { l, tr } = useLanguage();
-  const initial = Number(read("mastery" + skill) ?? 0.2);
+  const initial = Number(read(progressKey(scope, "mastery" + skill)) ?? 0.2);
   return (
     <details className="explain">
       <summary>
@@ -196,9 +202,20 @@ export function Explain({
             )}
           </p>
           <p>
-            {match.source === "operation" ? l("Matched a mathematical operation.", "Coincidió con una operación matemática.") : (
-              <>{l("Top similarity", "Similitud máxima")} · {match.similarity}/100.{" "}
-              {l("This score describes resemblance.", "Este puntaje describe el parecido.")}</>
+            {match.source === "operation" ? (
+              l(
+                "Matched a mathematical operation.",
+                "Coincidió con una operación matemática.",
+              )
+            ) : (
+              <>
+                {l("Top similarity", "Similitud máxima")} · {match.similarity}
+                /100.{" "}
+                {l(
+                  "This score describes resemblance.",
+                  "Este puntaje describe el parecido.",
+                )}
+              </>
             )}
           </p>
           <a href="/impact#evidence" target="_blank" rel="noreferrer">
@@ -229,7 +246,10 @@ export function Explain({
         </div>
       ))}
       <p>
-        {l("Taxonomy ID", "Código de clasificación")} <code>{uncertain ? l("Unclassified", "Sin clasificar") : taxonomyId}</code>
+        {l("Taxonomy ID", "Código de clasificación")}{" "}
+        <code>
+          {uncertain ? l("Unclassified", "Sin clasificar") : taxonomyId}
+        </code>
       </p>
       {passed && (
         <b className="safety">
@@ -246,14 +266,16 @@ export function Explain({
           "Se verificaron la pregunta y las tres pistas con las guías aprobadas.",
         )}
       </small>
-      {!uncertain && <Bkt
-        prior={
-          change?.prior ??
-          (judge || !(initial >= 0 && initial <= 1) ? 0.2 : initial)
-        }
-        after={change?.after}
-        ok={change?.ok}
-      />}
+      {!uncertain && (
+        <Bkt
+          prior={
+            change?.prior ??
+            (judge || !(initial >= 0 && initial <= 1) ? 0.2 : initial)
+          }
+          after={change?.after}
+          ok={change?.ok}
+        />
+      )}
     </details>
   );
 }
