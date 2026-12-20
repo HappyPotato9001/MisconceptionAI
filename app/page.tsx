@@ -3,7 +3,7 @@ import { useLanguage } from "./locale";
 import { tourEvent } from "../lib/tourEvent";
 import { read, save } from "../lib/device";
 import { update } from "../lib/bkt";
-import { Tour, Explain, type Extracted } from "./Tour";
+import { Tour, Explain } from "./Tour";
 import { useState, useRef, useEffect } from "react";
 import {
   Upload,
@@ -29,10 +29,12 @@ import { prepare } from "../lib/image";
 import { MathLine, useApi } from "./shared";
 import { Whiteboard } from "./Whiteboard";
 import Notebook from "./Notebook";
+import { ScanView, type Extracted } from "./ScanView";
+import { readImage } from "../lib/ink/read";
 import { Paper } from "./art";
 export default function Home() {
   const { es, l, tr } = useLanguage();
-  const { demo, judge, run, busy, notice, warn } = useApi(),
+  const { demo, judge, run, busy: requesting, notice, warn } = useApi(),
     file = useRef<HTMLInputElement>(null),
     camera = useRef<HTMLInputElement>(null),
     video = useRef<HTMLVideoElement>(null);
@@ -58,35 +60,76 @@ export default function Home() {
     [live, stream] = useState(false);
   const [scan, extracted] = useState<Extracted[]>([]),
     [change, score] = useState<{ prior: number; after: number; ok: boolean }>();
+  const [reading, processing] = useState(false),
+    [focus, highlight] = useState(0);
+  const busy = reading || requesting;
+  const cameraFeed = useRef<MediaStream | null>(null);
+  const firstLoad = useRef(false);
   useEffect(() => {
-    if (judge) {
+    if (judge && !firstLoad.current) {
+      firstLoad.current = true;
       tourEvent(-1);
-      pick(0);
-      set(samples[0].slice(2));
+      void chooseSample(0);
     }
   }, [judge]);
+  useEffect(
+    () => () => cameraFeed.current?.getTracks().forEach((t) => t.stop()),
+    [],
+  );
+  function applyLines(src: string, lines: Extracted[], index = -1) {
+    extracted(lines);
+    highlight(0);
+    pic(src);
+    pick(index);
+    set(
+      lines.length
+        ? lines.map((r) => r.latex)
+        : index >= 0
+          ? samples[index].slice(2)
+          : ["", ""],
+    );
+    warn("");
+    window.scrollTo(0, 0);
+  }
+  async function chooseSample(i: number) {
+    if (busy) return;
+    stop();
+    processing(true);
+    const src = "/ink-" + i + ".png";
+    try {
+      const lines = await readImage(src);
+      applyLines(src, lines, i);
+    } catch {
+      applyLines("", [], i);
+    } finally {
+      processing(false);
+    }
+  }
   const practice =
     "/practice?skill=" +
     (result?.skill ?? 0) +
     (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
   async function load(f?: File, rotate = false) {
     if (!f || busy) return;
+    processing(true);
+    stop();
     try {
       const url = await prepare(f, rotate);
-      pic(url);
-      warn("");
-      set(["", ""]);
-      if (!demo)
-        run("scan", { image: url }, (r) => {
-          extracted(r.lines);
-          set(
-            r.lines.length
-              ? r.lines.map((l: { latex: string }) => l.latex)
-              : ["", ""],
-          );
-        });
+      if (demo) {
+        applyLines(url, await readImage(url).catch(() => []));
+      } else {
+        applyLines(url, []);
+        await run("scan", { image: url }, (r) => applyLines(url, r.lines));
+      }
     } catch {
-      warn("Choose a JPG, PNG or WebP up to 10 MB.");
+      warn(
+        l(
+          "Choose a JPG, PNG or WebP up to 10 MB.",
+          "Elige un JPG, PNG o WebP de hasta 10 MB.",
+        ),
+      );
+    } finally {
+      processing(false);
     }
   }
   async function capture() {
@@ -94,6 +137,11 @@ export default function Home() {
       return camera.current?.click();
     try {
       const media = await navigator.mediaDevices.getUserMedia({ video: true });
+      if (!video.current) {
+        media.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      cameraFeed.current = media;
       stream(true);
       video.current!.srcObject = media;
     } catch {
@@ -101,12 +149,15 @@ export default function Home() {
     }
   }
   function stop() {
-    (video.current!.srcObject as MediaStream)
-      ?.getTracks()
-      .forEach((t) => t.stop());
+    cameraFeed.current?.getTracks().forEach((t) => t.stop());
+    cameraFeed.current = null;
+    if (video.current) video.current.srcObject = null;
     stream(false);
   }
   const idx = result?.index ?? -2;
+  const needsReview =
+    !work.length || work.some((s) => !s.trim() || s.includes("?"));
+
   function resume() {
     if (fixed) set(work.map((line, i) => (i === idx ? fix : line)));
     show(undefined);
@@ -162,7 +213,7 @@ export default function Home() {
           ) : (
             <button
               className="primary"
-              disabled={busy || !work.length || work.some((v) => !v.trim())}
+              disabled={busy || needsReview}
               onClick={() =>
                 run("diagnose", { work }, (r) => {
                   if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
@@ -210,6 +261,16 @@ export default function Home() {
         </button>
         <button onClick={stop}>{l("Cancel", "Cancelar")}</button>
       </div>
+      {reading && (
+        <div className="skeleton scanLoading" role="status">
+          {demo || sample >= 0
+            ? l(
+                "Looking for lines on this device…",
+                "Buscando líneas en este dispositivo…",
+              )
+            : l("Preparing image…", "Preparando imagen…")}
+        </div>
+      )}
       {!work.length ? (
         <>
           <div className="welcome">
@@ -235,7 +296,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="start">
+          <div className="start" inert={reading || live}>
             <section
               className={"drop mode-" + active + (drag ? " drag" : "")}
               onDragOver={(e) => {
@@ -281,8 +342,8 @@ export default function Home() {
               {active !== "type" && demo && (
                 <small className="referenceHint">
                   {l(
-                    "Demo mode · Use your image as a reference and type the steps yourself.",
-                    "Modo demo · Usa la imagen como referencia y escribe los pasos.",
+                    "On-device scan · Leave space between symbols and rows. Use digits, x, +, −, =, /, *, and parentheses on plain paper.",
+                    "Lectura local · Separa símbolos y líneas. Usa dígitos, x, +, −, =, /, *, y paréntesis en papel liso.",
                   )}
                 </small>
               )}
@@ -327,11 +388,11 @@ export default function Home() {
               <h2>{l("Try a sample", "Prueba un ejemplo")}</h2>
               <p>
                 {l(
-                  "Instant feedback. No upload needed.",
-                  "Respuesta inmediata sin subir imágenes.",
+                  "Run the reader on a synthetic image.",
+                  "Prueba el lector con una imagen sintética.",
                 )}
               </p>
-              {samples.map(([name, topic, first, ...rest], i) => (
+              {samples.map(([name, topic, first], i) => (
                 <button
                   className={"example tint" + i}
                   key={
@@ -343,11 +404,8 @@ export default function Home() {
                         ][i]
                       : name
                   }
-                  onClick={() => {
-                    pick(i);
-                    set([first, ...rest]);
-                    warn("");
-                  }}
+                  onClick={() => chooseSample(i)}
+                  disabled={busy}
                 >
                   <span className="paper">{first}</span>
                   <span>
@@ -471,16 +529,12 @@ export default function Home() {
               className="switchSample"
               aria-label={l("Sample problem", "Ejemplo")}
             >
-              {samples.map(([name, , ...lines], i) => (
+              {samples.map(([name], i) => (
                 <button
                   disabled={busy}
                   key={name}
                   aria-pressed={sample === i}
-                  onClick={() => {
-                    pick(i);
-                    set(lines);
-                    warn("");
-                  }}
+                  onClick={() => chooseSample(i)}
                 >
                   {es ? ["Distribución", "Fracciones", "Signos"][i] : name}
                 </button>
@@ -501,12 +555,17 @@ export default function Home() {
               </h2>
               {image ? (
                 <>
-                  <img
-                    className="my-5 max-h-96 mx-auto"
+                  <ScanView
                     src={image}
-                    alt={l("Submitted math", "Trabajo enviado")}
+                    lines={scan}
+                    current={focus}
+                    error={idx}
+                    editing={!result}
+                    fixed={!!fixed}
+                    local={demo || sample >= 0}
+                    sample={sample >= 0}
                   />
-                  {!result && (
+                  {!result && sample < 0 && (
                     <button
                       disabled={busy}
                       onClick={async () =>
@@ -527,6 +586,14 @@ export default function Home() {
                 </>
               ) : (
                 <div className={"tint" + sample}>
+                  {sample >= 0 && (
+                    <p>
+                      {l(
+                        "Reader unavailable. Using a prepared sample.",
+                        "Lector no disponible. Se usa la muestra preparada.",
+                      )}
+                    </p>
+                  )}
                   <div className="paper large">
                     {(samples[sample]?.slice(2) ?? work).map((l, i) => (
                       <div key={i}>{l}</div>
@@ -543,10 +610,10 @@ export default function Home() {
               </h2>
               {!result && (
                 <p>
-                  {image && demo
+                  {image && !scan.length && sample < 0
                     ? l(
-                        "Demo mode · Type your work below.",
-                        "Modo demo · Escribe tus pasos abajo.",
+                        "No clear rows found. Type your work below.",
+                        "No se detectaron filas claras. Escribe los pasos.",
                       )
                     : l(
                         "Edit any misread lines before checking.",
@@ -590,6 +657,7 @@ export default function Home() {
                         aria-label={l("Step ", "Paso ") + (i + 1)}
                         value={s}
                         disabled={busy}
+                        onFocus={() => highlight(i)}
                         onPaste={(event) => pasteSteps(event, i)}
                         onKeyDown={(event) => {
                           if (
@@ -617,12 +685,34 @@ export default function Home() {
                       />
                     )}
                     <MathLine s={fixed && idx === i ? fix : s} />
+                    {!result &&
+                      (s.includes("?") ||
+                        (scan[i]?.latex === s &&
+                          !!scan[i].unclear?.length)) && (
+                        <small className="unclear">
+                          {s.includes("?")
+                            ? l(
+                                "Replace each ? before checking.",
+                                "Sustituye cada ? antes de revisar.",
+                              )
+                            : l(
+                                "Double-check these symbols.",
+                                "Verifica estos símbolos.",
+                              ) +
+                              " " +
+                              scan[i].unclear?.map((n) => s[n]).join(" · ")}
+                        </small>
+                      )}
                   </div>
                   {!result && work.length > 1 ? (
                     <button
                       disabled={busy}
                       aria-label={l("Remove step ", "Eliminar paso ") + (i + 1)}
-                      onClick={() => set(work.filter((_, j) => j !== i))}
+                      onClick={() => {
+                        set(work.filter((_, j) => j !== i));
+                        extracted(scan.filter((_, j) => j !== i));
+                        highlight(Math.max(0, i - 1));
+                      }}
                     >
                       <X />
                     </button>
@@ -648,7 +738,7 @@ export default function Home() {
                   </button>
                   <button
                     className="primary"
-                    disabled={busy || work.some((l) => !l.trim())}
+                    disabled={busy || needsReview}
                     onClick={() =>
                       run("diagnose", { work }, (r) => {
                         if (judge) tourEvent(r.index < 0 ? -1 : r.skill);

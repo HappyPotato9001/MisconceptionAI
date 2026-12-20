@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { comparison } from "../../lib/comparison";
 import { skills } from "../../lib/taxonomy";
 import { MathLine } from "../shared";
@@ -11,6 +11,8 @@ export default function Compare({
   matched,
 }: Awaited<ReturnType<typeof comparison>>) {
   const { l, tr } = useLanguage();
+  const [ready, enable] = useState(false);
+  useEffect(() => enable(true), []);
   const [i, set] = useState(0),
     [phase, show] = useState(0),
     [choices, pick] = useState([-1, -1]);
@@ -131,7 +133,11 @@ export default function Compare({
       </div>
       <div className="actions">
         {phase < 2 ? (
-          <button className="primary" onClick={() => show(phase + 1)}>
+          <button
+            className="primary"
+            disabled={!ready}
+            onClick={() => show(phase + 1)}
+          >
             <Eye />
             {phase
               ? l("Reveal diagnoses", "Ver diagnósticos")

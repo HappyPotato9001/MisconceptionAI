@@ -9,6 +9,7 @@ import {
   Users,
   Accessibility,
 } from "lucide-react";
+import InkCheck from "./InkCheck";
 import Evidence from "./Evidence";
 import { useLanguage } from "../locale";
 export default function Impact() {
@@ -17,8 +18,8 @@ export default function Impact() {
     [
       l("Handwriting OCR", "Reconocimiento óptico"),
       l(
-        "Review the extracted math line by line. Demo samples use prepared transcriptions.",
-        "Revisa cada línea. Las muestras de la demo usan transcripciones preparadas.",
+        "A small neural network reads separated symbols on this device. Students review every line.",
+        "Una red neuronal local lee símbolos separados. Cada estudiante revisa las líneas.",
       ),
     ],
     [
@@ -98,6 +99,7 @@ export default function Impact() {
           <a href="/review">
             {l("Review work before the AI", "Revisar antes que la IA")}
           </a>
+          <a href="#reader">{l("Test the scanner", "Probar el lector")}</a>
           <a href="#video">{l("Watch video", "Ver video")}</a>
           <a href="#evidence">{l("See test results ↓", "Ver resultados ↓")}</a>
         </div>
@@ -139,6 +141,7 @@ export default function Impact() {
         </a>
       </section>
       <Evidence />
+      <InkCheck />
       <section className="card comparisonNotes">
         <h2>
           {l("Research behind the design", "Fundamentos de investigación")}

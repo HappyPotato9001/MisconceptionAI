@@ -6,6 +6,7 @@ import { useLanguage } from "./locale";
 import { MathLine } from "./MathRenderer";
 import { update } from "../lib/bkt";
 import { read } from "../lib/device";
+import type { Extracted } from "./ScanView";
 import { samples, skills } from "../lib/taxonomy";
 export function Tour({
   step,
@@ -26,8 +27,8 @@ export function Tour({
   ];
   const notes = [
     l(
-      "The sample is ready. Compare the handwriting with the editable lines.",
-      "Compara la muestra con la transcripción editable.",
+      "Compare the synthetic image with the editable lines. The scanner runs in your browser.",
+      "Compara la imagen sintética con la transcripción. El lector se ejecuta en tu navegador.",
     ),
     l(
       "Only the first error is flagged. Explore the hints and the diagnosis below.",
@@ -124,7 +125,7 @@ export function Bkt({
     </div>
   );
 }
-export type Extracted = { latex: string; confidence?: number };
+
 export function Explain({
   match,
   sample,
@@ -206,7 +207,7 @@ export function Explain({
         </div>
       )}
       <b>{l("Transcription and confidence", "Transcripción y confianza")}</b>
-      {(sample >= 0
+      {(sample >= 0 && !scan.length
         ? samples[sample].slice(2).map((latex): Extracted => ({ latex }))
         : scan.length
           ? scan
@@ -215,14 +216,16 @@ export function Explain({
         <div key={i} className="evidence">
           <code>{latex}</code>
           <small>
-            {sample >= 0 && work[i] === latex
-              ? l(
-                  "100% reference match · prepared sample",
-                  "100 % de coincidencia · muestra preparada",
-                )
-              : confidence != null
-                ? l("OCR estimate ", "Estimación OCR ") + pct(confidence)
-                : l("Confidence unavailable", "Confianza no disponible")}
+            {scan[i]?.unclear
+              ? l("Local scan", "Lectura local")
+              : sample >= 0 && work[i] === latex
+                ? l(
+                    "100% reference match · prepared sample",
+                    "100 % de coincidencia · muestra preparada",
+                  )
+                : confidence != null
+                  ? l("OCR estimate ", "Estimación OCR ") + pct(confidence)
+                  : l("Confidence unavailable", "Confianza no disponible")}
             {work[i] !== latex && l(" · edited", " · editado")}
           </small>
         </div>

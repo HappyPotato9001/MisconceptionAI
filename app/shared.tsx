@@ -19,7 +19,7 @@ import type { analytics } from "../lib/db";
 import type { Report } from "../lib/evaluation";
 type Responses = {
   evaluate: Report;
-  scan: { lines: { latex: string; confidence?: number }[] };
+  scan: { lines: import("./ScanView").Extracted[] };
   diagnose: {
     match?: { similarity: number; uncertain: boolean };
     taxonomyId: string;

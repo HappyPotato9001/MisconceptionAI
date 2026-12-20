@@ -7,3 +7,6 @@ node_modules
 *.tsbuildinfo
 MisconceptionAI-team-draft*.html
 competition/*.pdf
+
+__pycache__/
+*.pyc
