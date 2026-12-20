@@ -77,10 +77,14 @@ export function joinClassroom(room: string, credential: string) {
   return data + "." + sign("session", data);
 }
 export function sessionCookie(req: Request, value?: string) {
+  const url = new URL(req.url);
+  const authority = req.headers.get("host") ?? url.host;
+  const loopback = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(authority);
   const secure =
-    new URL(req.url).protocol === "https:" ||
+    url.protocol === "https:" ||
+    process.env.APP_ORIGIN?.startsWith("https://") ||
     process.env.VERCEL ||
-    !["localhost", "127.0.0.1", "[::1]"].includes(new URL(req.url).hostname);
+    !loopback;
   return (
     cookie +
     "=" +
@@ -155,9 +159,15 @@ export function workProof(member: Member, work: string[]) {
 }
 export function sameOrigin(req: Request) {
   const origin = req.headers.get("origin");
+  const site = req.headers.get("sec-fetch-site");
+  const url = new URL(req.url);
+  // Next may canonicalize its internal URL to localhost while the browser uses
+  // 127.0.0.1 or a public hostname. Compare the actual request authority.
+  const expected = process.env.APP_ORIGIN ||
+    url.protocol + "//" + (req.headers.get("host") ?? url.host);
   if (
-    req.headers.get("sec-fetch-site") === "cross-site" ||
-    (origin && origin !== new URL(req.url).origin)
+    (site && site !== "same-origin" && site !== "none") ||
+    (origin && origin !== expected)
   )
     throw new ApiError(
       403,

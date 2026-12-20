@@ -59,7 +59,7 @@ export async function record(
     : (
         await db().diagnosis.upsert({
           where: { submission },
-          update: {},
+          update: { submission },
           create: {
             classCode: member.room,
             skill: category,
