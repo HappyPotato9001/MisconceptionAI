@@ -32,8 +32,8 @@ export default function Impact() {
     [
       l("Misconception classifier", "Clasificación del error"),
       l(
-        "The demo compares six learned patterns. A connected model can use all 17 categories.",
-        "La demo compara seis patrones aprendidos. El modelo conectado puede usar las 17 categorías.",
+        "The demo compares six learned patterns. If unsure, it asks a general question and skips the skill update.",
+        "La demo compara seis patrones. En caso de duda, hace una pregunta general sin actualizar el dominio.",
       ),
     ],
     [
@@ -88,14 +88,15 @@ export default function Impact() {
         </h1>
         <p>
           {l(
-            "A teacher collecting a class of worksheets can see who missed a problem. Finding where each student got stuck takes longer. MisconceptionAI flags one transition, asks the student to rethink it and groups recurring difficulties into a five-minute class activity.",
-            "Al revisar trabajos, el docente ve quién falló. Localizar el paso exacto requiere más tiempo. MisconceptionAI señala una transición, invita a revisarla y reúne las dificultades comunes en una actividad de cinco minutos.",
+            "Two students can give the same wrong answer for different reasons. MisconceptionAI flags the first change, lets students test the idea on an interactive board and turns common mistakes into a five-minute class activity.",
+            "Dos estudiantes pueden dar la misma respuesta incorrecta por motivos distintos. MisconceptionAI señala el primer cambio, permite probar la idea en un tablero interactivo y convierte los errores frecuentes en una actividad de cinco minutos.",
           )}
         </p>
         <div className="actions">
           <a href="/?judge=1" className="primary">
             {l("Try the guided demo", "Probar la demo guiada")}
           </a>
+          <a href="/learn">{l("Try a lesson", "Probar una lección")}</a>
           <a href="/review">
             {l("Review work before the AI", "Revisar antes que la IA")}
           </a>
@@ -179,7 +180,10 @@ export default function Impact() {
       </section>
       <section className="card screening" id="video">
         <small className="eyebrow">
-          {l("Project film · 2 min 8 s", "Video del proyecto · 2 min 8 s")}
+          {l(
+            "Prototype walkthrough · 2 min 32 s",
+            "Recorrido del prototipo · 2 min 32 s",
+          )}
         </small>
         <h2>
           {l(
@@ -189,8 +193,8 @@ export default function Impact() {
         </h2>
         <p>
           {l(
-            "Silent walkthrough with English captions. The interactive tour is also available in Spanish.",
-            "Video sin sonido con subtítulos en inglés. El recorrido interactivo también está en español.",
+            "Automated rehearsal with English captions. Try the interactive tour in English or Spanish.",
+            "Ensayo automatizado con subtítulos en inglés. Prueba el recorrido interactivo en español o inglés.",
           )}
         </p>
         <video
@@ -246,9 +250,25 @@ export default function Impact() {
         <b>{l("Methods & credits", "Métodos y créditos")}</b>
         <p>
           {l(
-            "Built with coding assistance from OpenAI Codex. The demo uses synthetic data, a nearest-centroid classifier and Bayesian knowledge tracing. No external language model is needed for the guided tour.",
-            "Creado con ayuda de OpenAI Codex. La demo usa datos sintéticos, un clasificador de centroides y seguimiento bayesiano. El recorrido no requiere un modelo de lenguaje externo.",
+            "Built with coding assistance from OpenAI Codex. The demo uses synthetic data, a convolutional symbol reader, a nearest-centroid classifier and Bayesian knowledge tracing. No external language model is needed for the guided tour.",
+            "Creado con ayuda de OpenAI Codex. La demo usa datos sintéticos, un lector convolucional de símbolos, un clasificador de centroides y seguimiento bayesiano. El recorrido no requiere un modelo de lenguaje externo.",
           )}
+        </p>
+        <p>
+          {l("Design inspirations", "Inspiraciones de diseño")} ·{" "}
+          <a href="https://support.khanacademy.org/hc/en-us/articles/115002552631-What-are-Course-and-Unit-Mastery">
+            {l(
+              "Khan Academy’s skill progress",
+              "Progreso de habilidades en Khan Academy",
+            )}
+          </a>{" "}
+          ·{" "}
+          <a href="https://ahaboard.app/ai-math-tutor">
+            {l(
+              "Ahaboard’s interactive whiteboard",
+              "Pizarra interactiva de Ahaboard",
+            )}
+          </a>
         </p>
         <a href="https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html">
           {l(

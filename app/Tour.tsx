@@ -31,8 +31,8 @@ export function Tour({
       "Compara la imagen sintética con la transcripción. El lector se ejecuta en tu navegador.",
     ),
     l(
-      "Only the first error is flagged. Explore the hints and the diagnosis below.",
-      "Solo se marca el primer error. Explora el diagnóstico y las pistas.",
+      "Open “Try it visually” to build a model, then revise the highlighted step.",
+      "Abre «Explora el concepto» para construir un modelo y revisar el paso marcado.",
     ),
     done
       ? l(
@@ -231,7 +231,12 @@ export function Explain({
         </div>
       ))}
       <p>
-        {l("Taxonomy ID", "Código de clasificación")} <code>{taxonomyId}</code>
+        {!match?.uncertain && (
+          <>
+            {l("Taxonomy ID", "Código de clasificación")}{" "}
+            <code>{taxonomyId}</code>
+          </>
+        )}
       </p>
       {passed && (
         <b className="safety">
@@ -248,14 +253,23 @@ export function Explain({
           "Se verificaron la pregunta y las tres pistas con las guías aprobadas.",
         )}
       </small>
-      <Bkt
-        prior={
-          change?.prior ??
-          (judge || !(initial >= 0 && initial <= 1) ? 0.2 : initial)
-        }
-        after={change?.after}
-        ok={change?.ok}
-      />
+      {match?.uncertain ? (
+        <p>
+          {l(
+            "No skill estimate or class category was updated for this uncertain match.",
+            "Esta clasificación incierta no cambia el dominio ni el informe de clase.",
+          )}
+        </p>
+      ) : (
+        <Bkt
+          prior={
+            change?.prior ??
+            (judge || !(initial >= 0 && initial <= 1) ? 0.2 : initial)
+          }
+          after={change?.after}
+          ok={change?.ok}
+        />
+      )}
     </details>
   );
 }

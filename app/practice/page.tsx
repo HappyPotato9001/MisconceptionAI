@@ -16,6 +16,7 @@ import { read, save } from "../../lib/device";
 import type { Task, Attempt } from "../../lib/practice";
 import { MathLine, useApi, isJudge } from "../shared";
 import { Tour, Bkt } from "../Tour";
+import { BoardHelp } from "../learn/Board";
 import Editor from "./Editor";
 const pct = (v: number) => Math.round(v * 100) + "%";
 const delta = (v: number) =>
@@ -480,6 +481,11 @@ export default function Practice() {
                   </button>
                 ) : (
                   <>
+                    <BoardHelp
+                      key={"board-" + skill + "-" + task.n}
+                      skill={skill}
+                      target=".answer input"
+                    />
                     <Editor
                       key={task.n}
                       busy={busy}

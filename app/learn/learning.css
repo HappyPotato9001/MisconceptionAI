@@ -1,0 +1,349 @@
+.learnTitle,
+.boardBar,
+.boardFoot,
+.boardTrack,
+.boardTrack span,
+.boardTip,
+.boardWin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.learnTitle,
+.boardBar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.learnTitle {
+  margin: 0 0 26px;
+}
+.learnProgress {
+  min-width: 175px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.learnProgress b {
+  color: var(--ink);
+  font-size: 20px;
+}
+.learnProgress progress {
+  display: block;
+  margin-top: 6px;
+  height: 9px;
+  max-width: 100%;
+  width: 100%;
+  accent-color: #287570;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.learnProgress progress::-webkit-progress-bar {
+  background: #d6e0ef;
+}
+.learnProgress progress::-webkit-progress-value {
+  background: #107765;
+}
+.learnGrid {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.lessonMenu.card {
+  padding: 16px;
+}
+.lessonMenu > label {
+  display: block;
+  font-weight: 750;
+  margin: 5px 10px 12px;
+}
+.lessonMenu > select {
+  display: none;
+}
+.lessonMenu button {
+  justify-content: flex-start;
+  box-shadow: none;
+  width: 100%;
+  padding: 11px 10px;
+  gap: 12px;
+  margin: 2px 0;
+  border-color: transparent;
+  text-align: left;
+}
+.lessonMenu button svg {
+  color: #526383;
+  flex: none;
+}
+.lessonMenu button svg:last-child {
+  margin-left: auto;
+  color: #006750;
+}
+.lessonMenu button:hover {
+  background: #f2f4ff;
+}
+.lessonMenu button[aria-pressed="true"] {
+  color: #3325ae;
+  background: #eaeaff;
+}
+.lessonMenu button[aria-pressed="true"] svg:first-child {
+  color: #493dd1;
+}
+.boardTrack {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.boardTrack span {
+  font-size: 14px;
+  font-weight: 700;
+  gap: 6px;
+  color: #52637d;
+}
+.boardTrack span b {
+  border-radius: 50%;
+  height: 26px;
+  width: 26px;
+  background: #e7edf5;
+  display: grid;
+  place-items: center;
+}
+.boardTrack .filled {
+  color: #006654;
+}
+.boardTrack .filled[aria-current] {
+  color: #4434c0;
+}
+.boardTrack .filled b {
+  background: #d4f1e7;
+}
+.boardTrack [aria-current] b {
+  background: #4134c9;
+  color: white;
+}
+.boardReset {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+.boardContent h2 {
+  font-size: clamp(24px, 3vw, 33px);
+  margin: 14px 0 6px;
+}
+.boardTask {
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.boardContent .labVisual {
+  border: 1px solid #cedbf1;
+  border-radius: 18px;
+  padding: 20px;
+  min-height: 287px;
+  background-color: #f8fbff;
+  background-image:
+    linear-gradient(#7392c413 1px, transparent 1px),
+    linear-gradient(90deg, #7392c413 1px, transparent 1px);
+  background-size: 23px 23px;
+}
+.boardGuide {
+  margin-top: 18px;
+}
+.boardFoot {
+  flex-wrap: wrap;
+}
+.boardGuide .boardTip,
+.boardGuide .boardWin {
+  margin: 12px 0;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.boardGuide .boardTip {
+  background: #fff3d8;
+  color: #764309;
+}
+.boardGuide .boardWin {
+  background: #daf5eb;
+  color: #065749;
+}
+.boardGuide svg,
+.boardHelp svg {
+  flex-shrink: 0;
+}
+.boardReasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.boardReasons button {
+  justify-content: flex-start;
+  text-align: left;
+  line-height: 1.5;
+}
+.learnNote {
+  margin-top: 21px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.boardHelp {
+  margin: 0 0 18px;
+  border: 1px solid #d3ddf7;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.boardHelp > button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border: 0;
+  background: #f2f4ff;
+  color: #362da0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.boardHelp > button svg:last-child {
+  margin-left: auto;
+}
+.boardHelp > button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.boardHelp > button:focus-visible {
+  outline-offset: -3px;
+}
+.inlineBoard {
+  padding: 16px;
+}
+.boardHelp .labVisual {
+  min-height: 210px;
+}
+.quickstart .homeLearn {
+  gap: 7px;
+}
+@media (max-width: 900px) {
+  .learnGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .lessonMenu > div {
+    display: none;
+  }
+  .lessonMenu > select {
+    display: block;
+    width: 100%;
+    border: 1px solid #9fb2d4;
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 16px;
+  }
+  .lessonMenu > label {
+    margin: 0 0 4px;
+  }
+  .learnTitle {
+    margin-bottom: 15px;
+  }
+  .learnProgress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .learnProgress progress {
+    flex: 1;
+    margin: 0;
+  }
+  .learnProgress b {
+    font-size: 16px;
+  }
+  .learnTitle h1 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 660px) {
+  .lessonStage.card,
+  .inlineBoard {
+    padding: 14px;
+  }
+  .boardContent .labVisual {
+    min-height: 200px;
+    padding: 12px 6px;
+  }
+  .boardTrack {
+    gap: 8px;
+  }
+  .boardTrack span {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .boardContent h2 {
+    margin-top: 15px;
+  }
+  .boardReasons {
+    grid-template-columns: 1fr;
+  }
+  .boardFoot button,
+  .boardFoot .primary {
+    flex: 1 1 auto;
+    font-size: 14px;
+    padding: 12px;
+  }
+  .boardHelp > button {
+    padding: 12px;
+  }
+  .learnTitle .eyebrow {
+    display: none;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  nav a {
+    font-size: 12px;
+    padding: 6px 3px;
+  }
+  .quickstart .homeLearn {
+    min-height: 36px;
+  }
+}
+@media (max-width: 370px) {
+  nav a {
+    font-size: 11px;
+    padding: 4px 2px;
+  }
+  .boardTrack {
+    gap: 4px;
+  }
+}
+@media (min-width: 1061px) and (max-width: 1180px) {
+  nav a {
+    padding: 10px 6px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+.largeText .learnGrid {
+  grid-template-columns: 1fr;
+}
+.largeText .lessonMenu > div {
+  display: none;
+}
+.largeText .lessonMenu select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid currentColor;
+}
+.largeText .boardTrack span {
+  font-size: 17px;
+}
+.contrast .boardHelp > button,
+.contrast .boardTip,
+.contrast .boardWin {
+  background: white;
+  color: black;
+  border: 1px solid currentColor;
+}
+@media (forced-colors: active) {
+  .labVisual button[aria-pressed="true"],
+  .lessonMenu button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+}

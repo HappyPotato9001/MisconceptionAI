@@ -83,3 +83,20 @@ Open competition/workbook.html locally for the team’s own proposal, credits an
 Open [blind review](https://misconception-ai.vercel.app/review) to choose a stopping point and possible explanation before seeing the demo decision. The six selected synthetic cases come from the development set. Choices are held in component state only. Run node tests/review.mjs http://localhost:3000 against a running instance.
 
 The evaluation scores the stopping point on all 30 cases. On the 24 cases with errors, only a specific prediction matching the reference earns classification credit. A deferred general question earns no credit even if its fallback skill ID matches the reference. This corrects the former 22/24 count to 20/24 with four deferrals. The 48 examples on /compare are a separate controlled test.
+
+### Interactive learning
+
+[Learn](https://misconception-ai.vercel.app/learn) has 12 hands-on lessons with three models each. Change a diagram, check it, explain the idea and apply it to a practice problem. Try [fraction strips](https://misconception-ai.vercel.app/learn?skill=1), [a balance scale](https://misconception-ai.vercel.app/learn?skill=4) or [a coordinate grid](https://misconception-ai.vercel.app/learn?skill=24). An explored marker records a completed explanation on this device. It does not award mastery. On supported skills, open **Try it visually** beside the current problem and return to your original input. The inline models use separate quantities. Deferrals receive general guidance without updating class reports or mastery.
+
+The worksheet checker uses exact rational coefficients for arithmetic and one-variable linear work. Unsupported nonlinear expressions, variable denominators and irrational results require review. Numeric practice can still accept approximate real-valued expressions, including π and square roots.
+
+For the private Student Standard proposal and team rehearsal see [competition preparation](competition/README.md). The public video is an automated prototype walkthrough.
+
+With the production build running, additional verification commands are
+
+```sh
+node tests/ink.mjs http://localhost:3000
+node tests/reader.mjs http://localhost:3000
+node --import tsx tests/learn.mjs http://localhost:3000
+node tests/workbook.mjs
+```

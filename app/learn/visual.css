@@ -1,0 +1,471 @@
+/* Keep the drawings independent of viewport size. Lessons can open in a narrow
+   practice panel or a full-width board. */
+.labVisual {
+  --lavender: #eaeaff;
+  --indigo: #4845c8;
+  --sea: #006857;
+  --edge: #7888ac;
+  --paper: #fff;
+  color: var(--ink);
+  width: 100%;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.labVisual button {
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 0 #cbd4e7;
+  touch-action: manipulation;
+}
+.labVisual button[aria-pressed="true"] {
+  color: #292493;
+  background: var(--lavender);
+  border: 2px solid var(--indigo);
+  box-shadow: none;
+  font-weight: bold;
+}
+.labVisual button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+.labVisual:disabled button {
+  opacity: 1;
+}
+.labVisual button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .labVisual button:enabled:hover {
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px #4d53c91a;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .labVisual button,
+  .labVisual .precedence b,
+  .labVisual .rug span {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+  .labVisual button:enabled:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  .labVisual .pack [aria-pressed="true"] .stock,
+  .labVisual .bundle,
+  .labVisual .factorChain span,
+  .labVisual .stacks button span:last-of-type,
+  .labVisual .mathScale rect {
+    animation: labPieceIn 0.19s ease-out;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  @keyframes labPieceIn {
+    from {
+      transform: translateY(-4px) scale(0.9);
+      opacity: 0.55;
+    }
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+}
+.labVisual > svg {
+  display: block;
+  width: min(100%, 390px);
+  height: auto;
+  overflow: visible;
+}
+.labVisual > .walkPlot {
+  width: min(100%, 310px);
+}
+.labVisual .adjustPair,
+.labVisual .boardButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  gap: 12px;
+  width: min(100%, 390px);
+}
+.labVisual .boardButtons button {
+  min-width: 106px;
+  padding: 9px 14px;
+}
+.labVisual .adjust {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 0.89em;
+  min-width: 116px;
+  text-align: center;
+}
+.labVisual .adjust > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px minmax(28px, auto) 44px;
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #cbd3e6;
+}
+.labVisual .adjust button {
+  padding: 0;
+  color: #3430ae;
+  background: #f1f3ff;
+}
+.labVisual output {
+  min-width: 28px;
+  text-align: center;
+  font-size: 1.18em;
+  font-weight: 750;
+}
+.labVisual .stock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(4px, 1.6cqi, 8px);
+}
+.labVisual .pieceDot,
+.labVisual .pieceSquare,
+.labVisual .longBlock {
+  display: block;
+  box-shadow: inset 0 -3px 0 #18265624;
+  width: clamp(17px, 6cqi, 26px);
+  aspect-ratio: 1;
+  background: #ffb94b;
+  border: 1px solid #8b5106;
+  border-radius: 50%;
+}
+.labVisual .pieceSquare,
+.labVisual .longBlock {
+  background: #706cf6;
+  border-color: #2a2998;
+  border-radius: 5px;
+}
+.labVisual .longBlock {
+  width: clamp(46px, 17cqi, 92px);
+  aspect-ratio: 3.6;
+}
+.labVisual .recipe {
+  font-size: 0.94em;
+  font-weight: 700;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.labVisual .packs {
+  width: min(100%, 435px);
+  display: grid;
+  gap: 12px;
+}
+.labVisual .pack {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(6px, 2.5cqi, 14px);
+  font-weight: 700;
+  font-size: 0.94em;
+}
+.labVisual .pack button {
+  min-height: clamp(48px, 14cqi, 64px);
+}
+.labVisual .pack button[aria-pressed="false"] {
+  border: 2px dashed #6575a2;
+  color: #435191;
+  box-shadow: none;
+  background: #ffffffdb;
+}
+.labVisual .pack [aria-pressed="false"] .stock {
+  display: none;
+}
+.labVisual .pack button:last-child[aria-pressed="true"] {
+  border-color: #ad6713;
+  background: #fff1cf;
+}
+.labVisual .strips,
+.labVisual .chains {
+  width: min(100%, 465px);
+  display: grid;
+  gap: 25px;
+}
+.labVisual .stripTitle,
+.labVisual .chains > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.labVisual .stripTitle b {
+  font-size: 1.45em;
+}
+.labVisual .stripTitle .adjust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.labVisual .strip {
+  display: flex;
+  height: clamp(38px, 10cqi, 54px);
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  outline: 2px solid #344463;
+}
+.labVisual .strip > div {
+  display: flex;
+  flex: 1;
+}
+.labVisual .strip > div + div {
+  box-shadow: inset 2px 0 #344463;
+}
+.labVisual .strip .colored {
+  background: #b2adff;
+}
+.labVisual .strips section + section .colored {
+  background: #64d8c3;
+}
+.labVisual .strip span {
+  flex: 1;
+}
+.labVisual .strip span + span {
+  box-shadow: inset 1px 0 #344463;
+}
+.labVisual .precedence,
+.labVisual .factorChain {
+  display: flex;
+  gap: clamp(3px, 2cqi, 9px);
+  align-items: center;
+  justify-content: center;
+  font:
+    600 clamp(22px, 7cqi, 34px)/1.3 Georgia,
+    serif;
+}
+.labVisual .precedence b {
+  display: grid;
+  min-width: 1.5em;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 10px;
+}
+.labVisual .precedence .picked {
+  color: var(--sea);
+  background: #c0f5e6;
+  box-shadow: inset 0 -3px var(--sea);
+}
+.labVisual .precedence button {
+  width: clamp(44px, 14cqi, 60px);
+  aspect-ratio: 1;
+  font: inherit;
+}
+.labVisual .factorChain {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  font-size: clamp(19px, 5cqi, 26px);
+}
+.labVisual .factorChain b {
+  color: #3029a3;
+}
+.labVisual .units,
+.labVisual .terms {
+  display: grid;
+  width: min(100%, 330px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1.8cqi, 10px);
+}
+.labVisual .units button {
+  aspect-ratio: 1;
+}
+.labVisual .units [aria-pressed="false"] .pieceSquare {
+  background: #eff2fc;
+  border-color: var(--edge);
+}
+.labVisual .terms {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.labVisual .terms button {
+  min-height: 65px;
+  font:
+    600 clamp(22px, 7cqi, 30px)/1.3 Georgia,
+    serif;
+}
+.labVisual .terms [aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.labVisual .rod {
+  display: flex;
+  gap: 0;
+}
+.labVisual .rod .pieceSquare {
+  border-radius: 0;
+}
+.labVisual .bundle .pieceSquare {
+  width: clamp(13px, 6cqi, 24px);
+}
+.labVisual .rug {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  width: min(95%, 244px);
+  aspect-ratio: 6/5;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.labVisual .rug span {
+  box-shadow: inset -1px -1px #adbbd4;
+}
+.labVisual .rug .covered {
+  background: #70d7c3;
+  box-shadow: inset -1px -1px var(--sea);
+}
+.labVisual .rug > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  outline: 3px dashed #252273;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px white;
+}
+.labVisual .stacks {
+  width: min(100%, 344px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 2cqi, 12px);
+}
+.labVisual .stacks button {
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 211px;
+  padding: 10px 6px;
+  gap: 4px;
+  background: #ffffffd9;
+}
+.labVisual .stacks span {
+  display: block;
+  width: 90%;
+  height: 20px;
+  background: #6d6ae8;
+  border: 1px solid #30279a;
+  border-radius: 4px;
+  box-shadow: inset 0 -3px #161d542e;
+}
+.labVisual .stacks b {
+  border-top: 2px solid currentColor;
+  padding-top: 4px;
+  margin-top: 4px;
+  width: 100%;
+}
+.labVisual .stacks [aria-pressed="true"] {
+  background: #e4f7f0;
+  border-color: var(--sea);
+  color: var(--sea);
+}
+.labVisual .stacks [aria-pressed="true"] span:last-of-type {
+  background: #ffc557;
+  border: 2px solid #7a4b12;
+  margin-bottom: 9px;
+}
+@container (max-width:340px) {
+  .labVisual .stripTitle .adjust {
+    display: grid;
+    gap: 4px;
+  }
+  .labVisual .chains > div {
+    flex-direction: column;
+  }
+  .labVisual .pack .stock {
+    gap: 3px;
+  }
+  .labVisual .pack button {
+    padding: 3px;
+  }
+  .labVisual .pack .pieceDot {
+    width: 15px;
+  }
+}
+@container (max-width:250px) {
+  .labVisual .units {
+    gap: 3px;
+  }
+  .labVisual .units button {
+    min-width: 0;
+    aspect-ratio: auto;
+    padding: 3px;
+  }
+  .labVisual .adjustPair {
+    gap: 6px;
+  }
+  .labVisual .precedence {
+    gap: 2px;
+    font-size: 19px;
+  }
+  .labVisual .pack {
+    grid-template-columns: 1fr 1fr;
+  }
+  .labVisual .pack > span {
+    grid-column: 1/-1;
+  }
+}
+.labVisual:is(.contrast *) {
+  --edge: #19233e;
+  --indigo: #00166f;
+}
+.labVisual:is(.contrast *) button[aria-pressed="true"] {
+  background: #00166f;
+  color: white;
+  border: 2px solid #090d28;
+}
+.labVisual:is(.contrast *) :is(.pieceSquare, .longBlock, .stacks span) {
+  border: 2px solid #171249;
+  background: #938fff;
+}
+.labVisual:is(.contrast *) .strip .colored,
+.labVisual:is(.contrast *) .rug .covered {
+  background: repeating-linear-gradient(135deg, #b1e8db 0 4px, #347669 4px 6px);
+}
+@media (forced-colors: active) {
+  .labVisual button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+  .labVisual
+    :is(
+      .pieceDot,
+      .pieceSquare,
+      .longBlock,
+      .stacks span,
+      .strip .colored,
+      .rug .covered
+    ) {
+    forced-color-adjust: none;
+    border-color: #171249;
+  }
+}

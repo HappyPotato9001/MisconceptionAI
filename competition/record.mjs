@@ -71,9 +71,10 @@ try {
     [".welcome", ".steps"],
   );
   await p.goto(url + "/?judge=1", { waitUntil: "networkidle" });
+  await p.locator(".scanDetails").waitFor();
   await shot(
     "A student’s view",
-    "Start with a prepared handwriting sample. Students can edit each line before the app checks their reasoning.",
+    "A small neural network reads this synthetic image in the browser. Students can correct the transcript before sending the math for review.",
     [".split"],
   );
   await p.getByText("Check sample").click();
@@ -83,6 +84,22 @@ try {
     "The first line is valid. The second changes the equation. The last line fades so the student can focus on one decision.",
     [".split"],
   );
+  await p.locator(".boardHelp>button").click();
+  await shot(
+    "Model the idea",
+    "Instead of seeing a solution, the student builds equal packs. Which part of each group is missing?",
+    [".boardContent"],
+  );
+  await p.getByLabel("Pack 2 dots").click();
+  await p.getByLabel("Pack 3 dots").click();
+  await p.getByText("Check my model").click();
+  await shot(
+    "Explain the pattern",
+    "The groups now match. To continue, the student explains what repeating a group means and returns to the original step.",
+    [".boardContent"],
+  );
+  await p.getByText("Copies of the entire group").click();
+  await p.getByText("Back to my work").click();
   await p.getByText("Hint 1 of 3").click();
   await p.getByText("Hint 2 of 3").click();
   await shot(
@@ -151,6 +168,13 @@ try {
     "Knowing when to step back",
     "Two general checks once counted as correct guesses. We changed the scoring rule so every deferral is visible.",
     ["#evidence .modelNote"],
+  );
+  await p.getByText("Scan 24 images").click();
+  await p.locator(".inkPair").waitFor();
+  await shot(
+    "Test the reader",
+    "The same math appears with different spacing. Overlapping symbols can break the scan. That is why students check the transcript.",
+    [".inkPair"],
   );
   await p.goto(url + "/review", { waitUntil: "networkidle" });
   await p.locator(".blindWork button").nth(1).click();

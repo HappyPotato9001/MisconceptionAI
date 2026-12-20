@@ -3,6 +3,7 @@ import { useState, useEffect, createContext, useContext, useRef } from "react";
 import {
   ScanLine,
   ChartNoAxesColumn,
+  Shapes,
   BookOpen,
   ChevronDown,
   Layers,
@@ -123,15 +124,18 @@ export function Shell({
               Misconception<span>AI</span>
             </a>
             <nav aria-label={l("Main", "Principal")}>
-              {["Workspace", "Practice", "Teacher", "Impact"].map(
+              {["Workspace", "Learn", "Practice", "Teacher", "Impact"].map(
                 (label, i) => {
                   const Icon = [
                       ScanLine,
+                      Shapes,
                       BookOpen,
                       ChartNoAxesColumn,
                       ShieldCheck,
                     ][i],
-                    href = ["/", "/practice", "/teacher", "/impact"][i];
+                    href = ["/", "/learn", "/practice", "/teacher", "/impact"][
+                      i
+                    ];
                   return (
                     <a
                       key={label}
@@ -141,7 +145,13 @@ export function Shell({
                     >
                       <Icon />
                       {es
-                        ? ["Inicio", "Práctica", "Docente", "Impacto"][i]
+                        ? [
+                            "Inicio",
+                            "Aprende",
+                            "Práctica",
+                            "Docente",
+                            "Impacto",
+                          ][i]
                         : label}
                     </a>
                   );

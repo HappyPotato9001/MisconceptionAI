@@ -20,6 +20,7 @@ import {
   Target,
   X,
   PlayCircle,
+  Shapes,
   GitCompare,
   ClipboardCheck,
   FlaskConical,
@@ -28,6 +29,7 @@ import { samples, skills } from "../lib/taxonomy";
 import { prepare } from "../lib/image";
 import { MathLine, useApi } from "./shared";
 import { Whiteboard } from "./Whiteboard";
+import { BoardHelp } from "./learn/Board";
 import Notebook from "./Notebook";
 import { ScanView, type Extracted } from "./ScanView";
 import { readImage } from "../lib/ink/read";
@@ -105,10 +107,11 @@ export default function Home() {
       processing(false);
     }
   }
-  const practice =
-    "/practice?skill=" +
-    (result?.skill ?? 0) +
-    (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
+  const practice = result?.match?.uncertain
+    ? "/learn"
+    : "/practice?skill=" +
+      (result?.skill ?? 0) +
+      (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
   async function load(f?: File, rotate = false) {
     if (!f || busy) return;
     processing(true);
@@ -208,7 +211,10 @@ export default function Home() {
         <Tour step={result ? 2 : 1}>
           {result ? (
             <a className="primary" href={practice}>
-              {l("Try practice", "Practicar")} <ArrowRight />
+              {result.match?.uncertain
+                ? l("Choose a lesson", "Elige una lección")
+                : l("Try practice", "Practicar")}{" "}
+              <ArrowRight />
             </a>
           ) : (
             <button
@@ -216,7 +222,8 @@ export default function Home() {
               disabled={busy || needsReview}
               onClick={() =>
                 run("diagnose", { work }, (r) => {
-                  if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                  if (judge)
+                    tourEvent(r.index < 0 || r.match?.uncertain ? -1 : r.skill);
                   show(r);
                 })
               }
@@ -289,6 +296,10 @@ export default function Home() {
               </p>
             </div>
             <div className="quickstart">
+              <a className="homeLearn" href="/learn">
+                <Shapes size={18} />
+                {l("Interactive lessons", "Lecciones interactivas")}
+              </a>
               <a className="primary" href="/?judge=1">
                 <PlayCircle size={19} />
                 {l("Take the 60-second tour", "Recorrido de 60 segundos")}{" "}
@@ -741,7 +752,10 @@ export default function Home() {
                     disabled={busy || needsReview}
                     onClick={() =>
                       run("diagnose", { work }, (r) => {
-                        if (judge) tourEvent(r.index < 0 ? -1 : r.skill);
+                        if (judge)
+                          tourEvent(
+                            r.index < 0 || r.match?.uncertain ? -1 : r.skill,
+                          );
                         show(r);
                       })
                     }
@@ -762,10 +776,15 @@ export default function Home() {
               )}
               {idx === -1 && (
                 <p>
-                  {l(
-                    "No error detected. Can you explain each change?",
-                    "No se detectaron errores. ¿Puedes explicar cada cambio?",
-                  )}
+                  {work.length === 1 && !work[0].includes("=")
+                    ? l(
+                        "Add another line to check your first change.",
+                        "Añade otra línea para comprobar el primer cambio.",
+                      )
+                    : l(
+                        "No error detected. Can you explain each change?",
+                        "No se detectaron errores. ¿Puedes explicar cada cambio?",
+                      )}
                 </p>
               )}
             </section>
@@ -799,7 +818,9 @@ export default function Home() {
                 <>
                   <b className="text-amber-700">
                     {l("Step", "Paso")} {idx + 1} ·{" "}
-                    {tr(skills[result.skill][0])}
+                    {result.match?.uncertain
+                      ? l("Review the change", "Revisa el cambio")
+                      : tr(skills[result.skill][0])}
                   </b>
                   {result.match?.uncertain && (
                     <p>
@@ -810,6 +831,9 @@ export default function Home() {
                     </p>
                   )}
                   <h2 className="my-4">{tr(result.question)}</h2>
+                  {!result.match?.uncertain && (
+                    <BoardHelp skill={result.skill} target=".revision input" />
+                  )}
                   {result.hints.slice(0, level).map((h: string, i: number) => (
                     <p key={i}>
                       {
@@ -832,12 +856,14 @@ export default function Home() {
               )}
               {fixed ? (
                 <a className="primary" href={practice}>
-                  {l("Nice fix! Start practice", "¡Bien! Practicar")}{" "}
+                  {result.match?.uncertain
+                    ? l("Nice fix! Choose a lesson", "¡Bien! Elige una lección")
+                    : l("Nice fix! Start practice", "¡Bien! Practicar")}{" "}
                   <ArrowRight />
                 </a>
               ) : (
                 <form
-                  className="flex gap-2"
+                  className="flex gap-2 revision"
                   onSubmit={(e) => {
                     e.preventDefault();
                     run(
@@ -845,8 +871,9 @@ export default function Home() {
                       { work: work.slice(0, idx + 1), id: result.id, fix },
                       (r) => {
                         success(r.valid);
-                        if (judge && r.valid) tourEvent(result.skill, true);
-                        if (!change) {
+                        if (judge && r.valid && !result.match?.uncertain)
+                          tourEvent(result.skill, true);
+                        if (!change && !result.match?.uncertain) {
                           const start = Number(
                             read("mastery" + result.skill) ?? 0.2,
                           );
@@ -895,7 +922,9 @@ export default function Home() {
               />
               {judge && !fixed && (
                 <a className="primary mt-4" href={practice}>
-                  {l("Continue to practice", "Continuar a la práctica")}{" "}
+                  {result.match?.uncertain
+                    ? l("Choose a lesson", "Elige una lección")
+                    : l("Continue to practice", "Continuar a la práctica")}{" "}
                   <ArrowRight />
                 </a>
               )}

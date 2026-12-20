@@ -1,4 +1,4 @@
-import { clean, equivalent, signature, close } from "./math";
+import { clean, equivalent, signature } from "./math";
 
 // Keep the student's notation for display. Only the checker uses canonical x.
 export function stepReader() {
@@ -28,8 +28,7 @@ export function stepReader() {
     }
     const sig = signature(line);
     valid =
-      !(sig[0] === 2 && !close(sig[1], 0)) &&
-      (!before || equivalent(before, line));
+      !(sig[0] === 2 && sig[1] !== 0) && (!before || equivalent(before, line));
     previous = line;
     return { valid, before: before || line, current: line, line };
   };

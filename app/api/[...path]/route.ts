@@ -64,9 +64,10 @@ export async function POST(req: Request) {
         return json({
           ...result,
           ...checkGuidance(result.skill, result.question, result.hints),
-          id: judge
-            ? crypto.randomUUID()
-            : await record(code, result.index < 0 ? -1 : result.skill),
+          id:
+            judge || ("match" in result && result.match?.uncertain)
+              ? crypto.randomUUID()
+              : await record(code, result.index < 0 ? -1 : result.skill),
         });
       }
       case "verify-step": {
