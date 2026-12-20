@@ -1,0 +1,35 @@
+
+> misconceptionai@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ matched pairs have identical endpoints but different errors and safe prompts (109.5545ms)
+✔ Distribution (30.2199ms)
+✔ Adding fractions (4.9072ms)
+✔ Negative signs (4.6898ms)
+✔ earlier valid lines (5.096ms)
+✔ mastery and feedback (16.2781ms)
+✔ toolbar notation and malformed input (3.8566ms)
+✔ scratchpad isolates only the earliest error and preserves row numbers (2.2164ms)
+✔ worked examples differ in prompt and answer across all variants (154.4576ms)
+✔ all bilingual feedback passes the allowlist and altered guidance is blocked (5.5432ms)
+✔ topic groups cover all skills with bilingual guidance and distinct worked examples (4420.3222ms)
+✔ demo evaluation includes valid controls and flags ambiguous patterns (49.719ms)
+✔ S-01 classroom membership is scoped by room and teacher role (353.3715ms)
+✔ S-02 the streaming JSON size check runs before decoding the body (74.6038ms)
+✔ S-01 origin check accepts the browser authority on the same app (6.654ms)
+✔ AI-01 applies the operation instead of treating all fractions as addition (35.1918ms)
+✔ R-02 protocol validation rejects successful bodies with missing exercise data (33.5798ms)
+✔ arithmetic continuations and complete equalities keep their context (101.8798ms)
+✔ one variable is preserved through diagnosis and repair (22.7901ms)
+✔ M-01 and M-02 reject unsupported nonlinear and undefined steps (56.7763ms)
+✔ M-03 and M-04 use exact constants and affine roots (8.5163ms)
+✔ M-05 and U-01 share the grader's expression grouping in the preview (8.1719ms)
+✔ M-06 rejects restatements while accepting mathematically valid progress (30.801ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10934.3833

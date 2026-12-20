@@ -111,6 +111,7 @@ async function joinMember(origin, access) {
   return result.cookie;
 }
 const results = [];
+let browserFailures = 0;
 async function verify(name, fn) {
   try {
     results.push({ name, status: "pass", detail: await fn() });
@@ -135,6 +136,7 @@ try {
         .result;
       await writeFile(join(out, "browser-" + name + ".log"), run.log);
       rows.push({ name, exit: run.status });
+      if (run.status !== 0) browserFailures++;
       console.log(JSON.stringify(rows.at(-1)));
       await writeFile(
         join(out, "existing-browser.json"),
@@ -479,6 +481,9 @@ try {
       assert.ok(result.body.total > 0);
     },
   );
+  if (browserFailures || results.some((result) => result.status !== "pass")) {
+    process.exitCode = 1;
+  }
 } finally {
   if (browser) await browser.close();
   if (stub) {

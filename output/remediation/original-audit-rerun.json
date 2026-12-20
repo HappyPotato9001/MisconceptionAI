@@ -1,0 +1,54 @@
+[
+  {
+    "group": "browser-audit",
+    "executed": 24,
+    "passed": 19,
+    "unmet": [
+      "Retrial after a 400 upstream-style failure offers Retry",
+      "Teacher 7-day CSV and same-class totals",
+      "Class menu persists an ordinary class switch and handles empty data",
+      "All practice skill buttons, topic filters and editor symbols",
+      "Uncertain category remains distinct in the class report"
+    ]
+  },
+  {
+    "group": "api-results",
+    "executed": 6,
+    "passed": 2,
+    "unmet": [
+      "SQLite diagnosis, valid correction and analytics",
+      "Eight concurrent ordinary submissions are recorded consistently",
+      "A resubmission does not double-count the same unchanged worksheet",
+      "Timing baseline for ordinary practice and aggregate reads"
+    ]
+  },
+  {
+    "group": "mock-results",
+    "executed": 6,
+    "passed": 1,
+    "unmet": [
+      "Mock remote diagnosis uses three requests and approved hints",
+      "Mock vision contract accepts a synthetic image",
+      "Service failure classified as server error: invalid-provider",
+      "Service failure classified as server error: db-outage",
+      "Service failure classified as server error: timeout"
+    ]
+  },
+  {
+    "group": "persistence-results",
+    "executed": 1,
+    "passed": 0,
+    "unmet": [
+      "SQLite event and resolution survive process restart"
+    ]
+  },
+  {
+    "group": "follow-up",
+    "executed": 23,
+    "passed": 21,
+    "unmet": [
+      "SQLite diagnosis records exclude worksheet text and images",
+      "Switching classes preserves isolation of browser progress"
+    ]
+  }
+]

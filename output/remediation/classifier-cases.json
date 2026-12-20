@@ -1,0 +1,2804 @@
+[
+  {
+    "id": "C001",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-13(16-x)=20",
+    "after": "-208-x=20",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C002",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/13+7/16",
+    "after": "11/29",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C003",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "20+(16-(-13))",
+    "after": "20+(16-13)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C004",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "20-32/2",
+    "after": "(20-32)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C005",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "20=2x-13",
+    "after": "20+13=2x-13",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C006",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "13*16",
+    "after": "218",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C007",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-14(17-x)=21",
+    "after": "-238-x=21",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C008",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/14+7/17",
+    "after": "11/31",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C009",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "21+(17-(-14))",
+    "after": "21+(17-14)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C010",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "21-34/2",
+    "after": "(21-34)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C011",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "21=2x-14",
+    "after": "21+14=2x-14",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C012",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "14*17",
+    "after": "248",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C013",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-15(18-x)=22",
+    "after": "-270-x=22",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C014",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/15+7/18",
+    "after": "11/33",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C015",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "22+(18-(-15))",
+    "after": "22+(18-15)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C016",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "22-36/2",
+    "after": "(22-36)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C017",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "22=2x-15",
+    "after": "22+15=2x-15",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C018",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "15*18",
+    "after": "280",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C019",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-16(19-x)=23",
+    "after": "-304-x=23",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C020",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/16+7/19",
+    "after": "11/35",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C021",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "23+(19-(-16))",
+    "after": "23+(19-16)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C022",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "23-38/2",
+    "after": "(23-38)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C023",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "23=2x-16",
+    "after": "23+16=2x-16",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C024",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "16*19",
+    "after": "314",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C025",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-17(20-x)=24",
+    "after": "-340-x=24",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C026",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/17+7/20",
+    "after": "11/37",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C027",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "24+(20-(-17))",
+    "after": "24+(20-17)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C028",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "24-40/2",
+    "after": "(24-40)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C029",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "24=2x-17",
+    "after": "24+17=2x-17",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C030",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "17*20",
+    "after": "350",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C031",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-18(21-x)=25",
+    "after": "-378-x=25",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C032",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/18+7/21",
+    "after": "11/39",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C033",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "25+(21-(-18))",
+    "after": "25+(21-18)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C034",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "25-42/2",
+    "after": "(25-42)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C035",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "25=2x-18",
+    "after": "25+18=2x-18",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C036",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "18*21",
+    "after": "388",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C037",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-19(22-x)=26",
+    "after": "-418-x=26",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C038",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/19+7/22",
+    "after": "11/41",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C039",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "26+(22-(-19))",
+    "after": "26+(22-19)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C040",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "26-44/2",
+    "after": "(26-44)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C041",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "26=2x-19",
+    "after": "26+19=2x-19",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C042",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "19*22",
+    "after": "428",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C043",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-20(23-x)=27",
+    "after": "-460-x=27",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C044",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/20+7/23",
+    "after": "11/43",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C045",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "27+(23-(-20))",
+    "after": "27+(23-20)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C046",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "27-46/2",
+    "after": "(27-46)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C047",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "27=2x-20",
+    "after": "27+20=2x-20",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C048",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "20*23",
+    "after": "470",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C049",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-21(24-x)=28",
+    "after": "-504-x=28",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C050",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/21+7/24",
+    "after": "11/45",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C051",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "28+(24-(-21))",
+    "after": "28+(24-21)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C052",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "28-48/2",
+    "after": "(28-48)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C053",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "28=2x-21",
+    "after": "28+21=2x-21",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C054",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "21*24",
+    "after": "514",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C055",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-22(25-x)=29",
+    "after": "-550-x=29",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C056",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/22+7/25",
+    "after": "11/47",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C057",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "29+(25-(-22))",
+    "after": "29+(25-22)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C058",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "29-50/2",
+    "after": "(29-50)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C059",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "29=2x-22",
+    "after": "29+22=2x-22",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C060",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "22*25",
+    "after": "560",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C061",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-23(26-x)=30",
+    "after": "-598-x=30",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C062",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/23+7/26",
+    "after": "11/49",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C063",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "30+(26-(-23))",
+    "after": "30+(26-23)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C064",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "30-52/2",
+    "after": "(30-52)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C065",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "30=2x-23",
+    "after": "30+23=2x-23",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C066",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "23*26",
+    "after": "608",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C067",
+    "expected": 0,
+    "family": "constant left of variable",
+    "before": "-24(27-x)=31",
+    "after": "-648-x=31",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C068",
+    "expected": 1,
+    "family": "different numerators and denominators",
+    "before": "4/24+7/27",
+    "after": "11/51",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C069",
+    "expected": 2,
+    "family": "negative subtrahend inside parentheses",
+    "before": "31+(27-(-24))",
+    "after": "31+(27-24)",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C070",
+    "expected": 3,
+    "family": "division before subtraction",
+    "before": "31-54/2",
+    "after": "(31-54)/2",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C071",
+    "expected": 4,
+    "family": "operation applied on right only",
+    "before": "31=2x-24",
+    "after": "31+24=2x-24",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C072",
+    "expected": 16,
+    "family": "incorrect product of two-digit numbers",
+    "before": "24*27",
+    "after": "658",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C073",
+    "expected": 5,
+    "family": "taxonomy label absent from local training",
+    "before": "6x+9",
+    "after": "15x",
+    "prediction": 5,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 5,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms share the same variable part?",
+      "hints": [
+        "Compare powers too.",
+        "Underline matching terms.",
+        "Which coefficients belong together?"
+      ]
+    }
+  },
+  {
+    "id": "C074",
+    "expected": 5,
+    "family": "taxonomy label absent from local training",
+    "before": "9+3x",
+    "after": "12x",
+    "prediction": "defer",
+    "match": {
+      "uncertain": true,
+      "similarity": 47,
+      "source": "similarity"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": true,
+        "similarity": 47,
+        "source": "similarity"
+      },
+      "uncertain": true,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C075",
+    "expected": 6,
+    "family": "taxonomy label absent from local training",
+    "before": "x^5*x^6",
+    "after": "x^30",
+    "prediction": 6,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C076",
+    "expected": 6,
+    "family": "taxonomy label absent from local training",
+    "before": "3^4*3^3",
+    "after": "3^12",
+    "prediction": 6,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 6,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How many repeated factors do you see?",
+      "hints": [
+        "A power counts copies.",
+        "Write out each power as a product.",
+        "How often does the base appear?"
+      ]
+    }
+  },
+  {
+    "id": "C077",
+    "expected": 7,
+    "family": "taxonomy label absent from local training",
+    "before": "12/(3/8)",
+    "after": "12*(3/8)",
+    "prediction": 7,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 7,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How many groups of the divisor fit?",
+      "hints": [
+        "Recall reciprocal factors.",
+        "Write the division as a missing factor problem.",
+        "Which factor would undo the divisor?"
+      ]
+    }
+  },
+  {
+    "id": "C078",
+    "expected": 7,
+    "family": "taxonomy label absent from local training",
+    "before": "15/(2/7)",
+    "after": "15*(2/7)",
+    "prediction": 7,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 7,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How many groups of the divisor fit?",
+      "hints": [
+        "Recall reciprocal factors.",
+        "Write the division as a missing factor problem.",
+        "Which factor would undo the divisor?"
+      ]
+    }
+  },
+  {
+    "id": "C079",
+    "expected": 8,
+    "family": "taxonomy label absent from local training",
+    "before": "4.58+0.7",
+    "after": "4.65",
+    "prediction": 8,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 8,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are matching place values lined up?",
+      "hints": [
+        "Check the decimal points.",
+        "Stack the numbers by place value.",
+        "Which digits represent tenths?"
+      ]
+    }
+  },
+  {
+    "id": "C080",
+    "expected": 8,
+    "family": "taxonomy label absent from local training",
+    "before": "6.042+0.63",
+    "after": "6.105",
+    "prediction": 8,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 8,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are matching place values lined up?",
+      "hints": [
+        "Check the decimal points.",
+        "Stack the numbers by place value.",
+        "Which digits represent tenths?"
+      ]
+    }
+  },
+  {
+    "id": "C081",
+    "expected": 9,
+    "family": "taxonomy label absent from local training",
+    "before": "15% of 60",
+    "after": "15*60",
+    "prediction": 9,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C082",
+    "expected": 9,
+    "family": "taxonomy label absent from local training",
+    "before": "22% of 35",
+    "after": "22*35",
+    "prediction": 9,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C083",
+    "expected": 10,
+    "family": "taxonomy label absent from local training",
+    "before": "(x+7)^2",
+    "after": "x^2+49",
+    "prediction": "defer",
+    "match": {
+      "uncertain": true,
+      "similarity": 30,
+      "source": "similarity"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C084",
+    "expected": 10,
+    "family": "taxonomy label absent from local training",
+    "before": "(x-8)^2",
+    "after": "x^2+64",
+    "prediction": "defer",
+    "match": {
+      "uncertain": true,
+      "similarity": 31,
+      "source": "similarity"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C085",
+    "expected": 11,
+    "family": "taxonomy label absent from local training",
+    "before": "3/7*2/9",
+    "after": "6/16",
+    "prediction": 11,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 11,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How do you take a part of a part?",
+      "hints": [
+        "Think about overlapping regions.",
+        "Shade rows then columns.",
+        "How many equal regions are there overall?"
+      ]
+    }
+  },
+  {
+    "id": "C086",
+    "expected": 11,
+    "family": "taxonomy label absent from local training",
+    "before": "4/11*5/8",
+    "after": "20/19",
+    "prediction": 11,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 11,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How do you take a part of a part?",
+      "hints": [
+        "Think about overlapping regions.",
+        "Shade rows then columns.",
+        "How many equal regions are there overall?"
+      ]
+    }
+  },
+  {
+    "id": "C087",
+    "expected": 12,
+    "family": "taxonomy label absent from local training",
+    "before": "|-11|+6",
+    "after": "-11+6",
+    "prediction": 12,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 12,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What distance are you measuring?",
+      "hints": [
+        "Think of distance from zero.",
+        "Plot the point.",
+        "How many units separate it from zero?"
+      ]
+    }
+  },
+  {
+    "id": "C088",
+    "expected": 12,
+    "family": "taxonomy label absent from local training",
+    "before": "|-13|-7",
+    "after": "-13-7",
+    "prediction": 12,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 12,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What distance are you measuring?",
+      "hints": [
+        "Think of distance from zero.",
+        "Plot the point.",
+        "How many units separate it from zero?"
+      ]
+    }
+  },
+  {
+    "id": "C089",
+    "expected": 13,
+    "family": "taxonomy label absent from local training",
+    "before": "mean(2,7,12)",
+    "after": "(2+7+12)/2",
+    "prediction": 13,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C090",
+    "expected": 13,
+    "family": "taxonomy label absent from local training",
+    "before": "mean(6,9,15)",
+    "after": "(6+9+15)/2",
+    "prediction": 13,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C091",
+    "expected": 14,
+    "family": "taxonomy label absent from local training",
+    "before": "2:7=10:x",
+    "after": "x=15",
+    "prediction": 14,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C092",
+    "expected": 14,
+    "family": "taxonomy label absent from local training",
+    "before": "3:8=15:x",
+    "after": "x=20",
+    "prediction": 14,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C093",
+    "expected": 15,
+    "family": "taxonomy label absent from local training",
+    "before": "area of a 13 by 9 rectangle",
+    "after": "2*(13+9)",
+    "prediction": 15,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C094",
+    "expected": 15,
+    "family": "taxonomy label absent from local training",
+    "before": "area of a 14 by 8 rectangle",
+    "after": "2*(14+8)",
+    "prediction": 15,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  },
+  {
+    "id": "C095",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "31-(-5)",
+    "after": "26",
+    "prediction": 2,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 2,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How does subtracting a negative change your direction?",
+      "hints": [
+        "Think about opposites.",
+        "Mark the starting point on a number line.",
+        "Which way would you move to undo a loss?"
+      ]
+    }
+  },
+  {
+    "id": "C096",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "3(2x-5)",
+    "after": "6x-5",
+    "prediction": 0,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 0,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which terms inside the parentheses does the outside factor reach?",
+      "hints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    }
+  },
+  {
+    "id": "C097",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "11+7*3",
+    "after": "54",
+    "prediction": 3,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 3,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Which operation takes priority here?",
+      "hints": [
+        "Look for groups first.",
+        "Box the products and quotients.",
+        "Which part can you evaluate before adding?"
+      ]
+    }
+  },
+  {
+    "id": "C098",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "4x+11=40",
+    "after": "4x=40",
+    "prediction": 4,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 4,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "How did your change affect the other side?",
+      "hints": [
+        "Picture a balanced scale.",
+        "Write the operation beneath both sides.",
+        "Do the sides still balance?"
+      ]
+    }
+  },
+  {
+    "id": "C099",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "4.05+0.6",
+    "after": "4.11",
+    "prediction": 8,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 8,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are matching place values lined up?",
+      "hints": [
+        "Check the decimal points.",
+        "Stack the numbers by place value.",
+        "Which digits represent tenths?"
+      ]
+    }
+  },
+  {
+    "id": "C100",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "2/9+5/7",
+    "after": "7/16",
+    "prediction": 1,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 1,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "Are the pieces you are counting the same size?",
+      "hints": [
+        "Denominators describe piece size.",
+        "Sketch matching strips and divide them into equal units.",
+        "What multiple could both denominators share?"
+      ]
+    }
+  },
+  {
+    "id": "C101",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "9*13",
+    "after": "107",
+    "prediction": 16,
+    "match": {
+      "uncertain": false,
+      "similarity": 0,
+      "source": "operation"
+    },
+    "pipeline": {
+      "index": 1,
+      "skill": 16,
+      "match": {
+        "uncertain": false,
+        "similarity": 0,
+        "source": "operation"
+      },
+      "uncertain": false,
+      "question": "What changed between these lines?",
+      "hints": [
+        "Estimate the size first.",
+        "Break the operation into smaller parts.",
+        "Can you check with the inverse operation?"
+      ]
+    }
+  },
+  {
+    "id": "C102",
+    "expected": "ambiguous",
+    "family": "one transition cannot establish learner intent",
+    "before": "(x+9)^2",
+    "after": "x^2+81",
+    "prediction": "defer",
+    "match": {
+      "uncertain": true,
+      "similarity": 30,
+      "source": "similarity"
+    },
+    "pipeline": {
+      "unsupported": 0
+    }
+  }
+]

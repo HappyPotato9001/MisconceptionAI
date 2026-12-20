@@ -1,0 +1,25 @@
+{"name":"S-01 private reports and writes require classroom membership and teacher access","status":"pass","detail":{"total":0}}
+{"name":"R-03 membership and one-day deduplication preserve diagnosis integrity","status":"pass"}
+{"name":"AI-02 unclassified work stays out of skills and warm-ups","status":"pass","detail":{"unclassified":1}}
+{"name":"Judge reports remain independent of private room events","status":"pass"}
+{"name":"S-03 and U-02 tab resumes unfinished work and a different member has a separate draft","status":"pass"}
+{"name":"S-05 selecting another source stops the active camera track","status":"pass"}
+{"name":"R-01 and R-02 protocol and upstream errors recover through Retry","status":"pass"}
+{"name":"challenge.mjs","exit":0}
+{"name":"Connected classification uses one provider call after exact verification","status":"pass"}
+{"name":"Connected OCR adapter accepts the reviewed response schema","status":"pass"}
+{"name":"S-02 rejected quota prevents spending through the API","status":"pass"}
+{"name":"R-01 service failure invalid is handled as an upstream error","status":"pass"}
+{"name":"R-01 service failure database-down is handled as an upstream error","status":"pass"}
+{"name":"compare.mjs","exit":0}
+{"name":"R-01 service failure timeout is handled as an upstream error","status":"pass"}
+{"name":"Eight concurrent authorized diagnoses produce eight distinct events","status":"pass","detail":{"count":8,"elapsedMs":767}}
+{"name":"judge.mjs","exit":0}
+{"name":"R-04 missing durable storage disables private join","status":"pass"}
+{"name":"review.mjs","exit":0}
+{"name":"session.mjs","exit":0}
+{"name":"smoke.mjs","exit":0}
+{"name":"topics.mjs","exit":0}
+{"name":"v2.mjs","exit":0}
+{"name":"workspace.mjs","exit":0}
+{"name":"R-04 private records persist across process restart","status":"pass"}

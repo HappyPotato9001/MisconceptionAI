@@ -1,0 +1,38 @@
+[
+  {
+    "name": "challenge.mjs",
+    "exit": 0
+  },
+  {
+    "name": "compare.mjs",
+    "exit": 0
+  },
+  {
+    "name": "judge.mjs",
+    "exit": 0
+  },
+  {
+    "name": "review.mjs",
+    "exit": 0
+  },
+  {
+    "name": "session.mjs",
+    "exit": 0
+  },
+  {
+    "name": "smoke.mjs",
+    "exit": 0
+  },
+  {
+    "name": "topics.mjs",
+    "exit": 0
+  },
+  {
+    "name": "v2.mjs",
+    "exit": 0
+  },
+  {
+    "name": "workspace.mjs",
+    "exit": 0
+  }
+]

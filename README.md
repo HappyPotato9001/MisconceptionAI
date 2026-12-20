@@ -9,7 +9,7 @@ npm run setup
 npm run dev
 ```
 
-Open http://localhost:3000. Setup creates the SQLite file, pushes the Prisma schema, generates the client and upserts two weeks of DEMO records. Re-running setup refreshes those seed records. Choose the class menu to use another anonymous class code.
+Open http://localhost:3000 for the synthetic demo. Setup creates the SQLite file, applies the Prisma schema, and generates the client. The demo dashboard builds its sample data in memory and receives no worksheet events.
 
 ## Verification
 
@@ -26,29 +26,33 @@ npx playwright install chromium
 node tests/smoke.mjs http://localhost:3000
 ```
 
-The browser test writes sample diagnoses under QA-SMOKE. The production build uses webpack.
+The smoke test uses demo data. The production build uses webpack.
 
 ## Configuration and limits
 
-With no AI_API_KEY the samples have fixed handwritten-style transcriptions. Personal images stay in the browser for manual transcription. The local checker compares arithmetic expressions and linear equations in x and uses heuristic categories. Enter an original line and successive equivalent lines. It cannot verify that a word problem was set up correctly. It is not a general algebra system.
+Demo samples have prepared transcriptions. Demo uploads stay in the browser for manual transcription. The step checker compares exact rational arithmetic and single-variable affine expressions or equations. It accepts constant denominators, exact rational square roots, and supported integer powers. Variable denominators, nonlinear steps, and irrational values are outside the exact checker. Practice answers support additional numeric syntax, including π, with a documented absolute tolerance of 10⁻⁸. The editor renders the same parsed expression that this evaluator uses.
 
-To enable model calls set AI_API_KEY, AI_BASE_URL and the three model variables in the server environment. Use an OpenAI-compatible chat completions endpoint with JSON output and vision support for VISION_MODEL. Restart or redeploy after changing variables. Crop out personal details. The browser removes metadata by re-encoding images. The model provider receives image data and math text, so review its retention settings before classroom use. The app does not persist these inputs. Only reviewed guidance from the taxonomy is rendered. A model selects the misconception and question tone. Practice uses parameterized tasks with server-side numeric verification. Mastery uses a prior of 0.2, slip of 0.1, guess of 0.2 and learning probability of 0.12. Clearing browser storage resets progress. Shared devices share mastery.
+Connected mode requires classroom membership, durable storage, and a server-only AI_API_KEY. AI_BASE_URL can point to an OpenAI-compatible chat completions endpoint. Set VISION_MODEL, CLASSIFIER_MODEL, and TUTOR_MODEL as needed. The local verifier controls correctness. Connected classification can corroborate a locally identified pattern or mark it uncertain. Only reviewed guidance renders. The provider receives connected uploads and relevant math text. The browser re-encodes images and the app stores aggregate event metadata and a keyed work fingerprint. Crop personal details and review the provider's retention settings before use.
 
 ## Hosting
 
-For a fresh Supabase project run prisma/hosted.sql once in its SQL editor. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY on Vercel and deploy as Next.js. The hosted backend uses Supabase REST functions. SQLite is for local use. The database holds a random event ID, class code, skill index, resolution flag and date. Keep skill indices stable. Reporting uses UTC days and counts a verified correction as resolution. No user account or student identifier is needed.
+Demo mode works without credentials. For private classrooms use the local SQLite schema or apply prisma/hosted.sql as an administrator in Supabase. Set SUPABASE_URL and a server-only SUPABASE_SECRET_KEY for hosted private rooms. The migration creates new tables, revokes the old public RPC grants, and preserves legacy rows for archival use. The API excludes those rows because their ownership and category are unverified. Back up the old data before schema changes. A rollback of the web app should keep the legacy public grants revoked.
 
-Class codes are labels, not access controls. Anyone with a code can query aggregated counts or submit events. Use synthetic data on the public demo. Before using private classes, add authenticated class membership, teacher authorization, rate limits on model calls and telemetry, and review provider retention. The deployed demo has no paid model key.
+Set CLASSROOM_SESSION_SECRET to a randomly generated base64url secret of at least 32 bytes. Set CLASSROOM_MEMBERS_JSON to an array of entries with \`room\`, \`member\`, \`role\` and \`digest\`. Use a stable pseudonymous member ID and role \`student\` or \`teacher\`. Generate one independent random 32-byte base64url credential per member and store its SHA-256 hex digest in the roster. Share the credential privately with that member. The room menu joins and leaves a classroom. A signed session cookie lasts eight hours, uses HttpOnly and SameSite=Strict, and requires HTTPS outside loopback. Remove or rotate a roster entry to revoke access, and redeploy when configuration changes.
+
+Set APP_ORIGIN to the browser's public origin, such as \`https://math.example.org\`, if a reverse proxy changes the request authority seen by Next. Leave it empty for local development.
+
+Each member can contribute at most one identical checked prefix per UTC day. Corrections also match the recorded member, room, and work fingerprint. Unknown misconceptions are counted separately and excluded from skill recommendations. Paid calls are limited to 6 per minute and 24 per day per member and 120 per day across the deployment. Private diagnosis submissions have separate limits when the provider is disabled. Grant database and provider secrets only to the backend.
 
 ## V2 practice and resilience
 
 Use the symbol toolbar or type expressions such as `(3)/(4)`, `2^3`, and `√(9)`. The answer field expects a single numeric value. The scratchpad supports three optional lines. Demo checks equivalent numeric expressions for the requested value and simple linear rewrites. With AI configured, scratchpad lines are sent to the tutor to check partial calculations. After two misses on the same task, a worked example uses a different prompt and result.
 
-Each completed session records attempt counts, completions and cumulative mastery change on this browser. A session ends at five completed tasks or when a skill crosses 85%. The last 20 summaries are retained. Practice progress is device-wide. When device storage is blocked, changes last only in memory.
+Each completed session records attempt counts, completions and estimated mastery change on this browser. Private progress is scoped to a classroom member. Demo progress is browser-local and unverified. An unfinished problem and its draft can resume in the same tab for up to two hours, and are cleared on completion or when a different problem is chosen. When storage is blocked, progress lasts for the current visit.
 
 The whiteboard uses the existing image pipeline. In demo mode enter a transcription after drawing. Teacher CSV covers all skills for the last seven days. Generate a warm-up before copying, printing or presenting it.
 
-Without a configured Supabase URL and publishable key on Vercel, the server uses seeded, temporary in-memory telemetry. Counts can differ across instances and reset on cold starts. Local SQLite requires npm run setup. Only the Supabase RPC backend is configured for durable hosted storage.
+Private classrooms require durable storage. When it is unavailable the API rejects the request. The public demo continues to use synthetic data.
 
 Run the mobile, clipboard, retry and projected warm-up tests against a running demo server with Playwright Chromium installed.
 
@@ -74,7 +78,7 @@ node --import tsx tests/judge.mjs http://localhost:3000
 
 Open the [guided demo](https://misconception-ai.vercel.app/?judge=1) or [live model check](https://misconception-ai.vercel.app/impact#evidence). The demo uses prepared transcription, arithmetic/linear equivalence checks and a six-label nearest-centroid classifier. The 17-category taxonomy is available to the optional remote model. Adaptive practice covers 48 skills independently of classification coverage.
 
-The model in lib/classifier.ts fits normalized character patterns and numeric reuse from 136 synthetic pairs. It defers to a generic check for low similarity, a small margin or incompatible evidence. lib/evaluation.ts contains 30 synthetic development cases. The set informed development and is not independent validation. No student outcomes or OCR measurements are inferred. Reproduce via npm test or POST /api/evaluate with a JSON classCode of DEMO. Judge sessions carry only a category and correction flag in tab storage to illustrate a single report update. No class records are changed.
+The local classifier checks operations and uses similarity to 136 synthetic training pairs as a fallback. The 30 synthetic development cases in lib/evaluation.ts informed development. Results on held-out examples and the verification limits are recorded in [QA remediation](output/remediation/REPORT.md). Reproduce the in-app development benchmark via npm test or POST /api/evaluate with a JSON classCode of DEMO.
 
 Open competition/workbook.html locally for the team’s own proposal, credits and print export. Drafts must be downloaded before leaving the page. Never commit filled workbooks or identifiable student work. The reference is the [Presidential SI Challenge Student Standard Track guidance](https://orise.orau.gov/si-challenge/complete-the-challenge/requirements.html). Confirm current rules and eligibility separately.
 
@@ -82,4 +86,4 @@ Open competition/workbook.html locally for the team’s own proposal, credits an
 
 Open [blind review](https://misconception-ai.vercel.app/review) to choose a stopping point and possible explanation before seeing the demo decision. The six selected synthetic cases come from the development set. Choices are held in component state only. Run node tests/review.mjs http://localhost:3000 against a running instance.
 
-The evaluation scores the stopping point on all 30 cases. On the 24 cases with errors, only a specific prediction matching the reference earns classification credit. A deferred general question earns no credit even if its fallback skill ID matches the reference. This corrects the former 22/24 count to 20/24 with four deferrals. The 48 examples on /compare are a separate controlled test.
+The evaluation scores the stopping point on all 30 cases. A specific prediction must match the reference to earn classification credit. The 48 examples on /compare form a separate controlled test.
