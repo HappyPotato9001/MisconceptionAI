@@ -1,0 +1,14 @@
+{
+  "before": {
+    "url": "/practice?skill=2",
+    "skill": "Negative Sign Flip",
+    "draft": "77123",
+    "prompt": "3-(-5)"
+  },
+  "after": {
+    "url": "/practice?skill=2",
+    "skill": "Negative Sign Flip",
+    "draft": "77123",
+    "prompt": "3-(-5)"
+  }
+}

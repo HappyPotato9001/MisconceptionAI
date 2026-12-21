@@ -1,0 +1,14 @@
+{
+  "seed": 2603089458,
+  "frozenAt": "2026-12-20T21:09:33.775Z",
+  "manifest": [
+    {
+      "file": "math-frozen.json",
+      "sha256": "c195c3f651b24fa088e1cc3ebe131a2b87dab426b33324a6cf056b563573647a"
+    },
+    {
+      "file": "classifier-frozen.json",
+      "sha256": "885cfcb66ebb5f32b04554e126aacda4ee4eade0b446ff8d70c08651905ebea7"
+    }
+  ]
+}

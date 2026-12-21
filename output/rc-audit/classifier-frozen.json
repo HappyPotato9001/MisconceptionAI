@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "RC01-1",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "34(61-x)=234",
+    "after": "2074-x=234"
+  },
+  {
+    "id": "RC01-2",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "31(x-85)+182",
+    "after": "31x-85+182"
+  },
+  {
+    "id": "RC01-3",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "(68+x)(-24)=267",
+    "after": "68-24x=267"
+  },
+  {
+    "id": "RC01-4",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "37(80-x)=122",
+    "after": "2960-x=122"
+  },
+  {
+    "id": "RC01-5",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "24(x-90)+224",
+    "after": "24x-90+224"
+  },
+  {
+    "id": "RC01-6",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "(84+x)(-32)=136",
+    "after": "84-32x=136"
+  },
+  {
+    "id": "RC01-7",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "26(72-x)=117",
+    "after": "1872-x=117"
+  },
+  {
+    "id": "RC01-8",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "45(x-89)+187",
+    "after": "45x-89+187"
+  },
+  {
+    "id": "RC01-9",
+    "category": 0,
+    "label": "incomplete distribution",
+    "before": "(89+x)(-31)=216",
+    "after": "89-31x=216"
+  },
+  {
+    "id": "RC02-1",
+    "category": 1,
+    "label": "add denominators",
+    "before": "5/24+9/74",
+    "after": "14/98"
+  },
+  {
+    "id": "RC02-2",
+    "category": 1,
+    "label": "add denominators",
+    "before": "243+2/20+3/64",
+    "after": "243+5/84"
+  },
+  {
+    "id": "RC02-3",
+    "category": 1,
+    "label": "add denominators",
+    "before": "x=(3/22)+(8/90)",
+    "after": "x=11/112"
+  },
+  {
+    "id": "RC02-4",
+    "category": 1,
+    "label": "add denominators",
+    "before": "5/34+9/73",
+    "after": "14/107"
+  },
+  {
+    "id": "RC02-5",
+    "category": 1,
+    "label": "add denominators",
+    "before": "173+2/40+3/74",
+    "after": "173+5/114"
+  },
+  {
+    "id": "RC02-6",
+    "category": 1,
+    "label": "add denominators",
+    "before": "x=(3/42)+(8/82)",
+    "after": "x=11/124"
+  },
+  {
+    "id": "RC02-7",
+    "category": 1,
+    "label": "add denominators",
+    "before": "5/42+9/91",
+    "after": "14/133"
+  },
+  {
+    "id": "RC02-8",
+    "category": 1,
+    "label": "add denominators",
+    "before": "242+2/30+3/67",
+    "after": "242+5/97"
+  },
+  {
+    "id": "RC02-9",
+    "category": 1,
+    "label": "add denominators",
+    "before": "x=(3/47)+(8/82)",
+    "after": "x=11/129"
+  },
+  {
+    "id": "RC03-1",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "32-(-58)+176",
+    "after": "32-58+176"
+  },
+  {
+    "id": "RC03-2",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "(-19)(-80)+266",
+    "after": "-1254"
+  },
+  {
+    "id": "RC03-3",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "x=-(-31-70)",
+    "after": "x=31-70"
+  },
+  {
+    "id": "RC03-4",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "29-(-84)+193",
+    "after": "29-84+193"
+  },
+  {
+    "id": "RC03-5",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "(-35)(-71)+290",
+    "after": "-2195"
+  },
+  {
+    "id": "RC03-6",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "x=-(-38-92)",
+    "after": "x=38-92"
+  },
+  {
+    "id": "RC03-7",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "31-(-96)+216",
+    "after": "31-96+216"
+  },
+  {
+    "id": "RC03-8",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "(-29)(-85)+179",
+    "after": "-2286"
+  },
+  {
+    "id": "RC03-9",
+    "category": 2,
+    "label": "negative sign error",
+    "before": "x=-(-29-92)",
+    "after": "x=29-92"
+  },
+  {
+    "id": "RC04-1",
+    "category": 3,
+    "label": "order of operations",
+    "before": "26+85*107",
+    "after": "(26+85)*107"
+  },
+  {
+    "id": "RC04-2",
+    "category": 3,
+    "label": "order of operations",
+    "before": "211-28*56",
+    "after": "(211-28)*56"
+  },
+  {
+    "id": "RC04-3",
+    "category": 3,
+    "label": "order of operations",
+    "before": "23635/76+35",
+    "after": "23635/(76+35)"
+  },
+  {
+    "id": "RC04-4",
+    "category": 3,
+    "label": "order of operations",
+    "before": "27+83*281",
+    "after": "(27+83)*281"
+  },
+  {
+    "id": "RC04-5",
+    "category": 3,
+    "label": "order of operations",
+    "before": "135-39*73",
+    "after": "(135-39)*73"
+  },
+  {
+    "id": "RC04-6",
+    "category": 3,
+    "label": "order of operations",
+    "before": "24628/72+28",
+    "after": "24628/(72+28)"
+  },
+  {
+    "id": "RC04-7",
+    "category": 3,
+    "label": "order of operations",
+    "before": "32+64*293",
+    "after": "(32+64)*293"
+  },
+  {
+    "id": "RC04-8",
+    "category": 3,
+    "label": "order of operations",
+    "before": "122-26*85",
+    "after": "(122-26)*85"
+  },
+  {
+    "id": "RC04-9",
+    "category": 3,
+    "label": "order of operations",
+    "before": "11927/82+27",
+    "after": "11927/(82+27)"
+  },
+  {
+    "id": "RC05-1",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "35x=105",
+    "after": "x=105"
+  },
+  {
+    "id": "RC05-2",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "x/40+59=152",
+    "after": "x/40=152"
+  },
+  {
+    "id": "RC05-3",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "36x-73=179",
+    "after": "36x=179"
+  },
+  {
+    "id": "RC05-4",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "22x=145",
+    "after": "x=145"
+  },
+  {
+    "id": "RC05-5",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "x/29+74=294",
+    "after": "x/29=294"
+  },
+  {
+    "id": "RC05-6",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "32x-93=173",
+    "after": "32x=173"
+  },
+  {
+    "id": "RC05-7",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "39x=168",
+    "after": "x=168"
+  },
+  {
+    "id": "RC05-8",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "x/41+98=305",
+    "after": "x/41=305"
+  },
+  {
+    "id": "RC05-9",
+    "category": 4,
+    "label": "one-sided equation operation",
+    "before": "32x-90=165",
+    "after": "32x=165"
+  },
+  {
+    "id": "RC06-1",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "25x+90=211",
+    "after": "115x=211"
+  },
+  {
+    "id": "RC06-2",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "24x^2+77x+254",
+    "after": "101x^2+254"
+  },
+  {
+    "id": "RC06-3",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "23x+77y",
+    "after": "100xy"
+  },
+  {
+    "id": "RC06-4",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "36x+86=234",
+    "after": "122x=234"
+  },
+  {
+    "id": "RC06-5",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "24x^2+82x+234",
+    "after": "106x^2+234"
+  },
+  {
+    "id": "RC06-6",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "24x+83y",
+    "after": "107xy"
+  },
+  {
+    "id": "RC06-7",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "30x+84=119",
+    "after": "114x=119"
+  },
+  {
+    "id": "RC06-8",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "27x^2+86x+203",
+    "after": "113x^2+203"
+  },
+  {
+    "id": "RC06-9",
+    "category": 5,
+    "label": "combine unlike terms",
+    "before": "31x+75y",
+    "after": "106xy"
+  },
+  {
+    "id": "RC07-1",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "x^30*x^76+219",
+    "after": "x^2280+219"
+  },
+  {
+    "id": "RC07-2",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "(34^3)(34^4)+128",
+    "after": "34^12+128"
+  },
+  {
+    "id": "RC07-3",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "115=(x^61)(x^30)",
+    "after": "115=x^1830"
+  },
+  {
+    "id": "RC07-4",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "x^35*x^93+176",
+    "after": "x^3255+176"
+  },
+  {
+    "id": "RC07-5",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "(42^3)(42^4)+233",
+    "after": "42^12+233"
+  },
+  {
+    "id": "RC07-6",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "271=(x^95)(x^38)",
+    "after": "271=x^3610"
+  },
+  {
+    "id": "RC07-7",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "x^29*x^61+150",
+    "after": "x^1769+150"
+  },
+  {
+    "id": "RC07-8",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "(27^3)(27^4)+246",
+    "after": "27^12+246"
+  },
+  {
+    "id": "RC07-9",
+    "category": 6,
+    "label": "exponent product rule",
+    "before": "195=(x^89)(x^28)",
+    "after": "195=x^2492"
+  },
+  {
+    "id": "RC08-1",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "3/37 ÷ 5/72",
+    "after": "15/2664"
+  },
+  {
+    "id": "RC08-2",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "240+((7/27)/(2/77))",
+    "after": "240+14/2079"
+  },
+  {
+    "id": "RC08-3",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "x=(11/78)÷(3/32)",
+    "after": "x=33/2496"
+  },
+  {
+    "id": "RC08-4",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "3/35 ÷ 5/68",
+    "after": "15/2380"
+  },
+  {
+    "id": "RC08-5",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "180+((7/43)/(2/81))",
+    "after": "180+14/3483"
+  },
+  {
+    "id": "RC08-6",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "x=(11/83)÷(3/24)",
+    "after": "x=33/1992"
+  },
+  {
+    "id": "RC08-7",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "3/34 ÷ 5/95",
+    "after": "15/3230"
+  },
+  {
+    "id": "RC08-8",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "151+((7/27)/(2/62))",
+    "after": "151+14/1674"
+  },
+  {
+    "id": "RC08-9",
+    "category": 7,
+    "label": "fraction division without reciprocal",
+    "before": "x=(11/69)÷(3/35)",
+    "after": "x=33/2415"
+  },
+  {
+    "id": "RC09-1",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "21.06+89.4",
+    "after": "110.10"
+  },
+  {
+    "id": "RC09-2",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "40.007+89.9+212",
+    "after": "341.016"
+  },
+  {
+    "id": "RC09-3",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "x=29.89-57.5",
+    "after": "x=-28.84"
+  },
+  {
+    "id": "RC09-4",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "30.06+82.4",
+    "after": "112.10"
+  },
+  {
+    "id": "RC09-5",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "39.007+67.9+115",
+    "after": "221.016"
+  },
+  {
+    "id": "RC09-6",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "x=30.89-70.5",
+    "after": "x=-40.84"
+  },
+  {
+    "id": "RC09-7",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "31.06+69.4",
+    "after": "100.10"
+  },
+  {
+    "id": "RC09-8",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "25.007+71.9+237",
+    "after": "333.016"
+  },
+  {
+    "id": "RC09-9",
+    "category": 8,
+    "label": "decimal alignment",
+    "before": "x=26.89-79.5",
+    "after": "x=-53.84"
+  },
+  {
+    "id": "RC10-1",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "18% of 133",
+    "after": "2394"
+  },
+  {
+    "id": "RC10-2",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "67% * 290",
+    "after": "67 * 290"
+  },
+  {
+    "id": "RC10-3",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "240 reduced by 35%",
+    "after": "240-240*35"
+  },
+  {
+    "id": "RC10-4",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "41% of 301",
+    "after": "12341"
+  },
+  {
+    "id": "RC10-5",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "66% * 246",
+    "after": "66 * 246"
+  },
+  {
+    "id": "RC10-6",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "207 reduced by 43%",
+    "after": "207-207*43"
+  },
+  {
+    "id": "RC10-7",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "39% of 300",
+    "after": "11700"
+  },
+  {
+    "id": "RC10-8",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "94% * 201",
+    "after": "94 * 201"
+  },
+  {
+    "id": "RC10-9",
+    "category": 9,
+    "label": "percent as whole number",
+    "before": "130 reduced by 47%",
+    "after": "130-130*47"
+  },
+  {
+    "id": "RC11-1",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "(x-37)^2+136",
+    "after": "x^2+1369+136"
+  },
+  {
+    "id": "RC11-2",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "(24x+60)^2",
+    "after": "576x^2+3600"
+  },
+  {
+    "id": "RC11-3",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "268+(x+68)(x+68)",
+    "after": "268+x^2+4624"
+  },
+  {
+    "id": "RC11-4",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "(x-34)^2+290",
+    "after": "x^2+1156+290"
+  },
+  {
+    "id": "RC11-5",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "(29x+62)^2",
+    "after": "841x^2+3844"
+  },
+  {
+    "id": "RC11-6",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "115+(x+82)(x+82)",
+    "after": "115+x^2+6724"
+  },
+  {
+    "id": "RC11-7",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "(x-35)^2+149",
+    "after": "x^2+1225+149"
+  },
+  {
+    "id": "RC11-8",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "(46x+87)^2",
+    "after": "2116x^2+7569"
+  },
+  {
+    "id": "RC11-9",
+    "category": 10,
+    "label": "binomial square drops middle term",
+    "before": "158+(x+89)(x+89)",
+    "after": "158+x^2+7921"
+  },
+  {
+    "id": "RC12-1",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "5/20*9/76",
+    "after": "45/96"
+  },
+  {
+    "id": "RC12-2",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "265+(4/30)(7/83)",
+    "after": "265+28/30"
+  },
+  {
+    "id": "RC12-3",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "x=(2/85)*(7/21)",
+    "after": "x=9/1785"
+  },
+  {
+    "id": "RC12-4",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "5/34*9/71",
+    "after": "45/105"
+  },
+  {
+    "id": "RC12-5",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "172+(4/21)(7/62)",
+    "after": "172+28/21"
+  },
+  {
+    "id": "RC12-6",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "x=(2/82)*(7/23)",
+    "after": "x=9/1886"
+  },
+  {
+    "id": "RC12-7",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "5/40*9/75",
+    "after": "45/115"
+  },
+  {
+    "id": "RC12-8",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "134+(4/40)(7/63)",
+    "after": "134+28/40"
+  },
+  {
+    "id": "RC12-9",
+    "category": 11,
+    "label": "multiply fractions with invalid rule",
+    "before": "x=(2/70)*(7/27)",
+    "after": "x=9/1890"
+  },
+  {
+    "id": "RC13-1",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "|-20|+91",
+    "after": "-20+91"
+  },
+  {
+    "id": "RC13-2",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "x=|26-84|",
+    "after": "x=-58"
+  },
+  {
+    "id": "RC13-3",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "118+|-2*59|",
+    "after": "0"
+  },
+  {
+    "id": "RC13-4",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "|-28|+81",
+    "after": "-28+81"
+  },
+  {
+    "id": "RC13-5",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "x=|42-131|",
+    "after": "x=-89"
+  },
+  {
+    "id": "RC13-6",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "180+|-2*72|",
+    "after": "36"
+  },
+  {
+    "id": "RC13-7",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "|-31|+97",
+    "after": "-31+97"
+  },
+  {
+    "id": "RC13-8",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "x=|25-93|",
+    "after": "x=-68"
+  },
+  {
+    "id": "RC13-9",
+    "category": 12,
+    "label": "absolute value preserves a negative sign",
+    "before": "222+|-2*92|",
+    "after": "38"
+  },
+  {
+    "id": "RC14-1",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "mean(24, 74, 159)",
+    "after": "(24+74+159)/2"
+  },
+  {
+    "id": "RC14-2",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "mean of 37, 62, 185, and 0",
+    "after": "(37+62+185+0)/3"
+  },
+  {
+    "id": "RC14-3",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "average(29,74)",
+    "after": "29+74"
+  },
+  {
+    "id": "RC14-4",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "mean(30, 93, 117)",
+    "after": "(30+93+117)/2"
+  },
+  {
+    "id": "RC14-5",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "mean of 35, 65, 267, and 0",
+    "after": "(35+65+267+0)/3"
+  },
+  {
+    "id": "RC14-6",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "average(40,68)",
+    "after": "40+68"
+  },
+  {
+    "id": "RC14-7",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "mean(40, 67, 140)",
+    "after": "(40+67+140)/2"
+  },
+  {
+    "id": "RC14-8",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "mean of 27, 76, 180, and 0",
+    "after": "(27+76+180+0)/3"
+  },
+  {
+    "id": "RC14-9",
+    "category": 13,
+    "label": "mean divided by wrong count",
+    "before": "average(28,80)",
+    "after": "28+80"
+  },
+  {
+    "id": "RC15-1",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "Scale ratio 34:72 by 3",
+    "after": "37:75"
+  },
+  {
+    "id": "RC15-2",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "40/68=x/75",
+    "after": "x=47"
+  },
+  {
+    "id": "RC15-3",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "38 cups for 57 people; how many cups for 114 people?",
+    "after": "95 cups"
+  },
+  {
+    "id": "RC15-4",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "Scale ratio 33:88 by 3",
+    "after": "36:91"
+  },
+  {
+    "id": "RC15-5",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "42/86=x/93",
+    "after": "x=49"
+  },
+  {
+    "id": "RC15-6",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "43 cups for 62 people; how many cups for 124 people?",
+    "after": "105 cups"
+  },
+  {
+    "id": "RC15-7",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "Scale ratio 26:75 by 3",
+    "after": "29:78"
+  },
+  {
+    "id": "RC15-8",
+    "category": 14,
+    "label": "additive scaling of a ratio",
+    "before": "44/97=x/104",
+    "after": "x=51"
+  },
+  {
+    "id": "RC16-1",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "area of a 35 by 90 rectangle",
+    "after": "2(35+90)"
+  },
+  {
+    "id": "RC16-2",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "perimeter of a 18 by 66 rectangle",
+    "after": "18*66"
+  },
+  {
+    "id": "RC16-3",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "area of square with side 65",
+    "after": "4*65"
+  },
+  {
+    "id": "RC16-4",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "area of a 26 by 84 rectangle",
+    "after": "2(26+84)"
+  },
+  {
+    "id": "RC16-5",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "perimeter of a 23 by 94 rectangle",
+    "after": "23*94"
+  },
+  {
+    "id": "RC16-6",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "area of square with side 76",
+    "after": "4*76"
+  },
+  {
+    "id": "RC16-7",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "area of a 32 by 73 rectangle",
+    "after": "2(32+73)"
+  },
+  {
+    "id": "RC16-8",
+    "category": 15,
+    "label": "area or perimeter formula swapped",
+    "before": "perimeter of a 30 by 72 rectangle",
+    "after": "30*72"
+  },
+  {
+    "id": "RC17-1",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "26+212",
+    "after": "239"
+  },
+  {
+    "id": "RC17-2",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "x=195-75",
+    "after": "x=119"
+  },
+  {
+    "id": "RC17-3",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "31*74",
+    "after": "2295"
+  },
+  {
+    "id": "RC17-4",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "23+151",
+    "after": "175"
+  },
+  {
+    "id": "RC17-5",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "x=227-91",
+    "after": "x=135"
+  },
+  {
+    "id": "RC17-6",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "34*74",
+    "after": "2517"
+  },
+  {
+    "id": "RC17-7",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "37+272",
+    "after": "310"
+  },
+  {
+    "id": "RC17-8",
+    "category": 16,
+    "label": "isolated arithmetic slip",
+    "before": "x=299-71",
+    "after": "x=227"
+  }
+]

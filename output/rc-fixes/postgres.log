@@ -1,0 +1,13 @@
+NOTICE:  relation "class_diagnoses" already exists, skipping
+NOTICE:  relation "class_diagnoses_room_day" already exists, skipping
+NOTICE:  relation "class_request_budget" already exists, skipping
+NOTICE:  relation "class_diagnoses" already exists, skipping
+NOTICE:  relation "class_diagnoses_room_day" already exists, skipping
+NOTICE:  relation "class_request_budget" already exists, skipping
+PASS grant and RLS inventory, including archived RPCs
+PASS service role write, deduplication, resolution and room isolation
+PASS hosted quota, refused reservation atomicity and window reset
+PASS hosted verdict replacement in both directions
+misconception-rc-fixes-pg
+persisted|2|t
+quota|322|1

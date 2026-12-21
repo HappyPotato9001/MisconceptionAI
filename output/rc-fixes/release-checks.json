@@ -1,0 +1,428 @@
+[
+  {
+    "id": "A01",
+    "name": "Authorized SQLite diagnosis, rejected unchanged correction, accepted correction, teacher analytics",
+    "status": "pass",
+    "detail": {
+      "diagnosis": {
+        "index": 1,
+        "skill": 0,
+        "match": {
+          "uncertain": false,
+          "similarity": 0,
+          "source": "operation"
+        },
+        "uncertain": false,
+        "question": "Which terms inside the parentheses does the outside factor reach?",
+        "hints": [
+          "Think of equal groups.",
+          "Draw an arrow from the factor to each term.",
+          "Which factor is attached to the constant?"
+        ],
+        "taxonomyId": "MC-DISTRIBUTION",
+        "passed": true,
+        "id": "01e0ff94-64a8-4022-a659-7db0cba624d7"
+      },
+      "reports": {
+        "total": 1,
+        "rate": 100,
+        "rank": [
+          {
+            "name": "Incomplete Distribution",
+            "skill": 0,
+            "n": 1,
+            "pct": 100
+          }
+        ]
+      }
+    },
+    "ms": 144
+  },
+  {
+    "id": "A02",
+    "name": "Eight concurrent distinct ordinary diagnoses all persist",
+    "status": "pass",
+    "detail": [
+      {
+        "status": 200,
+        "ms": 85
+      },
+      {
+        "status": 200,
+        "ms": 464
+      },
+      {
+        "status": 200,
+        "ms": 266
+      },
+      {
+        "status": 200,
+        "ms": 227
+      },
+      {
+        "status": 200,
+        "ms": 167
+      },
+      {
+        "status": 200,
+        "ms": 363
+      },
+      {
+        "status": 200,
+        "ms": 313
+      },
+      {
+        "status": 200,
+        "ms": 204
+      }
+    ],
+    "ms": 515
+  },
+  {
+    "id": "A03",
+    "name": "Simultaneous unchanged worksheet reuses its event",
+    "status": "pass",
+    "detail": {
+      "total": 9,
+      "retryCount": 2
+    },
+    "ms": 172
+  },
+  {
+    "id": "A04",
+    "name": "Teacher room and read permissions",
+    "status": "pass",
+    "detail": {
+      "anonymous": 401,
+      "student": 403,
+      "otherRoomTeacher": 403,
+      "authorizedEmptyRoom": 0
+    },
+    "ms": 173
+  },
+  {
+    "id": "A05",
+    "name": "Timing baseline for ordinary practice and aggregate reads",
+    "status": "pass",
+    "detail": {
+      "practice/generate": {
+        "n": 15,
+        "p50": 36,
+        "p95": 114,
+        "ms": [
+          9,
+          11,
+          21,
+          25,
+          27,
+          33,
+          34,
+          36,
+          38,
+          39,
+          41,
+          47,
+          48,
+          73,
+          114
+        ]
+      },
+      "teacher/analytics": {
+        "n": 15,
+        "p50": 12,
+        "p95": 20,
+        "ms": [
+          9,
+          10,
+          10,
+          11,
+          11,
+          11,
+          12,
+          12,
+          12,
+          13,
+          14,
+          14,
+          14,
+          16,
+          20
+        ]
+      }
+    },
+    "ms": 790
+  },
+  {
+    "id": "A06",
+    "name": "Diagnoses and correction survive isolated process restart",
+    "status": "pass",
+    "detail": {
+      "total": 9,
+      "rate": 11
+    },
+    "ms": 6029
+  },
+  {
+    "id": "A07",
+    "name": "SQLite diagnosis records exclude raw student work and images",
+    "status": "pass",
+    "detail": {
+      "count": 9,
+      "columns": [
+        "id",
+        "classCode",
+        "skill",
+        "resolved",
+        "createdAt",
+        "ownerId",
+        "proof",
+        "submission"
+      ]
+    },
+    "ms": 117
+  },
+  {
+    "id": "A08",
+    "name": "Local quota rejects the thirteenth ordinary request within a minute",
+    "status": "pass",
+    "detail": {
+      "accepted": 12,
+      "status": 429,
+      "retryAfter": 60
+    },
+    "ms": 650
+  },
+  {
+    "id": "A09",
+    "name": "Remote diagnosis makes one classifier request and returns approved guidance",
+    "status": "pass",
+    "detail": {
+      "classifierCalls": 1,
+      "reviewedHints": [
+        "Think of equal groups.",
+        "Draw an arrow from the factor to each term.",
+        "Which factor is attached to the constant?"
+      ]
+    },
+    "ms": 344
+  },
+  {
+    "id": "A10",
+    "name": "Mock vision response survives connected API validation",
+    "status": "pass",
+    "detail": {
+      "lines": [
+        {
+          "latex": "7(x+13)=154",
+          "confidence": 0.79,
+          "box": [
+            0.1,
+            0.1,
+            0.8,
+            0.2
+          ]
+        }
+      ]
+    },
+    "ms": 70
+  },
+  {
+    "id": "A11",
+    "name": "Fresh uncertain diagnosis excluded from misconception rank and warm-up",
+    "status": "pass",
+    "detail": {
+      "unclassified": 1,
+      "rank": [
+        {
+          "name": "Incomplete Distribution",
+          "skill": 0,
+          "n": 1,
+          "pct": 50
+        }
+      ],
+      "warmup": [
+        {
+          "latex": "7(x+4)=7x+\\square",
+          "question": "Which terms inside the parentheses does the outside factor reach?"
+        }
+      ]
+    },
+    "ms": 236
+  },
+  {
+    "id": "A12",
+    "name": "Latest uncertain verdict agrees with the persisted classification for repeated work",
+    "status": "pass",
+    "detail": {
+      "repeatedIdMatches": true,
+      "studentUncertain": true,
+      "rank": [],
+      "unclassified": 2,
+      "warmupItems": 0
+    },
+    "ms": 126
+  },
+  {
+    "id": "A13",
+    "name": "Invalid model response is recoverable 503",
+    "status": "pass",
+    "detail": {
+      "status": 503,
+      "body": {
+        "error": "The service is temporarily unavailable. Please retry."
+      },
+      "retryAfter": null,
+      "ms": 51
+    },
+    "ms": 51
+  },
+  {
+    "id": "A14",
+    "name": "Unavailable database upstream is recoverable 503",
+    "status": "pass",
+    "detail": {
+      "status": 503,
+      "body": {
+        "error": "Classroom storage is temporarily unavailable."
+      },
+      "retryAfter": null,
+      "ms": 200
+    },
+    "ms": 391
+  },
+  {
+    "id": "A15",
+    "name": "Provider timeout is recoverable 504",
+    "status": "pass",
+    "detail": {
+      "status": 504,
+      "body": {
+        "error": "The service timed out. Please retry."
+      },
+      "retryAfter": null,
+      "ms": 11232
+    },
+    "ms": 11232
+  },
+  {
+    "id": "A16",
+    "name": "Paid-route quota limits synthetic OCR requests to six per minute",
+    "status": "pass",
+    "detail": {
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        429
+      ],
+      "billableStubCalls": 6
+    },
+    "ms": 708
+  },
+  {
+    "id": "B01",
+    "name": "Desktop notebook, hints, valid fix, then recheck a later error",
+    "status": "pass",
+    "ms": 1923
+  },
+  {
+    "id": "B02",
+    "name": "Synthetic upload, rotation, manual transcription, and canvas export",
+    "status": "pass",
+    "ms": 2412
+  },
+  {
+    "id": "B03",
+    "name": "Fake camera stream stops when capture is cancelled",
+    "status": "pass",
+    "ms": 860
+  },
+  {
+    "id": "B04",
+    "name": "HTTP 400 stays editable; HTTP 503, broken transport and malformed success recover via Retry",
+    "status": "pass",
+    "ms": 1157
+  },
+  {
+    "id": "B05",
+    "name": "Tablet practice filters, six editor controls, invalid answer and reload",
+    "status": "pass",
+    "ms": 2125
+  },
+  {
+    "id": "B06",
+    "name": "Class switch preserves draft and mastery and isolates same-class users",
+    "status": "pass",
+    "ms": 3413
+  },
+  {
+    "id": "B07",
+    "name": "Uncertain diagnosis does not steer the student into an unrelated skill",
+    "status": "pass",
+    "ms": 1564
+  },
+  {
+    "id": "B08",
+    "name": "Private teacher report and CSV reflect distinct uncertain and confirmed events",
+    "status": "pass",
+    "detail": {
+      "filename": "RC-A-B104C1-last-7-days.csv",
+      "customUnclassified": true,
+      "emptyRoom": "RC-B-B104C1"
+    },
+    "ms": 3105
+  },
+  {
+    "id": "B09",
+    "name": "Mobile Spanish, high contrast, large text, skip link and responsive navigation",
+    "status": "pass",
+    "ms": 2439
+  },
+  {
+    "id": "B10",
+    "name": "Reasoning Lab, Blind Review and Impact development evidence",
+    "status": "pass",
+    "ms": 1535
+  },
+  {
+    "id": "B11",
+    "name": "Judge walkthrough and synthetic class warm-up complete in-browser",
+    "status": "pass",
+    "ms": 3806
+  },
+  {
+    "id": "B12",
+    "name": "Practice remains usable when browser storage is denied",
+    "status": "pass",
+    "ms": 1645
+  },
+  {
+    "id": "B13",
+    "name": "A draft survives reloading a practice deep link after changing skill",
+    "status": "pass",
+    "ms": 1167
+  },
+  {
+    "id": "B14",
+    "name": "Bundled competition video loads and can seek in Chromium",
+    "status": "pass",
+    "detail": {
+      "durationSeconds": 128,
+      "seekSeconds": 35
+    },
+    "ms": 700
+  },
+  {
+    "id": "B15",
+    "name": "Browser displays mocked connected transcription and honors student edits",
+    "status": "pass",
+    "detail": {
+      "mockTranscription": "7+25; 33",
+      "studentCorrection": "32"
+    },
+    "ms": 905
+  }
+]

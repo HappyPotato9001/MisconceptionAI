@@ -1,0 +1,19 @@
+before historical 279/280 M261
+before independentMath 285/300 RM020 RM040 RM060 RM080 RM100 RM120 RM140 RM160 RM180 RM200 RM220 RM240 RM260 RM280 RM300
+before classifierRegression direct {"total":150,"correct":89,"predictions":104,"deferred":46,"unsupported":0,"openingError":0,"noError":0,"accuracy":0.5933333333333334,"selectiveAccuracy":0.8557692307692307,"deferralRate":0.30666666666666664,"macroPrecision":0.8340336134453782,"macroRecall":0.5882352941176471,"macroF1":0.645401657166363}
+before classifierRegression worksheet {"total":150,"correct":74,"predictions":89,"deferred":9,"unsupported":52,"openingError":0,"noError":0,"accuracy":0.49333333333333335,"selectiveAccuracy":0.8314606741573034,"deferralRate":0.06,"macroPrecision":0.657563025210084,"macroRecall":0.4877450980392157,"macroF1":0.5250808015513898}
+before freshClassifier direct {"total":170,"correct":115,"predictions":120,"deferred":50,"unsupported":0,"openingError":0,"noError":0,"accuracy":0.6764705882352942,"selectiveAccuracy":0.9583333333333334,"deferralRate":0.29411764705882354,"macroPrecision":0.8627450980392157,"macroRecall":0.6764705882352942,"macroF1":0.7333333333333332}
+before freshClassifier worksheet {"total":170,"correct":80,"predictions":85,"deferred":15,"unsupported":60,"openingError":10,"noError":0,"accuracy":0.47058823529411764,"selectiveAccuracy":0.9411764705882353,"deferralRate":0.08823529411764706,"macroPrecision":0.627450980392157,"macroRecall":0.47058823529411764,"macroF1":0.5176470588235293}
+after historical 279/280 M261
+after independentMath 300/300
+after classifierRegression direct {"total":150,"correct":113,"predictions":113,"deferred":37,"unsupported":0,"openingError":0,"noError":0,"accuracy":0.7533333333333333,"selectiveAccuracy":1,"deferralRate":0.24666666666666667,"macroPrecision":0.9411764705882353,"macroRecall":0.7475490196078431,"macroF1":0.8026737967914439}
+after classifierRegression worksheet {"total":150,"correct":92,"predictions":92,"deferred":6,"unsupported":52,"openingError":0,"noError":0,"accuracy":0.6133333333333333,"selectiveAccuracy":1,"deferralRate":0.04,"macroPrecision":0.7058823529411765,"macroRecall":0.6078431372549019,"macroF1":0.6352941176470589}
+after freshClassifier direct {"total":170,"correct":140,"predictions":140,"deferred":30,"unsupported":0,"openingError":0,"noError":0,"accuracy":0.8235294117647058,"selectiveAccuracy":1,"deferralRate":0.17647058823529413,"macroPrecision":0.9411764705882353,"macroRecall":0.8235294117647058,"macroF1":0.8627450980392155}
+after freshClassifier worksheet {"total":170,"correct":95,"predictions":95,"deferred":5,"unsupported":60,"openingError":10,"noError":0,"accuracy":0.5588235294117647,"selectiveAccuracy":1,"deferralRate":0.029411764705882353,"macroPrecision":0.6470588235294118,"macroRecall":0.5588235294117647,"macroF1":0.588235294117647}
+(node:34704) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/output/rc-audit/snapshot/lib/provider.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Sonny\OneDrive\Codex Projects\MisconceptionAI-main\output\rc-audit\snapshot\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34704) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Sonny/OneDrive/Codex%20Projects/MisconceptionAI-main/lib/provider.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Sonny\OneDrive\Codex Projects\MisconceptionAI-main\package.json.

@@ -1,0 +1,2777 @@
+[
+  {
+    "id": "RM001",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-74+19*5",
+      "-74+95",
+      "21"
+    ]
+  },
+  {
+    "id": "RM002",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "74+19*5",
+      "74+95",
+      "170",
+      "171"
+    ]
+  },
+  {
+    "id": "RM003",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "5(x+19)=-35",
+      "2x=-52",
+      "x=-26"
+    ]
+  },
+  {
+    "id": "RM004",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "5(x+74)=151",
+      "5x+74=151"
+    ]
+  },
+  {
+    "id": "RM005",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/74+1/19",
+      "93/1406"
+    ]
+  },
+  {
+    "id": "RM006",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+74)/5=151/5",
+      "x+74=151",
+      "x=77"
+    ]
+  },
+  {
+    "id": "RM007",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "74/(-19)",
+      "(-74)/19"
+    ]
+  },
+  {
+    "id": "RM008",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-74)^2+151",
+      "-5325"
+    ]
+  },
+  {
+    "id": "RM009",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "5^(-2)+151",
+      "3776/25"
+    ]
+  },
+  {
+    "id": "RM010",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "5^(1+2)+151",
+      "276"
+    ]
+  },
+  {
+    "id": "RM011",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "74000000000000000+0.1",
+      "74000000000000000+0.2"
+    ]
+  },
+  {
+    "id": "RM012",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{74}{19}+\\frac{151}{19}",
+      "225÷19"
+    ]
+  },
+  {
+    "id": "RM013",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-151|",
+      "x=151"
+    ]
+  },
+  {
+    "id": "RM014",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "74/0+151",
+      "151"
+    ]
+  },
+  {
+    "id": "RM015",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=151+74/(19-19)",
+      "x=151"
+    ]
+  },
+  {
+    "id": "RM016",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=151+x(x-1)(x+1)(x-2)(x+2)",
+      "x=151"
+    ]
+  },
+  {
+    "id": "RM017",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-5)/(x-5)=151",
+      "1=151"
+    ]
+  },
+  {
+    "id": "RM018",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+151)=5",
+      "x=-126"
+    ]
+  },
+  {
+    "id": "RM019",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=74 151",
+      "x=74151"
+    ]
+  },
+  {
+    "id": "RM020",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+151=x",
+      "151=0"
+    ]
+  },
+  {
+    "id": "RM021",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-22+29*5",
+      "-22+145",
+      "123"
+    ]
+  },
+  {
+    "id": "RM022",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "22+29*5",
+      "22+145",
+      "168",
+      "169"
+    ]
+  },
+  {
+    "id": "RM023",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "5(x+29)=35",
+      "2x=-44",
+      "x=-22"
+    ]
+  },
+  {
+    "id": "RM024",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "5(x+22)=348",
+      "5x+22=348"
+    ]
+  },
+  {
+    "id": "RM025",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/22+1/29",
+      "51/638"
+    ]
+  },
+  {
+    "id": "RM026",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+22)/5=348/5",
+      "x+22=348",
+      "x=326"
+    ]
+  },
+  {
+    "id": "RM027",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "22/(-29)",
+      "(-22)/29"
+    ]
+  },
+  {
+    "id": "RM028",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-22)^2+348",
+      "-136"
+    ]
+  },
+  {
+    "id": "RM029",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "5^(-2)+1348",
+      "33701/25"
+    ]
+  },
+  {
+    "id": "RM030",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "5^(1+2)+1348",
+      "1473"
+    ]
+  },
+  {
+    "id": "RM031",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "22000000000000000+1.1",
+      "22000000000000000+1.2"
+    ]
+  },
+  {
+    "id": "RM032",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{22}{29}+\\frac{348}{29}",
+      "370÷29"
+    ]
+  },
+  {
+    "id": "RM033",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-1348|",
+      "x=1348"
+    ]
+  },
+  {
+    "id": "RM034",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "22/0+348",
+      "348"
+    ]
+  },
+  {
+    "id": "RM035",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=348+22/(29-29)",
+      "x=348"
+    ]
+  },
+  {
+    "id": "RM036",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=1348+x(x-1)(x+1)(x-2)(x+2)",
+      "x=1348"
+    ]
+  },
+  {
+    "id": "RM037",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-13)/(x-13)=348",
+      "1=348"
+    ]
+  },
+  {
+    "id": "RM038",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+348)=5",
+      "x=-323"
+    ]
+  },
+  {
+    "id": "RM039",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=22 348",
+      "x=22348"
+    ]
+  },
+  {
+    "id": "RM040",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+1348=x",
+      "1348=0"
+    ]
+  },
+  {
+    "id": "RM041",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-57+26*4",
+      "-57+104",
+      "47"
+    ]
+  },
+  {
+    "id": "RM042",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "57+26*4",
+      "57+104",
+      "162",
+      "163"
+    ]
+  },
+  {
+    "id": "RM043",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "4(x+26)=-24",
+      "2x=-64",
+      "x=-32"
+    ]
+  },
+  {
+    "id": "RM044",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "4(x+57)=513",
+      "4x+57=513"
+    ]
+  },
+  {
+    "id": "RM045",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/57+1/26",
+      "83/1482"
+    ]
+  },
+  {
+    "id": "RM046",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+57)/4=513/4",
+      "x+57=513",
+      "x=456"
+    ]
+  },
+  {
+    "id": "RM047",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "57/(-26)",
+      "(-57)/26"
+    ]
+  },
+  {
+    "id": "RM048",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-57)^2+513",
+      "-2736"
+    ]
+  },
+  {
+    "id": "RM049",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "4^(-2)+2513",
+      "40209/16"
+    ]
+  },
+  {
+    "id": "RM050",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "4^(1+2)+2513",
+      "2577"
+    ]
+  },
+  {
+    "id": "RM051",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "57000000000000000+2.1",
+      "57000000000000000+2.2"
+    ]
+  },
+  {
+    "id": "RM052",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{57}{26}+\\frac{513}{26}",
+      "570÷26"
+    ]
+  },
+  {
+    "id": "RM053",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-2513|",
+      "x=2513"
+    ]
+  },
+  {
+    "id": "RM054",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "57/0+513",
+      "513"
+    ]
+  },
+  {
+    "id": "RM055",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=513+57/(26-26)",
+      "x=513"
+    ]
+  },
+  {
+    "id": "RM056",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=2513+x(x-1)(x+1)(x-2)(x+2)",
+      "x=2513"
+    ]
+  },
+  {
+    "id": "RM057",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-5)/(x-5)=513",
+      "1=513"
+    ]
+  },
+  {
+    "id": "RM058",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+513)=4",
+      "x=-497"
+    ]
+  },
+  {
+    "id": "RM059",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=57 513",
+      "x=57513"
+    ]
+  },
+  {
+    "id": "RM060",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+2513=x",
+      "2513=0"
+    ]
+  },
+  {
+    "id": "RM061",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-18+55*5",
+      "-18+275",
+      "257"
+    ]
+  },
+  {
+    "id": "RM062",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "18+55*5",
+      "18+275",
+      "294",
+      "295"
+    ]
+  },
+  {
+    "id": "RM063",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "5(x+55)=190",
+      "2x=-34",
+      "x=-17"
+    ]
+  },
+  {
+    "id": "RM064",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "5(x+18)=724",
+      "5x+18=724"
+    ]
+  },
+  {
+    "id": "RM065",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/18+1/55",
+      "73/990"
+    ]
+  },
+  {
+    "id": "RM066",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+18)/5=724/5",
+      "x+18=724",
+      "x=706"
+    ]
+  },
+  {
+    "id": "RM067",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "18/(-55)",
+      "(-18)/55"
+    ]
+  },
+  {
+    "id": "RM068",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-18)^2+724",
+      "400"
+    ]
+  },
+  {
+    "id": "RM069",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "5^(-2)+3724",
+      "93101/25"
+    ]
+  },
+  {
+    "id": "RM070",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "5^(1+2)+3724",
+      "3849"
+    ]
+  },
+  {
+    "id": "RM071",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "18000000000000000+3.1",
+      "18000000000000000+3.2"
+    ]
+  },
+  {
+    "id": "RM072",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{18}{55}+\\frac{724}{55}",
+      "742÷55"
+    ]
+  },
+  {
+    "id": "RM073",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-3724|",
+      "x=3724"
+    ]
+  },
+  {
+    "id": "RM074",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "18/0+724",
+      "724"
+    ]
+  },
+  {
+    "id": "RM075",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=724+18/(55-55)",
+      "x=724"
+    ]
+  },
+  {
+    "id": "RM076",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=3724+x(x-1)(x+1)(x-2)(x+2)",
+      "x=3724"
+    ]
+  },
+  {
+    "id": "RM077",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-9)/(x-9)=724",
+      "1=724"
+    ]
+  },
+  {
+    "id": "RM078",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+724)=5",
+      "x=-699"
+    ]
+  },
+  {
+    "id": "RM079",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=18 724",
+      "x=18724"
+    ]
+  },
+  {
+    "id": "RM080",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+3724=x",
+      "3724=0"
+    ]
+  },
+  {
+    "id": "RM081",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-40+50*7",
+      "-40+350",
+      "310"
+    ]
+  },
+  {
+    "id": "RM082",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "40+50*7",
+      "40+350",
+      "391",
+      "392"
+    ]
+  },
+  {
+    "id": "RM083",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "7(x+50)=259",
+      "2x=-26",
+      "x=-13"
+    ]
+  },
+  {
+    "id": "RM084",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "7(x+40)=968",
+      "7x+40=968"
+    ]
+  },
+  {
+    "id": "RM085",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/40+1/50",
+      "90/2000"
+    ]
+  },
+  {
+    "id": "RM086",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+40)/7=968/7",
+      "x+40=968",
+      "x=928"
+    ]
+  },
+  {
+    "id": "RM087",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "40/(-50)",
+      "(-40)/50"
+    ]
+  },
+  {
+    "id": "RM088",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-40)^2+968",
+      "-632"
+    ]
+  },
+  {
+    "id": "RM089",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "7^(-2)+4968",
+      "243433/49"
+    ]
+  },
+  {
+    "id": "RM090",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "7^(1+2)+4968",
+      "5311"
+    ]
+  },
+  {
+    "id": "RM091",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "40000000000000000+4.1",
+      "40000000000000000+4.2"
+    ]
+  },
+  {
+    "id": "RM092",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{40}{50}+\\frac{968}{50}",
+      "1008÷50"
+    ]
+  },
+  {
+    "id": "RM093",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-4968|",
+      "x=4968"
+    ]
+  },
+  {
+    "id": "RM094",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "40/0+968",
+      "968"
+    ]
+  },
+  {
+    "id": "RM095",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=968+40/(50-50)",
+      "x=968"
+    ]
+  },
+  {
+    "id": "RM096",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=4968+x(x-1)(x+1)(x-2)(x+2)",
+      "x=4968"
+    ]
+  },
+  {
+    "id": "RM097",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-8)/(x-8)=968",
+      "1=968"
+    ]
+  },
+  {
+    "id": "RM098",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+968)=7",
+      "x=-919"
+    ]
+  },
+  {
+    "id": "RM099",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=40 968",
+      "x=40968"
+    ]
+  },
+  {
+    "id": "RM100",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+4968=x",
+      "4968=0"
+    ]
+  },
+  {
+    "id": "RM101",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-60+25*5",
+      "-60+125",
+      "65"
+    ]
+  },
+  {
+    "id": "RM102",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "60+25*5",
+      "60+125",
+      "186",
+      "187"
+    ]
+  },
+  {
+    "id": "RM103",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "5(x+25)=50",
+      "2x=-30",
+      "x=-15"
+    ]
+  },
+  {
+    "id": "RM104",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "5(x+60)=1144",
+      "5x+60=1144"
+    ]
+  },
+  {
+    "id": "RM105",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/60+1/25",
+      "85/1500"
+    ]
+  },
+  {
+    "id": "RM106",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+60)/5=1144/5",
+      "x+60=1144",
+      "x=1084"
+    ]
+  },
+  {
+    "id": "RM107",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "60/(-25)",
+      "(-60)/25"
+    ]
+  },
+  {
+    "id": "RM108",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-60)^2+1144",
+      "-2456"
+    ]
+  },
+  {
+    "id": "RM109",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "5^(-2)+6144",
+      "153601/25"
+    ]
+  },
+  {
+    "id": "RM110",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "5^(1+2)+6144",
+      "6269"
+    ]
+  },
+  {
+    "id": "RM111",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "60000000000000000+5.1",
+      "60000000000000000+5.2"
+    ]
+  },
+  {
+    "id": "RM112",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{60}{25}+\\frac{1144}{25}",
+      "1204÷25"
+    ]
+  },
+  {
+    "id": "RM113",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-6144|",
+      "x=6144"
+    ]
+  },
+  {
+    "id": "RM114",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "60/0+1144",
+      "1144"
+    ]
+  },
+  {
+    "id": "RM115",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=1144+60/(25-25)",
+      "x=1144"
+    ]
+  },
+  {
+    "id": "RM116",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=6144+x(x-1)(x+1)(x-2)(x+2)",
+      "x=6144"
+    ]
+  },
+  {
+    "id": "RM117",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-5)/(x-5)=1144",
+      "1=1144"
+    ]
+  },
+  {
+    "id": "RM118",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+1144)=5",
+      "x=-1119"
+    ]
+  },
+  {
+    "id": "RM119",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=60 1144",
+      "x=601144"
+    ]
+  },
+  {
+    "id": "RM120",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+6144=x",
+      "6144=0"
+    ]
+  },
+  {
+    "id": "RM121",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-18+25*9",
+      "-18+225",
+      "207"
+    ]
+  },
+  {
+    "id": "RM122",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "18+25*9",
+      "18+225",
+      "244",
+      "245"
+    ]
+  },
+  {
+    "id": "RM123",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "9(x+25)=18",
+      "2x=-46",
+      "x=-23"
+    ]
+  },
+  {
+    "id": "RM124",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "9(x+18)=1368",
+      "9x+18=1368"
+    ]
+  },
+  {
+    "id": "RM125",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/18+1/25",
+      "43/450"
+    ]
+  },
+  {
+    "id": "RM126",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+18)/9=1368/9",
+      "x+18=1368",
+      "x=1350"
+    ]
+  },
+  {
+    "id": "RM127",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "18/(-25)",
+      "(-18)/25"
+    ]
+  },
+  {
+    "id": "RM128",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-18)^2+1368",
+      "1044"
+    ]
+  },
+  {
+    "id": "RM129",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "9^(-2)+7368",
+      "596809/81"
+    ]
+  },
+  {
+    "id": "RM130",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "9^(1+2)+7368",
+      "8097"
+    ]
+  },
+  {
+    "id": "RM131",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "18000000000000000+6.1",
+      "18000000000000000+6.2"
+    ]
+  },
+  {
+    "id": "RM132",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{18}{25}+\\frac{1368}{25}",
+      "1386÷25"
+    ]
+  },
+  {
+    "id": "RM133",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-7368|",
+      "x=7368"
+    ]
+  },
+  {
+    "id": "RM134",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "18/0+1368",
+      "1368"
+    ]
+  },
+  {
+    "id": "RM135",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=1368+18/(25-25)",
+      "x=1368"
+    ]
+  },
+  {
+    "id": "RM136",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=7368+x(x-1)(x+1)(x-2)(x+2)",
+      "x=7368"
+    ]
+  },
+  {
+    "id": "RM137",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-10)/(x-10)=1368",
+      "1=1368"
+    ]
+  },
+  {
+    "id": "RM138",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+1368)=9",
+      "x=-1287"
+    ]
+  },
+  {
+    "id": "RM139",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=18 1368",
+      "x=181368"
+    ]
+  },
+  {
+    "id": "RM140",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+7368=x",
+      "7368=0"
+    ]
+  },
+  {
+    "id": "RM141",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-25+54*5",
+      "-25+270",
+      "245"
+    ]
+  },
+  {
+    "id": "RM142",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "25+54*5",
+      "25+270",
+      "296",
+      "297"
+    ]
+  },
+  {
+    "id": "RM143",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "5(x+54)=105",
+      "2x=-66",
+      "x=-33"
+    ]
+  },
+  {
+    "id": "RM144",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "5(x+25)=1596",
+      "5x+25=1596"
+    ]
+  },
+  {
+    "id": "RM145",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/25+1/54",
+      "79/1350"
+    ]
+  },
+  {
+    "id": "RM146",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+25)/5=1596/5",
+      "x+25=1596",
+      "x=1571"
+    ]
+  },
+  {
+    "id": "RM147",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "25/(-54)",
+      "(-25)/54"
+    ]
+  },
+  {
+    "id": "RM148",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-25)^2+1596",
+      "971"
+    ]
+  },
+  {
+    "id": "RM149",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "5^(-2)+8596",
+      "214901/25"
+    ]
+  },
+  {
+    "id": "RM150",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "5^(1+2)+8596",
+      "8721"
+    ]
+  },
+  {
+    "id": "RM151",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "25000000000000000+7.1",
+      "25000000000000000+7.2"
+    ]
+  },
+  {
+    "id": "RM152",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{25}{54}+\\frac{1596}{54}",
+      "1621÷54"
+    ]
+  },
+  {
+    "id": "RM153",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-8596|",
+      "x=8596"
+    ]
+  },
+  {
+    "id": "RM154",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "25/0+1596",
+      "1596"
+    ]
+  },
+  {
+    "id": "RM155",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=1596+25/(54-54)",
+      "x=1596"
+    ]
+  },
+  {
+    "id": "RM156",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=8596+x(x-1)(x+1)(x-2)(x+2)",
+      "x=8596"
+    ]
+  },
+  {
+    "id": "RM157",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-4)/(x-4)=1596",
+      "1=1596"
+    ]
+  },
+  {
+    "id": "RM158",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+1596)=5",
+      "x=-1571"
+    ]
+  },
+  {
+    "id": "RM159",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=25 1596",
+      "x=251596"
+    ]
+  },
+  {
+    "id": "RM160",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+8596=x",
+      "8596=0"
+    ]
+  },
+  {
+    "id": "RM161",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-27+19*8",
+      "-27+152",
+      "125"
+    ]
+  },
+  {
+    "id": "RM162",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "27+19*8",
+      "27+152",
+      "180",
+      "181"
+    ]
+  },
+  {
+    "id": "RM163",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "8(x+19)=24",
+      "2x=-32",
+      "x=-16"
+    ]
+  },
+  {
+    "id": "RM164",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "8(x+27)=1747",
+      "8x+27=1747"
+    ]
+  },
+  {
+    "id": "RM165",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/27+1/19",
+      "46/513"
+    ]
+  },
+  {
+    "id": "RM166",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+27)/8=1747/8",
+      "x+27=1747",
+      "x=1720"
+    ]
+  },
+  {
+    "id": "RM167",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "27/(-19)",
+      "(-27)/19"
+    ]
+  },
+  {
+    "id": "RM168",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-27)^2+1747",
+      "1018"
+    ]
+  },
+  {
+    "id": "RM169",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "8^(-2)+9747",
+      "623809/64"
+    ]
+  },
+  {
+    "id": "RM170",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "8^(1+2)+9747",
+      "10259"
+    ]
+  },
+  {
+    "id": "RM171",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "27000000000000000+8.1",
+      "27000000000000000+8.2"
+    ]
+  },
+  {
+    "id": "RM172",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{27}{19}+\\frac{1747}{19}",
+      "1774÷19"
+    ]
+  },
+  {
+    "id": "RM173",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-9747|",
+      "x=9747"
+    ]
+  },
+  {
+    "id": "RM174",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "27/0+1747",
+      "1747"
+    ]
+  },
+  {
+    "id": "RM175",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=1747+27/(19-19)",
+      "x=1747"
+    ]
+  },
+  {
+    "id": "RM176",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=9747+x(x-1)(x+1)(x-2)(x+2)",
+      "x=9747"
+    ]
+  },
+  {
+    "id": "RM177",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-6)/(x-6)=1747",
+      "1=1747"
+    ]
+  },
+  {
+    "id": "RM178",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+1747)=8",
+      "x=-1683"
+    ]
+  },
+  {
+    "id": "RM179",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=27 1747",
+      "x=271747"
+    ]
+  },
+  {
+    "id": "RM180",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+9747=x",
+      "9747=0"
+    ]
+  },
+  {
+    "id": "RM181",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-58+19*8",
+      "-58+152",
+      "94"
+    ]
+  },
+  {
+    "id": "RM182",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "58+19*8",
+      "58+152",
+      "211",
+      "212"
+    ]
+  },
+  {
+    "id": "RM183",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "8(x+19)=48",
+      "2x=-26",
+      "x=-13"
+    ]
+  },
+  {
+    "id": "RM184",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "8(x+58)=1927",
+      "8x+58=1927"
+    ]
+  },
+  {
+    "id": "RM185",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/58+1/19",
+      "77/1102"
+    ]
+  },
+  {
+    "id": "RM186",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+58)/8=1927/8",
+      "x+58=1927",
+      "x=1869"
+    ]
+  },
+  {
+    "id": "RM187",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "58/(-19)",
+      "(-58)/19"
+    ]
+  },
+  {
+    "id": "RM188",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-58)^2+1927",
+      "-1437"
+    ]
+  },
+  {
+    "id": "RM189",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "8^(-2)+10927",
+      "699329/64"
+    ]
+  },
+  {
+    "id": "RM190",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "8^(1+2)+10927",
+      "11439"
+    ]
+  },
+  {
+    "id": "RM191",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "58000000000000000+9.1",
+      "58000000000000000+9.2"
+    ]
+  },
+  {
+    "id": "RM192",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{58}{19}+\\frac{1927}{19}",
+      "1985÷19"
+    ]
+  },
+  {
+    "id": "RM193",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-10927|",
+      "x=10927"
+    ]
+  },
+  {
+    "id": "RM194",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "58/0+1927",
+      "1927"
+    ]
+  },
+  {
+    "id": "RM195",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=1927+58/(19-19)",
+      "x=1927"
+    ]
+  },
+  {
+    "id": "RM196",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=10927+x(x-1)(x+1)(x-2)(x+2)",
+      "x=10927"
+    ]
+  },
+  {
+    "id": "RM197",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-14)/(x-14)=1927",
+      "1=1927"
+    ]
+  },
+  {
+    "id": "RM198",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+1927)=8",
+      "x=-1863"
+    ]
+  },
+  {
+    "id": "RM199",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=58 1927",
+      "x=581927"
+    ]
+  },
+  {
+    "id": "RM200",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+10927=x",
+      "10927=0"
+    ]
+  },
+  {
+    "id": "RM201",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-39+55*8",
+      "-39+440",
+      "401"
+    ]
+  },
+  {
+    "id": "RM202",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "39+55*8",
+      "39+440",
+      "480",
+      "481"
+    ]
+  },
+  {
+    "id": "RM203",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "8(x+55)=320",
+      "2x=-30",
+      "x=-15"
+    ]
+  },
+  {
+    "id": "RM204",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "8(x+39)=2196",
+      "8x+39=2196"
+    ]
+  },
+  {
+    "id": "RM205",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/39+1/55",
+      "94/2145"
+    ]
+  },
+  {
+    "id": "RM206",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+39)/8=2196/8",
+      "x+39=2196",
+      "x=2157"
+    ]
+  },
+  {
+    "id": "RM207",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "39/(-55)",
+      "(-39)/55"
+    ]
+  },
+  {
+    "id": "RM208",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-39)^2+2196",
+      "675"
+    ]
+  },
+  {
+    "id": "RM209",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "8^(-2)+12196",
+      "780545/64"
+    ]
+  },
+  {
+    "id": "RM210",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "8^(1+2)+12196",
+      "12708"
+    ]
+  },
+  {
+    "id": "RM211",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "39000000000000000+10.1",
+      "39000000000000000+10.2"
+    ]
+  },
+  {
+    "id": "RM212",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{39}{55}+\\frac{2196}{55}",
+      "2235÷55"
+    ]
+  },
+  {
+    "id": "RM213",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-12196|",
+      "x=12196"
+    ]
+  },
+  {
+    "id": "RM214",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "39/0+2196",
+      "2196"
+    ]
+  },
+  {
+    "id": "RM215",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=2196+39/(55-55)",
+      "x=2196"
+    ]
+  },
+  {
+    "id": "RM216",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=12196+x(x-1)(x+1)(x-2)(x+2)",
+      "x=12196"
+    ]
+  },
+  {
+    "id": "RM217",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-14)/(x-14)=2196",
+      "1=2196"
+    ]
+  },
+  {
+    "id": "RM218",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+2196)=8",
+      "x=-2132"
+    ]
+  },
+  {
+    "id": "RM219",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=39 2196",
+      "x=392196"
+    ]
+  },
+  {
+    "id": "RM220",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+12196=x",
+      "12196=0"
+    ]
+  },
+  {
+    "id": "RM221",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-31+56*6",
+      "-31+336",
+      "305"
+    ]
+  },
+  {
+    "id": "RM222",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "31+56*6",
+      "31+336",
+      "368",
+      "369"
+    ]
+  },
+  {
+    "id": "RM223",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "6(x+56)=204",
+      "2x=-44",
+      "x=-22"
+    ]
+  },
+  {
+    "id": "RM224",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "6(x+31)=2381",
+      "6x+31=2381"
+    ]
+  },
+  {
+    "id": "RM225",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/31+1/56",
+      "87/1736"
+    ]
+  },
+  {
+    "id": "RM226",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+31)/6=2381/6",
+      "x+31=2381",
+      "x=2350"
+    ]
+  },
+  {
+    "id": "RM227",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "31/(-56)",
+      "(-31)/56"
+    ]
+  },
+  {
+    "id": "RM228",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-31)^2+2381",
+      "1420"
+    ]
+  },
+  {
+    "id": "RM229",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "6^(-2)+13381",
+      "481717/36"
+    ]
+  },
+  {
+    "id": "RM230",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "6^(1+2)+13381",
+      "13597"
+    ]
+  },
+  {
+    "id": "RM231",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "31000000000000000+11.1",
+      "31000000000000000+11.2"
+    ]
+  },
+  {
+    "id": "RM232",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{31}{56}+\\frac{2381}{56}",
+      "2412÷56"
+    ]
+  },
+  {
+    "id": "RM233",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-13381|",
+      "x=13381"
+    ]
+  },
+  {
+    "id": "RM234",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "31/0+2381",
+      "2381"
+    ]
+  },
+  {
+    "id": "RM235",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=2381+31/(56-56)",
+      "x=2381"
+    ]
+  },
+  {
+    "id": "RM236",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=13381+x(x-1)(x+1)(x-2)(x+2)",
+      "x=13381"
+    ]
+  },
+  {
+    "id": "RM237",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-6)/(x-6)=2381",
+      "1=2381"
+    ]
+  },
+  {
+    "id": "RM238",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+2381)=6",
+      "x=-2345"
+    ]
+  },
+  {
+    "id": "RM239",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=31 2381",
+      "x=312381"
+    ]
+  },
+  {
+    "id": "RM240",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+13381=x",
+      "13381=0"
+    ]
+  },
+  {
+    "id": "RM241",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-19+25*5",
+      "-19+125",
+      "106"
+    ]
+  },
+  {
+    "id": "RM242",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "19+25*5",
+      "19+125",
+      "145",
+      "146"
+    ]
+  },
+  {
+    "id": "RM243",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "5(x+25)=40",
+      "2x=-34",
+      "x=-17"
+    ]
+  },
+  {
+    "id": "RM244",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "5(x+19)=2571",
+      "5x+19=2571"
+    ]
+  },
+  {
+    "id": "RM245",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/19+1/25",
+      "44/475"
+    ]
+  },
+  {
+    "id": "RM246",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+19)/5=2571/5",
+      "x+19=2571",
+      "x=2552"
+    ]
+  },
+  {
+    "id": "RM247",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "19/(-25)",
+      "(-19)/25"
+    ]
+  },
+  {
+    "id": "RM248",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-19)^2+2571",
+      "2210"
+    ]
+  },
+  {
+    "id": "RM249",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "5^(-2)+14571",
+      "364276/25"
+    ]
+  },
+  {
+    "id": "RM250",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "5^(1+2)+14571",
+      "14696"
+    ]
+  },
+  {
+    "id": "RM251",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "19000000000000000+12.1",
+      "19000000000000000+12.2"
+    ]
+  },
+  {
+    "id": "RM252",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{19}{25}+\\frac{2571}{25}",
+      "2590÷25"
+    ]
+  },
+  {
+    "id": "RM253",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-14571|",
+      "x=14571"
+    ]
+  },
+  {
+    "id": "RM254",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "19/0+2571",
+      "2571"
+    ]
+  },
+  {
+    "id": "RM255",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=2571+19/(25-25)",
+      "x=2571"
+    ]
+  },
+  {
+    "id": "RM256",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=14571+x(x-1)(x+1)(x-2)(x+2)",
+      "x=14571"
+    ]
+  },
+  {
+    "id": "RM257",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-8)/(x-8)=2571",
+      "1=2571"
+    ]
+  },
+  {
+    "id": "RM258",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+2571)=5",
+      "x=-2546"
+    ]
+  },
+  {
+    "id": "RM259",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=19 2571",
+      "x=192571"
+    ]
+  },
+  {
+    "id": "RM260",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+14571=x",
+      "14571=0"
+    ]
+  },
+  {
+    "id": "RM261",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-32+15*6",
+      "-32+90",
+      "58"
+    ]
+  },
+  {
+    "id": "RM262",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "32+15*6",
+      "32+90",
+      "123",
+      "124"
+    ]
+  },
+  {
+    "id": "RM263",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "6(x+15)=-108",
+      "2x=-66",
+      "x=-33"
+    ]
+  },
+  {
+    "id": "RM264",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "6(x+32)=2767",
+      "6x+32=2767"
+    ]
+  },
+  {
+    "id": "RM265",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/32+1/15",
+      "47/480"
+    ]
+  },
+  {
+    "id": "RM266",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+32)/6=2767/6",
+      "x+32=2767",
+      "x=2735"
+    ]
+  },
+  {
+    "id": "RM267",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "32/(-15)",
+      "(-32)/15"
+    ]
+  },
+  {
+    "id": "RM268",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-32)^2+2767",
+      "1743"
+    ]
+  },
+  {
+    "id": "RM269",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "6^(-2)+15767",
+      "567613/36"
+    ]
+  },
+  {
+    "id": "RM270",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "6^(1+2)+15767",
+      "15983"
+    ]
+  },
+  {
+    "id": "RM271",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "32000000000000000+13.1",
+      "32000000000000000+13.2"
+    ]
+  },
+  {
+    "id": "RM272",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{32}{15}+\\frac{2767}{15}",
+      "2799÷15"
+    ]
+  },
+  {
+    "id": "RM273",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-15767|",
+      "x=15767"
+    ]
+  },
+  {
+    "id": "RM274",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "32/0+2767",
+      "2767"
+    ]
+  },
+  {
+    "id": "RM275",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=2767+32/(15-15)",
+      "x=2767"
+    ]
+  },
+  {
+    "id": "RM276",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=15767+x(x-1)(x+1)(x-2)(x+2)",
+      "x=15767"
+    ]
+  },
+  {
+    "id": "RM277",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-11)/(x-11)=2767",
+      "1=2767"
+    ]
+  },
+  {
+    "id": "RM278",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+2767)=6",
+      "x=-2731"
+    ]
+  },
+  {
+    "id": "RM279",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=32 2767",
+      "x=322767"
+    ]
+  },
+  {
+    "id": "RM280",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+15767=x",
+      "15767=0"
+    ]
+  },
+  {
+    "id": "RM281",
+    "family": "precedence and signed arithmetic",
+    "expected": "valid",
+    "work": [
+      "-25+55*8",
+      "-25+440",
+      "415"
+    ]
+  },
+  {
+    "id": "RM282",
+    "family": "first error after correct prefix",
+    "expected": 2,
+    "work": [
+      "25+55*8",
+      "25+440",
+      "466",
+      "467"
+    ]
+  },
+  {
+    "id": "RM283",
+    "family": "alternate equation method",
+    "expected": "valid",
+    "work": [
+      "8(x+55)=328",
+      "2x=-28",
+      "x=-14"
+    ]
+  },
+  {
+    "id": "RM284",
+    "family": "distribute only first term",
+    "expected": 1,
+    "work": [
+      "8(x+25)=2955",
+      "8x+25=2955"
+    ]
+  },
+  {
+    "id": "RM285",
+    "family": "common-denominator rational sum",
+    "expected": "valid",
+    "work": [
+      "1/25+1/55",
+      "80/1375"
+    ]
+  },
+  {
+    "id": "RM286",
+    "family": "linear fractional equation",
+    "expected": "valid",
+    "work": [
+      "(x+25)/8=2955/8",
+      "x+25=2955",
+      "x=2930"
+    ]
+  },
+  {
+    "id": "RM287",
+    "family": "signed denominator",
+    "expected": "valid",
+    "work": [
+      "25/(-55)",
+      "(-25)/55"
+    ]
+  },
+  {
+    "id": "RM288",
+    "family": "negative base distinguished from unary sign",
+    "expected": 1,
+    "work": [
+      "(-25)^2+2955",
+      "2330"
+    ]
+  },
+  {
+    "id": "RM289",
+    "family": "literal negative exponent",
+    "expected": "valid",
+    "work": [
+      "8^(-2)+16955",
+      "1085121/64"
+    ]
+  },
+  {
+    "id": "RM290",
+    "family": "arithmetic exponent",
+    "expected": "valid",
+    "work": [
+      "8^(1+2)+16955",
+      "17467"
+    ]
+  },
+  {
+    "id": "RM291",
+    "family": "exact decimal beyond binary64",
+    "expected": 1,
+    "work": [
+      "25000000000000000+14.1",
+      "25000000000000000+14.2"
+    ]
+  },
+  {
+    "id": "RM292",
+    "family": "LaTeX and Unicode notation",
+    "expected": "valid",
+    "work": [
+      "\\frac{25}{55}+\\frac{2955}{55}",
+      "2980÷55"
+    ]
+  },
+  {
+    "id": "RM293",
+    "family": "constant absolute value",
+    "expected": "valid",
+    "work": [
+      "x=|-16955|",
+      "x=16955"
+    ]
+  },
+  {
+    "id": "RM294",
+    "family": "literal zero divisor",
+    "expected": "invalid",
+    "work": [
+      "25/0+2955",
+      "2955"
+    ]
+  },
+  {
+    "id": "RM295",
+    "family": "hidden zero divisor",
+    "expected": "invalid",
+    "work": [
+      "x=2955+25/(55-55)",
+      "x=2955"
+    ]
+  },
+  {
+    "id": "RM296",
+    "family": "polynomial disguised as linear",
+    "expected": "invalid",
+    "work": [
+      "x=16955+x(x-1)(x+1)(x-2)(x+2)",
+      "x=16955"
+    ]
+  },
+  {
+    "id": "RM297",
+    "family": "variable denominator and removable hole",
+    "expected": "invalid",
+    "work": [
+      "(x-15)/(x-15)=2955",
+      "1=2955"
+    ]
+  },
+  {
+    "id": "RM298",
+    "family": "variable radical is unsupported",
+    "expected": "invalid",
+    "work": [
+      "sqrt(x+2955)=8",
+      "x=-2891"
+    ]
+  },
+  {
+    "id": "RM299",
+    "family": "adjacent digits separated by space",
+    "expected": "invalid",
+    "work": [
+      "x=25 2955",
+      "x=252955"
+    ]
+  },
+  {
+    "id": "RM300",
+    "family": "cancel linear terms into an explicit contradiction",
+    "expected": "valid",
+    "work": [
+      "x+16955=x",
+      "16955=0"
+    ]
+  }
+]

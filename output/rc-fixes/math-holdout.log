@@ -1,0 +1,537 @@
+{
+  "math": 48,
+  "total": 48,
+  "previewsPassed": 6,
+  "previews": [
+    {
+      "source": "(1.2+3/5)^2",
+      "expected": 3.24,
+      "preview": "\\left(1.2+\\frac{3}{5}\\right)^{2}",
+      "pass": true
+    },
+    {
+      "source": "-3^(2+1)/9",
+      "expected": -3,
+      "preview": "\\frac{-3^{2+1}}{9}",
+      "pass": true
+    },
+    {
+      "source": "√(9/16)*8",
+      "expected": 6,
+      "preview": "\\sqrt{\\frac{9}{16}}\\cdot 8",
+      "pass": true
+    },
+    {
+      "source": "12/(2^(-1))",
+      "expected": 24,
+      "preview": "\\frac{12}{2^{-1}}",
+      "pass": true
+    },
+    {
+      "source": "8/-2^2",
+      "expected": -2,
+      "preview": "\\frac{8}{-2^{2}}",
+      "pass": true
+    },
+    {
+      "source": "1/(1/7+1/5)",
+      "expected": 2.9166666666666665,
+      "preview": "\\frac{1}{\\frac{1}{7}+\\frac{1}{5}}",
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "category": "signed arithmetic",
+      "input": [
+        "17-(-12)+5",
+        "29+5",
+        "34"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "exact decimal",
+      "input": [
+        "17.125+0.375",
+        "17.5"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "equation with rational coefficient",
+      "input": [
+        "3w/4+17=29",
+        "3w/4=12",
+        "w=16"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "wrong operation",
+      "input": [
+        "17+3^2",
+        "(17+3)^2"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "category": "later fractional mistake",
+      "input": [
+        "17/8+5/8",
+        "22/8",
+        "21/8"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "category": "undefined subexpression",
+      "input": [
+        "0*(17/(7-7))",
+        "0"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "nonlinear equation",
+      "input": [
+        "(w-17)*(w+17)=0",
+        "w=17"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "variable denominator",
+      "input": [
+        "17/(3-v)=1"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "signed arithmetic",
+      "input": [
+        "23-(-12)+5",
+        "35+5",
+        "40"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "exact decimal",
+      "input": [
+        "23.125+0.375",
+        "23.5"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "equation with rational coefficient",
+      "input": [
+        "3w/4+23=35",
+        "3w/4=12",
+        "w=16"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "wrong operation",
+      "input": [
+        "23+3^2",
+        "(23+3)^2"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "category": "later fractional mistake",
+      "input": [
+        "23/8+5/8",
+        "28/8",
+        "27/8"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "category": "undefined subexpression",
+      "input": [
+        "0*(23/(7-7))",
+        "0"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "nonlinear equation",
+      "input": [
+        "(w-23)*(w+23)=0",
+        "w=23"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "variable denominator",
+      "input": [
+        "23/(3-v)=1"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "signed arithmetic",
+      "input": [
+        "31-(-12)+5",
+        "43+5",
+        "48"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "exact decimal",
+      "input": [
+        "31.125+0.375",
+        "31.5"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "equation with rational coefficient",
+      "input": [
+        "3w/4+31=43",
+        "3w/4=12",
+        "w=16"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "wrong operation",
+      "input": [
+        "31+3^2",
+        "(31+3)^2"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "category": "later fractional mistake",
+      "input": [
+        "31/8+5/8",
+        "36/8",
+        "35/8"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "category": "undefined subexpression",
+      "input": [
+        "0*(31/(7-7))",
+        "0"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "nonlinear equation",
+      "input": [
+        "(w-31)*(w+31)=0",
+        "w=31"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "variable denominator",
+      "input": [
+        "31/(3-v)=1"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "signed arithmetic",
+      "input": [
+        "48-(-12)+5",
+        "60+5",
+        "65"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "exact decimal",
+      "input": [
+        "48.125+0.375",
+        "48.5"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "equation with rational coefficient",
+      "input": [
+        "3w/4+48=60",
+        "3w/4=12",
+        "w=16"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "wrong operation",
+      "input": [
+        "48+3^2",
+        "(48+3)^2"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "category": "later fractional mistake",
+      "input": [
+        "48/8+5/8",
+        "53/8",
+        "52/8"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "category": "undefined subexpression",
+      "input": [
+        "0*(48/(7-7))",
+        "0"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "nonlinear equation",
+      "input": [
+        "(w-48)*(w+48)=0",
+        "w=48"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "variable denominator",
+      "input": [
+        "48/(3-v)=1"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "signed arithmetic",
+      "input": [
+        "67-(-12)+5",
+        "79+5",
+        "84"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "exact decimal",
+      "input": [
+        "67.125+0.375",
+        "67.5"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "equation with rational coefficient",
+      "input": [
+        "3w/4+67=79",
+        "3w/4=12",
+        "w=16"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "wrong operation",
+      "input": [
+        "67+3^2",
+        "(67+3)^2"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "category": "later fractional mistake",
+      "input": [
+        "67/8+5/8",
+        "72/8",
+        "71/8"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "category": "undefined subexpression",
+      "input": [
+        "0*(67/(7-7))",
+        "0"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "nonlinear equation",
+      "input": [
+        "(w-67)*(w+67)=0",
+        "w=67"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "variable denominator",
+      "input": [
+        "67/(3-v)=1"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "signed arithmetic",
+      "input": [
+        "83-(-12)+5",
+        "95+5",
+        "100"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "exact decimal",
+      "input": [
+        "83.125+0.375",
+        "83.5"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "equation with rational coefficient",
+      "input": [
+        "3w/4+83=95",
+        "3w/4=12",
+        "w=16"
+      ],
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "category": "wrong operation",
+      "input": [
+        "83+3^2",
+        "(83+3)^2"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "category": "later fractional mistake",
+      "input": [
+        "83/8+5/8",
+        "88/8",
+        "87/8"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "category": "undefined subexpression",
+      "input": [
+        "0*(83/(7-7))",
+        "0"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "nonlinear equation",
+      "input": [
+        "(w-83)*(w+83)=0",
+        "w=83"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "category": "variable denominator",
+      "input": [
+        "83/(3-v)=1"
+      ],
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    }
+  ]
+}
