@@ -29,6 +29,8 @@ test("RC-05 arithmetic operations inside equations keep their own diagnosis", as
   }
   const ambiguous = await tutor.inspect(["19u+5=81", "30u+29=81"]);
   assert.equal(ambiguous.uncertain, true);
+  const neutral = await tutor.inspect(["u+0=81", "u+0=82"]);
+  assert.equal(neutral.uncertain, true);
   assert.equal(classify("(3u+11)^2", "9u^2+121").skill, 10);
 });
 

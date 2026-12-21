@@ -119,11 +119,9 @@ function oneSided(from: Expr[], to: Expr[]) {
     if (!isolation || equal(from[0], to[0]) === equal(from[1], to[1]))
       return false;
     const other = from[1 - i];
-    return (
-      equal(isolation.term, to[i]) ||
-      (equal(side, to[i]) &&
-        equal(binary(isolation.op, other, isolation.value), to[1 - i]))
-    );
+    return equal(side, to[i])
+      ? equal(binary(isolation.op, other, isolation.value), to[1 - i])
+      : equal(isolation.term, to[i]);
   });
 }
 
