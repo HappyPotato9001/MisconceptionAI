@@ -59,7 +59,9 @@ export async function record(
     : (
         await db().diagnosis.upsert({
           where: { submission },
-          update: { submission },
+          // Repeat verification refreshes the category while preserving the
+          // event identity and any completed correction.
+          update: { skill: category },
           create: {
             classCode: member.room,
             skill: category,

@@ -43,7 +43,7 @@ create or replace function public.class_record(room_code text, owner_id text, ca
 returns uuid language sql security invoker set search_path = '' as $$
   insert into public.class_diagnoses(room,member_id,skill,proof,submission)
   values($1,$2,$3,$4,$5)
-  on conflict(submission) do update set submission=excluded.submission
+  on conflict(submission) do update set skill=excluded.skill
   returning id
 $$;
 create or replace function public.class_resolve(room_code text, owner_id text, event_id uuid, work_proof text)

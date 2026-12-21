@@ -385,7 +385,7 @@ try {
       .content.some((x) => x.type === "image_url");
     const content = image
       ? { lines: [{ latex: "4(x+6)=40", box: [0, 0, 1, 1] }] }
-      : { skill: 0 };
+      : { skill: model.mode === "defer" ? null : 0 };
     send(200, { choices: [{ message: { content: JSON.stringify(content) } }] });
   });
   stub.listen(0, "127.0.0.1");
@@ -450,6 +450,42 @@ try {
       },
     );
   }
+  await verify("RC-03 repeats refresh teacher rankings and preserve correction credit", async () => {
+    const origin = "http://127.0.0.1:3284";
+    await start(origin, { AI_API_KEY: "synthetic-remediation-key", AI_BASE_URL: stubUrl });
+    const cookie = await joinMember(origin, remoteTeacher);
+    const call = (path, data) => post(origin, path, data, cookie, remoteTeacher.room);
+    const initial = await call("diagnose", { work });
+    assert.equal(initial.status, 200);
+    assert.equal(initial.body.uncertain, false);
+    const id = initial.body.id;
+    assert.deepEqual((await call("verify-step", { work, id, fix: "4x+24=40" })).body,
+      { valid: true });
+    model.mode = "defer";
+    try {
+      const deferred = await call("diagnose", { work });
+      assert.equal(deferred.status, 200);
+      assert.equal(deferred.body.id, id);
+      assert.equal(deferred.body.uncertain, true);
+      const { body } = await call("teacher/analytics", {});
+      assert.equal(body.total, 1);
+      assert.equal(body.unclassified, 1);
+      assert.deepEqual(body.rank, []);
+      assert.deepEqual((await call("teacher/warmup", {})).body.items, []);
+    } finally {
+      model.mode = "healthy";
+    }
+    const restored = await call("diagnose", { work });
+    assert.equal(restored.status, 200);
+    assert.equal(restored.body.id, id);
+    assert.equal(restored.body.uncertain, false);
+    const { body } = await call("teacher/analytics", {});
+    assert.equal(body.total, 1);
+    assert.equal(body.unclassified, 0);
+    assert.equal(body.rank[0].skill, 0);
+    assert.equal(body.rate, 100);
+    assert.equal((await call("teacher/warmup", {})).body.items.length, 1);
+  });
   await verify("Eight concurrent authorized diagnoses produce eight distinct events", async () => {
     const prior = (await summary()).body.total;
     const startTime = performance.now();
