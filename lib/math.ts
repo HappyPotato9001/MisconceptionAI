@@ -25,8 +25,12 @@ export function signature(line: string) {
   );
 }
 export function equivalent(a: string, b: string) {
-  const left = signature(a),
-    right = signature(b);
+  return equivalentSignatures(signature(a), signature(b));
+}
+export function equivalentSignatures(
+  left: ReturnType<typeof signature>,
+  right: ReturnType<typeof signature>,
+) {
   if (left.kind !== right.kind) return false;
   if (left.kind === "solution" && right.kind === "solution")
     return equalRational(left.root, right.root);

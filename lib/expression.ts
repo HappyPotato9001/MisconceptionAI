@@ -341,6 +341,7 @@ export function progressKey(e: Expr): string {
     const value = decimal(e.text);
     return value.d === 1n ? String(value.n) : String(value.n) + "/" + value.d;
   }
+  if (e.kind === "neg" && e.arg.kind === "neg") return progressKey(e.arg.arg);
   if (e.kind !== "binary") return latex(e);
   const left = progressKey(e.left),
     right = progressKey(e.right);
@@ -356,6 +357,29 @@ export function progressKey(e: Expr): string {
     if (constantIs(e.right, one)) return left;
     if (e.op === "*" && constantIs(e.left, one)) return right;
   }
+  if (e.op === "/" && e.left.kind === "binary" && e.left.op === "*") {
+    const divisor = affine(e.right);
+    if (divisor.coefficient.n === 0n && divisor.constant.n !== 0n) {
+      if (constantIs(e.left.right, divisor.constant))
+        return progressKey(e.left.left);
+      if (constantIs(e.left.left, divisor.constant))
+        return progressKey(e.left.right);
+    }
+  }
+  if (
+    e.op === "-" &&
+    e.left.kind === "binary" &&
+    e.left.op === "+" &&
+    progressKey(e.left.right) === right
+  )
+    return progressKey(e.left.left);
+  if (
+    e.op === "+" &&
+    e.left.kind === "binary" &&
+    e.left.op === "-" &&
+    progressKey(e.left.right) === right
+  )
+    return progressKey(e.left.left);
   const terms =
     e.op === "+" || e.op === "*" ? [left, right].sort() : [left, right];
   return JSON.stringify([e.op, ...terms]);

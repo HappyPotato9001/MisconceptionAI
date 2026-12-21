@@ -1,5 +1,7 @@
-import { equivalent, signature } from "./math";
+import { equivalentSignatures, signature } from "./math";
 import {
+  affine,
+  equationSignature,
   MathInputError,
   parseExpression,
   progressKey,
@@ -23,32 +25,85 @@ export function variableNames(tree: Expr): string[] {
 export function stepReader() {
   let variable = "";
   let previous = "";
+  let prior: ReturnType<typeof signature> | undefined;
+  let solving = false;
   return (source: string) => {
     const before = previous;
     let line = source.trim();
     if (before && !before.includes("=")) line = line.replace(/^=/, "");
     const trees = splitStep(line);
-    for (const name of trees.flatMap(variableNames)) {
+    const names = trees.flatMap(variableNames);
+    for (const name of names) {
       if (variable && name !== variable)
         throw new MathInputError("Use one variable throughout.");
       variable = name;
     }
-    if (
-      trees.length === 2 &&
-      !trees.some((tree) => variableNames(tree).length)
-    ) {
+    if (trees.length === 2 && !solving && names.length === 0) {
       const [left, right] = line.split("=");
+      const leftValue = equationSignature(trees[0]);
+      const rightValue = equationSignature(trees[1]);
       const valid =
-        equivalent(left, right) && (!before || equivalent(before, left));
+        equivalentSignatures(leftValue, rightValue) &&
+        (!prior || equivalentSignatures(prior, leftValue));
       previous = right;
+      prior = rightValue;
       return { valid, before: before || left, current: right, line };
     }
-    const sig = signature(line);
-    const valid =
-      sig.kind !== "contradiction" && (!before || equivalent(before, line));
+    const sig = equationSignature(trees[0], trees[1]);
+    const valid = !prior || equivalentSignatures(prior, sig);
+    solving ||= trees.length === 2 && names.length > 0;
     previous = line;
+    prior = sig;
     return { valid, before: before || line, current: line, line };
   };
+}
+
+// Expansion, collecting terms and isolating the variable can all reduce the
+// work left to do. Discount an already evaluated scalar or variable atom.
+function equationWork(tree: Expr): number {
+  if (tree.kind === "binary") {
+    const grouped = (part: Expr) =>
+      part.kind === "binary" && (part.op === "+" || part.op === "-");
+    const distribution =
+      tree.op === "*" && (grouped(tree.left) || grouped(tree.right));
+    return (
+      1 +
+      (distribution ? 2 : 0) +
+      equationWork(tree.left) +
+      equationWork(tree.right)
+    );
+  }
+  return "arg" in tree ? 1 + equationWork(tree.arg) : 0;
+}
+
+function balancedProgress(before: Expr[], after: Expr[]): boolean {
+  // Allow students to write the same operation on both sides before
+  // simplifying, if simplifying it eliminates some of the prior work.
+  const [a, b] = after;
+  if (
+    a.kind !== "binary" ||
+    b.kind !== "binary" ||
+    a.op !== b.op ||
+    !["+", "-", "*", "/"].includes(a.op) ||
+    progressKey(a.left) !== progressKey(before[0]) ||
+    progressKey(b.left) !== progressKey(before[1]) ||
+    progressKey(a.right) !== progressKey(b.right) ||
+    affine(a.right).coefficient.n !== 0n
+  )
+    return false;
+  function terms(expr: Expr) {
+    const { coefficient, constant } = affine(expr);
+    return Number(coefficient.n !== 0n) + Number(constant.n !== 0n);
+  }
+  if (a.op === "+" || a.op === "-")
+    return terms(a) + terms(b) < terms(a.left) + terms(b.left);
+  const unitCoefficient = (expr: Expr) => {
+    const { n, d } = affine(expr).coefficient;
+    return n === d || n === -d;
+  };
+  return [a, b].some(
+    (side) => !unitCoefficient(side.left) && unitCoefficient(side),
+  );
 }
 
 export function verifyCorrection(work: string[], fix: string): boolean {
@@ -65,16 +120,16 @@ export function verifyCorrection(work: string[], fix: string): boolean {
     prefix.forEach(read);
     const repair = read(fix);
     if (!repair.valid) return false;
-    const key = (line: string) => splitStep(line).map(progressKey);
-    const repaired = key(repair.line);
+    const fixedTrees = splitStep(repair.line);
+    const repaired = fixedTrees.map(progressKey);
     if (
       repaired.length === 2 &&
       repaired[0] === repaired[1] &&
-      repaired[0].startsWith("[")
+      equationWork(fixedTrees[0]) !== 0
     )
       return false;
     if (!prefix.length) {
-      const original = key(work[0]);
+      const original = splitStep(work[0]).map(progressKey);
       return (
         repaired.length === 2 &&
         original[0] === repaired[0] &&
@@ -82,12 +137,19 @@ export function verifyCorrection(work: string[], fix: string): boolean {
         signature(repair.line).kind === "identity"
       );
     }
-    const previous = key(repair.before);
-    if (previous.length === 2)
+    const previousTrees = splitStep(repair.before);
+    const previous = previousTrees.map(progressKey);
+    if (previous.length === 2) {
+      if (repaired.length !== 2) return false;
+      const workLeft = (trees: Expr[]) =>
+        trees.reduce((sum, tree) => sum + equationWork(tree), 0);
       return (
         JSON.stringify([...previous].sort()) !==
-        JSON.stringify([...repaired].sort())
+          JSON.stringify([...repaired].sort()) &&
+        (workLeft(fixedTrees) < workLeft(previousTrees) ||
+          balancedProgress(previousTrees, fixedTrees))
       );
+    }
     return previous[0] !== progressKey(parseExpression(repair.current));
   } catch {
     return false;
