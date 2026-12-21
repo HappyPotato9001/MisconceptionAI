@@ -10,7 +10,27 @@ import {
   workProof,
 } from "../lib/access";
 import { classify } from "../lib/classifier";
+import { DemoProvider } from "../lib/provider";
 import { responses } from "../lib/responses";
+
+test("RC-05 arithmetic operations inside equations keep their own diagnosis", async () => {
+  const tutor = new DemoProvider();
+  for (const [before, after, skill] of [
+    ["x=-(-31-70)", "x=31-70", 2],
+    ["x=29.89-57.5", "x=-28.84", 8],
+    ["x=24.43+13.5", "x=37.48", 8],
+    ["18u-23=173", "18u=173", 4],
+    ["x=713+244", "x=958", 16],
+  ] as const) {
+    const result = await tutor.inspect([before, after]);
+    assert.equal(result.index, 1);
+    assert.equal(result.uncertain, false, before);
+    assert.equal(result.skill, skill, before);
+  }
+  const ambiguous = await tutor.inspect(["19u+5=81", "30u+29=81"]);
+  assert.equal(ambiguous.uncertain, true);
+  assert.equal(classify("(3u+11)^2", "9u^2+121").skill, 10);
+});
 
 test("S-01 classroom membership is scoped by room and teacher role", () => {
   const credential = randomBytes(32).toString("base64url");
@@ -66,9 +86,13 @@ test("S-02 the streaming JSON size check runs before decoding the body", async (
 
 test("S-01 origin check accepts the browser authority on the same app", () => {
   const req = new Request("http://localhost:3281/api/practice/generate", {
-    headers:{origin:"http://127.0.0.1:3281",host:"127.0.0.1:3281","sec-fetch-site":"same-origin"},
+    headers: {
+      origin: "http://127.0.0.1:3281",
+      host: "127.0.0.1:3281",
+      "sec-fetch-site": "same-origin",
+    },
   });
-  assert.doesNotThrow(()=>sameOrigin(req));
+  assert.doesNotThrow(() => sameOrigin(req));
 });
 
 test("AI-01 applies the operation instead of treating all fractions as addition", () => {

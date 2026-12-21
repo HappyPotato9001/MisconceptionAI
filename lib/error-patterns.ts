@@ -26,7 +26,16 @@ function equal(a: Expr, b: Expr) {
       equalRational(x.coefficient, y.coefficient)
     );
   } catch {
-    return false;
+    // For pattern recognition only, compare nonlinear trees structurally.
+    // Constants within them may still be evaluated exactly.
+    if (a.kind === "binary" && b.kind === "binary" && a.op === b.op)
+      return (
+        (equal(a.left, b.left) && equal(a.right, b.right)) ||
+        ((a.op === "+" || a.op === "*") &&
+          equal(a.left, b.right) &&
+          equal(a.right, b.left))
+      );
+    return "arg" in a && "arg" in b && a.kind === b.kind && equal(a.arg, b.arg);
   }
 }
 function scalar(expr: Expr): boolean {
@@ -72,6 +81,8 @@ function wrongOrder(e: Expr): Expr[] {
     );
   if (operation(e.left, "*"))
     results.push(binary("*", e.left.left, binary(e.op, e.left.right, e.right)));
+  if (operation(e.left, "/"))
+    results.push(binary("/", e.left.left, binary(e.op, e.left.right, e.right)));
   return results;
 }
 
@@ -88,6 +99,36 @@ function fractionProduct(e: Expr): [Binary, Binary] | null {
     return [e.left.left, binary("/", e.left.right, e.right)];
   return null;
 }
+
+function isolatedTerm(
+  e: Expr,
+): { term: Expr; op: Binary["op"]; value: Expr } | null {
+  if (e.kind !== "binary" || e.op === "^") return null;
+  const { left, right, op } = e;
+  const inverse = { "+": "-", "-": "+", "*": "/", "/": "*" } as const;
+  if (!scalar(left) && scalar(right))
+    return { term: left, op: inverse[op], value: right };
+  if ((op === "+" || op === "*") && scalar(left) && !scalar(right))
+    return { term: right, op: inverse[op], value: left };
+  return null;
+}
+
+function oneSided(from: Expr[], to: Expr[]) {
+  return from.some((side, i) => {
+    const isolation = isolatedTerm(side);
+    if (!isolation || equal(from[0], to[0]) === equal(from[1], to[1]))
+      return false;
+    const other = from[1 - i];
+    return (
+      equal(isolation.term, to[i]) ||
+      (equal(side, to[i]) &&
+        equal(binary(isolation.op, other, isolation.value), to[1 - i]))
+    );
+  });
+}
+
+const numericLiteral = (e: Expr) =>
+  e.kind === "number" || (e.kind === "neg" && e.arg.kind === "number");
 
 // Rules generate a mathematically meaningful wrong operation and compare its
 // result with the actual transition. They identify visible evidence, not intent.
@@ -113,18 +154,35 @@ function rewrites(skill: number, e: Expr): Expr[] {
       const factors = fractionProduct(e);
       if (!factors) return [];
       const [left, right] = factors;
+      const product = binary("*", left.left, right.left);
       return [
+        binary("/", product, binary("+", left.right, right.right)),
         binary(
           "/",
-          binary("*", left.left, right.left),
-          binary("+", left.right, right.right),
+          binary("+", left.left, right.left),
+          binary("*", left.right, right.right),
         ),
+        binary("/", product, left.right),
+        binary("/", product, right.right),
       ];
     }
     case 2:
       if (e.kind === "neg" && e.arg.kind === "neg") return [e.arg];
+      if (e.kind === "neg" && operation(e.arg, "+", "-")) {
+        const { op, left, right } = e.arg;
+        return [
+          binary(op, { kind: "neg", arg: left }, right),
+          binary(op, left, { kind: "neg", arg: right }),
+        ];
+      }
       if (operation(e, "-") && e.right.kind === "neg")
         return [binary("-", e.left, e.right.arg)];
+      if (
+        operation(e, "*", "/") &&
+        e.left.kind === "neg" &&
+        e.right.kind === "neg"
+      )
+        return [{ kind: "neg", arg: binary(e.op, e.left.arg, e.right.arg) }];
       return [];
     case 3:
       return wrongOrder(e);
@@ -196,31 +254,54 @@ function rewrites(skill: number, e: Expr): Expr[] {
                 fractional,
             );
           };
-          return [
+          const variants: Expr[] = [
             binary(
               e.op,
               a.length < b.length ? shift(e.left.text) : e.left,
               b.length < a.length ? shift(e.right.text) : e.right,
             ),
           ];
+          // Combining whole and fractional columns independently can also
+          // attach the sign of the whole column to the fractional difference.
+          if (e.op === "-") {
+            const whole =
+              BigInt(e.left.text.split(".")[0] || "0") -
+              BigInt(e.right.text.split(".")[0] || "0");
+            const part = BigInt(a) - BigInt(b);
+            if (whole < 0n && part >= 0n)
+              variants.push(
+                parseExpression(
+                  whole +
+                    "." +
+                    String(part).padStart(Math.max(a.length, b.length), "0"),
+                ),
+              );
+          }
+          return variants;
         }
       }
       return [];
-    case 10:
-      if (
-        operation(e, "^") &&
-        operation(e.left, "+", "-") &&
-        e.right.kind === "number" &&
-        e.right.text === "2"
-      )
-        return [
-          binary(
-            "+",
-            binary("^", e.left.left, e.right),
-            binary("^", e.left.right, e.right),
-          ),
-        ];
+    case 10: {
+      const group =
+        operation(e, "^") && e.right.kind === "number" && e.right.text === "2"
+          ? e.left
+          : operation(e, "*") && same(e.left, e.right)
+            ? e.left
+            : null;
+      if (group && operation(group, "+", "-")) {
+        const two = { kind: "number", text: "2" } as const;
+        const square = (term: Expr) =>
+          operation(term, "*")
+            ? binary(
+                "*",
+                binary("^", term.left, two),
+                binary("^", term.right, two),
+              )
+            : binary("^", term, two);
+        return [binary("+", square(group.left), square(group.right))];
+      }
       return [];
+    }
     case 12:
       return e.kind === "abs" ? [e.arg] : [];
     default:
@@ -307,22 +388,17 @@ export function errorPatterns(before: string, after: string): number[] {
       ),
     );
     if (skills.length) return skills;
-    if (from.length === 2) {
-      // A one-sided operation requires an unchanged side or an isolated term
-      // paired with an unchanged constant from the prior equation.
-      if (
-        from.some((e, i) => equal(e, to[i]) && !equal(from[1 - i], to[1 - i]))
-      )
-        return [4];
-      return [];
-    }
+    if (from.length === 2 && oneSided(from, to)) return [4];
     if (
-      scalar(from[0]) &&
-      scalar(to[0]) &&
-      to[0].kind === "number" &&
-      operation(from[0], "+", "-", "*", "/") &&
-      from[0].left.kind === "number" &&
-      from[0].right.kind === "number"
+      from.some(
+        (e, i) =>
+          from.every((side, j) => i === j || equal(side, to[j])) &&
+          operation(e, "+", "-", "*", "/") &&
+          numericLiteral(e.left) &&
+          numericLiteral(e.right) &&
+          numericLiteral(to[i]) &&
+          !equal(e, to[i]),
+      )
     )
       return [16];
   } catch {
