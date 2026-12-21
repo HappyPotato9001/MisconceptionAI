@@ -47,8 +47,8 @@ export default function Impact() {
     [
       l("What stays private", "Privacidad"),
       l(
-        "No student accounts, names, emails or worksheet images are saved by the app. Reports aggregate class code, skill, date and correction status. A random event ID connects a correction to its scan.",
-        "La aplicación no guarda cuentas, nombres, correos ni imágenes de estudiantes. Los informes agrupan código de clase, habilidad, fecha y estado de corrección. Un identificador aleatorio vincula la corrección al evento.",
+        "Private classrooms store diagnosis metadata, including a pseudonymous roster ID, a keyed fingerprint of the checked work, the date, the category or unclassified status, and the correction status. Teacher reports show class totals. Classroom records do not store worksheet images or raw transcription.",
+        "Las clases privadas guardan metadatos del diagnóstico, como un identificador seudónimo del miembro, una huella con clave del trabajo revisado, la fecha, la categoría o estado sin clasificar y el estado de corrección. Los informes docentes muestran totales de la clase. Los registros de clase no guardan imágenes ni transcripciones originales.",
       ),
     ],
     [
@@ -61,8 +61,8 @@ export default function Impact() {
     [
       l("Before classroom use", "Antes de usar en clase"),
       l(
-        "Use anonymous group codes and crop out names. In connected mode, the model provider receives work for processing. Class codes are shared labels without access controls. Schools must review provider retention, consent, access and FERPA/COPPA obligations before using real student data.",
-        "Usa códigos anónimos y recorta los nombres. En modo conectado el proveedor procesa los trabajos. Los códigos no controlan el acceso. La escuela debe revisar retención, consentimiento, acceso y requisitos de FERPA y COPPA antes de usar datos reales.",
+        "Private classrooms require a roster credential in addition to the class code. Only authorized teachers can view their class reports. In connected mode, the configured AI provider receives images submitted for transcription and relevant math text for diagnosis or scratchpad feedback. Crop out names and review the provider’s retention settings before use.",
+        "Las clases privadas requieren una credencial de la lista de miembros además del código de clase. Solo los docentes autorizados pueden ver los informes de su clase. En modo conectado, el proveedor de IA configurado recibe las imágenes enviadas para transcripción y el texto matemático pertinente para el diagnóstico o la revisión del borrador. Recorta los nombres y revisa la retención de datos del proveedor antes de usarlo.",
       ),
     ],
     [

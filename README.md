@@ -36,7 +36,7 @@ Connected mode requires classroom membership, durable storage, and a server-only
 
 ## Hosting
 
-Demo mode works without credentials. For private classrooms use the local SQLite schema or apply prisma/hosted.sql as an administrator in Supabase. Set SUPABASE_URL and a server-only SUPABASE_SECRET_KEY for hosted private rooms. The migration creates new tables, revokes the old public RPC grants, and preserves legacy rows for archival use. The API excludes those rows because their ownership and category are unverified. Back up the old data before schema changes. A rollback of the web app should keep the legacy public grants revoked.
+Demo mode works without credentials. For private classrooms use the local SQLite schema or apply prisma/hosted.sql as an administrator in Supabase. Set SUPABASE_URL and a server-only SUPABASE_SECRET_KEY for hosted private rooms. Reapply the hosted SQL when upgrading from an earlier release. It updates the diagnosis function so a repeated check can replace the category while keeping the event and any recorded correction. It also revokes the old public RPC grants and preserves legacy rows for archival use. The API excludes those rows because their ownership and category are unverified. Back up data before schema changes. A web app rollback should keep the legacy grants revoked.
 
 Set CLASSROOM_SESSION_SECRET to a randomly generated base64url secret of at least 32 bytes. Set CLASSROOM_MEMBERS_JSON to an array of entries with \`room\`, \`member\`, \`role\` and \`digest\`. Use a stable pseudonymous member ID and role \`student\` or \`teacher\`. Generate one independent random 32-byte base64url credential per member and store its SHA-256 hex digest in the roster. Share the credential privately with that member. The room menu joins and leaves a classroom. A signed session cookie lasts eight hours, uses HttpOnly and SameSite=Strict, and requires HTTPS outside loopback. Remove or rotate a roster entry to revoke access, and redeploy when configuration changes.
 
@@ -47,6 +47,8 @@ Each member can contribute at most one identical checked prefix per UTC day. Cor
 ## V2 practice and resilience
 
 Use the symbol toolbar or type expressions such as `(3)/(4)`, `2^3`, and `√(9)`. The answer field expects a single numeric value. The scratchpad supports three optional lines. Demo checks equivalent numeric expressions for the requested value and simple linear rewrites. With AI configured, scratchpad lines are sent to the tutor to check partial calculations. After two misses on the same task, a worked example uses a different prompt and result.
+
+Unfinished practice stays in the current browser tab for up to two hours per skill and classroom member. The answer, scratchpad and task restore after a skill switch or refresh. A private classroom report uses a signed roster session and contains class totals. Stored event metadata includes a pseudonymous roster ID and a keyed work fingerprint. Connected transcription and math review send the submitted image or relevant math text to the configured provider.
 
 Each completed session records attempt counts, completions and estimated mastery change on this browser. Private progress is scoped to a classroom member. Demo progress is browser-local and unverified. An unfinished problem and its draft can resume in the same tab for up to two hours, and are cleared on completion or when a different problem is chosen. When storage is blocked, progress lasts for the current visit.
 

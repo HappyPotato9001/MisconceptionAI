@@ -105,8 +105,8 @@ export default function Teacher() {
       <p>
         {code} ·{" "}
         {l(
-          "Anonymous submissions · Last 7 days",
-          "Entregas anónimas · Últimos siete días",
+          "Class submissions · Last 7 days",
+          "Entregas de la clase · Últimos siete días",
         )}
       </p>
       {notice}
