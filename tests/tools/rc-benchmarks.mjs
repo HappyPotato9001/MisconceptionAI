@@ -15,11 +15,13 @@ registerHooks({
     }
   },
 });
-const root = new URL("../", import.meta.url);
+const root = new URL("../../", import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), "utf8"));
 const audit = "output/rc-audit/";
 function verify(path, expected) {
-  const hash = createHash("sha256").update(readFileSync(new URL(path, root))).digest("hex");
+  // Git can convert LF to CRLF in a Windows checkout. The freeze uses LF.
+  const bytes = readFileSync(new URL(path, root), "utf8").replace(/\r\n/g, "\n");
+  const hash = createHash("sha256").update(bytes).digest("hex");
   assert.equal(hash, expected, path);
 }
 for (const { file, sha256 } of read(audit + "freeze-manifest.json").manifest)

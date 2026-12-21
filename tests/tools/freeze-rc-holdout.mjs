@@ -94,7 +94,7 @@ assert.equal(
     .size,
   170,
 );
-const directory = new URL("./fixtures/", import.meta.url);
+const directory = new URL("../fixtures/", import.meta.url);
 mkdirSync(directory, { recursive: true });
 const bytes = JSON.stringify(rows, null, 2) + "\n";
 writeFileSync(new URL("rc-fixes-holdout.json", directory), bytes, {
