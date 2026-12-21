@@ -86,8 +86,8 @@ export default function Home() {
     };
   }, []);
   const practice =
-    "/practice?skill=" +
-    (result?.uncertain ? "" : (result?.skill ?? 0)) +
+    "/practice?" +
+    (result?.uncertain ? "choose=1" : "skill=" + (result?.skill ?? 0)) +
     (judge ? "&judge=1" + (change ? "&prior=" + change.after : "") : "");
   async function load(f?: File, rotate = false) {
     if (!f || busy) return;
@@ -769,7 +769,12 @@ export default function Home() {
               )}
               {fixed ? (
                 <a className="primary" href={practice}>
-                  {l("Nice fix! Start practice", "¡Bien! Practicar")}{" "}
+                  {result.uncertain
+                    ? l(
+                        "Nice fix! Choose what to practice",
+                        "¡Bien! Elige qué practicar",
+                      )
+                    : l("Nice fix! Start practice", "¡Bien! Practicar")}{" "}
                   <ArrowRight />
                 </a>
               ) : (

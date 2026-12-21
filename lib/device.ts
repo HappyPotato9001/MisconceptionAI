@@ -37,5 +37,8 @@ export function saveDraft(key: string, value: unknown) {
     if (value === null) sessionStorage.removeItem(key);
     else
       sessionStorage.setItem(key, JSON.stringify({ value, time: Date.now() }));
-  } catch {}
+    return true;
+  } catch {
+    return false;
+  }
 }

@@ -47,6 +47,15 @@ const savedTask = z.object({
   }),
   misses: z.int().min(0).max(100),
 });
+const skillId = z
+  .int()
+  .min(0)
+  .max(skills.length - 1);
+function selectedSkill(value: string | null) {
+  if (value === null || !/^\d+$/.test(value)) return undefined;
+  const parsed = skillId.safeParse(Number(value));
+  return parsed.success ? parsed.data : undefined;
+}
 export default function Practice() {
   const { es, l, tr } = useLanguage();
   const tierName = (name: string) =>
@@ -54,8 +63,6 @@ export default function Practice() {
       ? ["Con apoyo", "Estándar", "Reto", "Dominado"][tiers.indexOf(name)]
       : name;
   const { run, busy, notice, demo, judge, ready, scope } = useApi();
-  const taskKey = progressKey(scope, "practice-task");
-  const draftKey = progressKey(scope, "practice-input");
   const [topic, filter] = useState(-1);
   const [values, master] = useState(skills.map(() => 0.2)),
     [skill, set] = useState(0),
@@ -68,7 +75,11 @@ export default function Practice() {
     [session, track] = useState(empty),
     [summary, finish] = useState(false),
     [history, archive] = useState<Session[]>([]),
-    [volatile, temporary] = useState(false);
+    [volatile, temporary] = useState(false),
+    [choosing, choose] = useState(false);
+  const taskKey = (id: number) => progressKey(scope, "practice-task/" + id);
+  const draftKey = (id: number) => progressKey(scope, "practice-input/" + id);
+  const currentKey = progressKey(scope, "practice-current");
   const p = values[skill],
     queue = skills.map((_, i) => i).sort((a, b) => values[a] - values[b]),
     stage = level(p);
@@ -76,7 +87,7 @@ export default function Practice() {
     (i) => !topics[topic] || topics[topic].ids.includes(i),
   );
   function mix() {
-    const options = visible.filter((i) => i !== skill);
+    const options = visible.filter((i) => choosing || i !== skill);
     next(options[Math.floor(Math.random() * options.length)]);
   }
   const directions: Record<number, string> = {
@@ -150,12 +161,11 @@ export default function Practice() {
       "Elige un entero del conjunto al azar, todos con igual probabilidad. Escribe la probabilidad como fracción.",
     ),
   };
-  function next(s: number, all = values) {
+  function openSkill(s: number, all: number[], resume = true) {
     const start = all[s];
-    if (!isJudge()) {
-      saveDraft(taskKey, null);
-      saveDraft(draftKey, null);
-    }
+    const walkthrough = isJudge();
+    choose(false);
+    if (!walkthrough) saveDraft(currentKey, s);
     if (summary) {
       track(empty);
       finish(false);
@@ -166,6 +176,13 @@ export default function Practice() {
     show(undefined);
     miss(0);
     ask(undefined);
+    const saved =
+      !walkthrough && resume && savedTask.safeParse(readDraft(taskKey(s)));
+    if (saved && saved.success && saved.data.skill === s) {
+      ask(saved.data.task);
+      miss(saved.data.misses);
+      return;
+    }
     run(
       "practice/generate",
       {
@@ -176,31 +193,52 @@ export default function Practice() {
       (r: Omit<Task, "start">) => {
         const nextTask = { ...r, start };
         ask(nextTask);
-        if (!isJudge())
-          saveDraft(taskKey, { skill: s, task: nextTask, misses: 0 });
+        if (!walkthrough) {
+          saveDraft(taskKey(s), { skill: s, task: nextTask, misses: 0 });
+          saveDraft(draftKey(s), null);
+        }
       },
     );
+  }
+  function next(s: number, resume = true) {
+    const url = new URL(location.href);
+    if (!isJudge() || choosing) {
+      url.searchParams.delete("choose");
+      url.searchParams.set("skill", String(s));
+      window.history.replaceState(null, "", url);
+    }
+    openSkill(s, values, resume);
   }
   useEffect(() => {
     if (!ready) return;
     const all = isJudge() ? skills.map(() => 0.2) : stored(scope);
     master(all);
-    const selected = new URLSearchParams(location.search).get("skill");
-    const i = Number(selected);
-    const prior = Number(
-      new URLSearchParams(location.search).get("prior") ?? 0.2,
-    );
-    if (isJudge() && skills[i] && prior >= 0 && prior <= 1) all[i] = prior;
-    const saved = !isJudge() && savedTask.safeParse(readDraft(taskKey));
-    if (
-      saved &&
-      saved.success &&
-      (selected === null || saved.data.skill === i)
-    ) {
-      set(saved.data.skill);
-      ask(saved.data.task);
-      miss(saved.data.misses);
-    } else next(Number.isInteger(i) && skills[i] ? i : 0, all);
+    const params = new URLSearchParams(location.search);
+    const selected = selectedSkill(params.get("skill"));
+    const walkthrough = isJudge();
+    if (!walkthrough) {
+      const oldTaskKey = progressKey(scope, "practice-task");
+      const oldInputKey = progressKey(scope, "practice-input");
+      const legacy = savedTask.safeParse(readDraft(oldTaskKey));
+      if (legacy.success) {
+        const id = legacy.data.skill;
+        const migrated =
+          readDraft(taskKey(id)) !== null ||
+          (saveDraft(draftKey(id), readDraft(oldInputKey)) &&
+            saveDraft(taskKey(id), legacy.data));
+        if (migrated) {
+          if (readDraft(currentKey) === null) saveDraft(currentKey, id);
+          saveDraft(oldTaskKey, null);
+          saveDraft(oldInputKey, null);
+        }
+      }
+    }
+    const last = skillId.safeParse(walkthrough ? null : readDraft(currentKey));
+    const initial = selected ?? (last.success ? last.data : 0);
+    const prior = Number(params.get("prior") ?? 0.2);
+    if (walkthrough && prior >= 0 && prior <= 1) all[initial] = prior;
+    if (params.get("choose") === "1") choose(true);
+    else openSkill(initial, all);
     try {
       if (isJudge()) return;
       const ongoing = JSON.parse(
@@ -253,10 +291,10 @@ export default function Practice() {
         if (!judge) {
           save(progressKey(scope, "activeSession"), JSON.stringify(updated));
           if (r.ok) {
-            saveDraft(taskKey, null);
-            saveDraft(draftKey, null);
+            saveDraft(taskKey(skill), null);
+            saveDraft(draftKey(skill), null);
           } else
-            saveDraft(taskKey, {
+            saveDraft(taskKey(skill), {
               skill,
               task,
               misses: Math.min(100, misses + 1),
@@ -316,7 +354,15 @@ export default function Practice() {
           ))}
         </div>
       </div>
-      {!judge && (
+      {choosing && (
+        <p className="mb-4" role="status">
+          {l(
+            "The cause of the error was uncertain. Choose a skill to practice or revisit the operation you intended.",
+            "La causa del error no está clara. Elige una habilidad para practicar o revisa la operación que querías hacer.",
+          )}
+        </p>
+      )}
+      {(!judge || choosing) && (
         <section
           className="topicbar"
           aria-label={l("Practice topics", "Temas de práctica")}
@@ -346,9 +392,14 @@ export default function Practice() {
             {l("Choose a skill", "Elige una habilidad")}
             <select
               disabled={busy}
-              value={skill}
+              value={choosing ? "" : skill}
               onChange={(e) => next(Number(e.target.value))}
             >
+              {choosing && (
+                <option value="" disabled>
+                  {l("Select a skill", "Selecciona una habilidad")}
+                </option>
+              )}
               {(topics[topic]?.ids ?? topics.flatMap((g) => g.ids)).map((i) => (
                 <option key={i} value={i}>
                   {tr(skills[i][0])}
@@ -356,13 +407,17 @@ export default function Practice() {
               ))}
             </select>
           </label>
-          <button className="primary" disabled={busy} onClick={mix}>
+          <button className="primary" disabled={busy || choosing} onClick={mix}>
             <Shuffle />
             {l("Mix it up", "Cambiar ejercicio")}
           </button>
         </section>
       )}
-      <div className="practice">
+      <div
+        className="practice"
+        hidden={choosing}
+        style={choosing ? { display: "none" } : undefined}
+      >
         <aside className="card queue">
           <button
             className="row drawer"
@@ -537,14 +592,17 @@ export default function Practice() {
                   </a>
                 )}
                 {result?.ok ? (
-                  <button className="primary" onClick={() => next(skill)}>
+                  <button
+                    className="primary"
+                    onClick={() => next(skill, false)}
+                  >
                     {l("Next problem", "Otro ejercicio")} <ArrowRight />
                   </button>
                 ) : (
                   <>
                     <Editor
                       key={scope + "/" + skill + "/" + task.n}
-                      draftKey={judge ? undefined : draftKey}
+                      draftKey={judge ? undefined : draftKey(skill)}
                       busy={busy}
                       index={result?.index ?? -1}
                       submit={submit}
