@@ -16,7 +16,7 @@ function binary(op: Binary["op"], left: Expr, right: Expr): Binary {
 const integer = (expr: Expr): expr is Extract<Expr, { kind: "number" }> =>
   expr.kind === "number" && /^\d+$/.test(expr.text);
 const same = (a: Expr, b: Expr) => latex(a) === latex(b);
-function equal(a: Expr, b: Expr) {
+function equal(a: Expr, b: Expr): boolean {
   if (same(a, b)) return true;
   try {
     const x = affine(a),
